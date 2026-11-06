@@ -62,7 +62,7 @@ Docker secrets are immutable: when an `aud` changes (an app recreated) or a host
 
 ## Service Auth paths (log -> enforce)
 
-The 14 path-scoped service-token apps (`$cf_access_app`) start in `log` in `$cf_access_app_mode`. Roll them out in this order:
+The 14 path-scoped service-token apps (`$cf_access_app`) start in `log` in `$cf_access_app_mode`. The first 13 are now `enforce`; `camofox-mcp` (added later) stays in `log` until its own 24 h check is clean. A new path app follows the same order:
 
 1. Create the BWS secret `infra_cf_access_v4` with the jq under [One-time setup](#one-time-setup), from the `cloud/` Terraform state after the Service Auth change is applied (the path apps' `aud` tags must exist).
 2. Add the new `aud` tags to `LEAK_PATTERNS` (repo and Dependabot).
