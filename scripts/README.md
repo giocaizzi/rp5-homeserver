@@ -181,6 +181,14 @@ CPU_THRESHOLD=5 RUNTIME_THRESHOLD=120 PI_SSH_USER=pi ./kill_stuck_processes.sh
 
 ---
 
+### mcp-discover.sh
+
+Read-only probe of the upstream MCP servers in `workers/mcp-connector/registry.json` for MCP 2026-07-28 readiness: prints one row per server with whether `server/discover` answers, the supported protocol versions and the `tools/list` count. It never calls a tool, but it hits live upstreams with real credentials, so run it deliberately.
+
+**Usage:** `DOMAIN=<domain> scripts/mcp-discover.sh [--write | --check] [id ...]` (default: every id with `enabled` not `false`; a disabled server is skipped even when named). `--write` also writes `workers/mcp-connector/snapshots/<id>.json` (tool names, annotations, SHA-256 of each canonical input schema). `--check` compares the live tools with the committed snapshot, prints the differences and exits 1 on drift (2 when an upstream cannot be listed); a server with no snapshot is unpinned, not drift, and a snapshot file not registered in `src/snapshots.ts` is drift. `--check` is what the weekly `mcp-drift.yml` runs. Per id `<ID>` (upper case, `-` as `_`) it reads `MCP_BEARER_<ID>` (an id without it is skipped), `CF_ACCESS_CLIENT_ID_<ID>` / `CF_ACCESS_CLIENT_SECRET_<ID>` and optionally `MCP_EXTRA_HEADERS_<ID>` (JSON). Credentials reach `curl` on stdin and are never printed.
+
+---
+
 ## Adding New Scripts
 
 When adding new scripts to this directory:

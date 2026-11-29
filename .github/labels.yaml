@@ -1,0 +1,2 @@
+# Repo-specific labels, on top of giocaizzi/.github standard/labels.yaml (same format).
+- {name: mcp-drift, color: fbca04, description: "Upstream MCP tools differ from the committed snapshots (mcp-drift workflow)"}

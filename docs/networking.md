@@ -124,6 +124,8 @@ nginx reverse-proxies all `.home` domains to internal services via overlay DNS.
 
 Details and setup: [infra README](../infra/README.md#portainer-mcp).
 
+Public MCP endpoints (Worker, Access, per-tool policy): [MCP control tower](./mcp-tower.md).
+
 ## DNS Resolution
 
 Configure clients to resolve `.home` domains to the Pi's IP address.

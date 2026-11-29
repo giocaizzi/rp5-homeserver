@@ -32,6 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       cloud: ${{ steps.filter.outputs.cloud }}
+      worker: ${{ steps.filter.outputs.worker }}
     steps:
       - uses: actions/checkout@v7
       - id: filter
@@ -40,6 +41,9 @@ jobs:
           filters: |
             cloud:
               - 'cloud/**'
+              - '.github/workflows/ci.yml'
+            worker:
+              - 'workers/mcp-connector/**'
               - '.github/workflows/ci.yml'
 
   tf-checks:
@@ -184,6 +188,25 @@ jobs:
               });
             }
 
+  # workers/mcp-connector: typecheck + unit tests (deploy-workers.yml only typechecks, at release).
+  worker:
+    needs: detect
+    if: needs.detect.outputs.worker == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: workers/mcp-connector
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: workers/mcp-connector/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+
   # `make check`: docker compose config + shellcheck (see Makefile).
   lint:
     runs-on: ubuntu-latest
@@ -206,9 +229,9 @@ jobs:
   #   - skipped jobs (no cloud/** changes → tf-checks is skipped, check still passes)
   #   - new jobs added later (just add to `needs:` and check keeps gating)
   #   - job renames (rename here too; the public check name `check` is stable)
-  # lint and secrets must succeed (skipped fails); detect/tf-checks may skip.
+  # lint and secrets must succeed (skipped fails); detect/tf-checks/worker may skip.
   check:
-    needs: [detect, tf-checks, lint, secrets]
+    needs: [detect, tf-checks, worker, lint, secrets]
     if: always()
     runs-on: ubuntu-latest
     steps:
@@ -216,7 +239,7 @@ jobs:
         run: |
           set -e
           fail=0
-          for r in "${{ needs.detect.result }}" "${{ needs.tf-checks.result }}"; do
+          for r in "${{ needs.detect.result }}" "${{ needs.tf-checks.result }}" "${{ needs.worker.result }}"; do
             case "$r" in
               success|skipped) ;;
               *) echo "Upstream result: $r"; fail=1 ;;

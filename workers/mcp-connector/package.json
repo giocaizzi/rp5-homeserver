@@ -6,6 +6,7 @@
   "description": "Single-origin OAuth + MCP reverse-proxy Worker fronting self-hosted MCP servers for Claude.ai connectors",
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "tail:greenhouse": "wrangler tail mcp-connector-greenhouse"
   },
   "dependencies": {
@@ -14,6 +15,7 @@
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261125.1",
     "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
     "wrangler": "^4.168.0"
   }
 }
