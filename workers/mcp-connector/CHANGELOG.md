@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.10.0...mcp-connector-v0.11.0) (2026-11-29)
+
+
+### Features
+
+* **mcp-connector:** add search-mode progressive tool discovery ([#666](https://github.com/giocaizzi/rp5-homeserver/issues/666)) ([943edd7](https://github.com/giocaizzi/rp5-homeserver/commit/943edd7b0584fa84224b868e9979df7a28907af9))
+
 ## [0.10.0](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.9.0...mcp-connector-v0.10.0) (2026-11-29)
 
 
