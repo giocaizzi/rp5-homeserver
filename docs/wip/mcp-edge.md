@@ -2,14 +2,16 @@
 
 Design for exposing self-hosted MCP servers to claude.ai and to local CLIs from one
 place, with per-user identity, per-connector and per-tool ACLs, and selective sharing.
-Tracker: #261. Status: Phase 0 done except #392; Phase 1 done without the single deployment (#395); Phase 3 deployed (fli results blocked upstream until flights 0.10.0, #434); Phases 2 and 4 are proposals.
+Implemented state, policy and runbooks: [MCP control tower](../mcp-tower.md); this file keeps the design background and the open phases.
+Tracker: #261. Status: Phase 0 done except #392; Phase 1 done without the single deployment (#395); per-tool ACLs (part of Phase 2) done; `signed-identity` and `per-user-credential` are proposals; Phase 3 deployed (fli results blocked upstream until flights 0.10.0, #434); Phase 4 is a proposal.
 
 ## Where we are
 
 - `workers/mcp-connector`: one codebase, one Worker deployment **per upstream**
   (greenhouse, firefly, n8n, grafana, netdata, portainer, langfuse), generated from
-  `registry.json` (upstream, auth scheme, mode, allowed groups). Google OAuth, then
-  a group check per connector (membership from the `MCP_GROUPS` deploy secret), then
+  `registry.json` (upstream, auth scheme, mode, groups with a risk level, tool policy). Google OAuth, then
+  a group check per connector (membership from the `MCP_GROUPS` deploy secret), a per-tool
+  policy ([control tower](../mcp-tower.md#registry-schema-and-policy)), then
   a reverse proxy that swaps Claude's token for the upstream bearer and a CF Access
   service token, with one audit log line per call. Every caller becomes the same
   upstream identity.
@@ -39,10 +41,10 @@ Registry target shape (Phase 1 ships `workers/mcp-connector/registry.json` with 
 ```yaml
 groups:  { owner: [...], friends: [...] }
 servers:
-  fli:        { upstream: https://mcp-stdio.<domain>/fli/mcp, mode: shared, allow: [owner, friends] }
-  portainer:  { upstream: ..., mode: shared, allow: [owner], tools: { allow: [read-only list] } }
-  greenhouse: { upstream: ..., mode: signed-identity, allow: [owner] }
-  firefly:    { upstream: ..., mode: per-user-credential, allow: [owner] }
+  fli:        { upstream: https://mcp-stdio.<domain>/fli/mcp, mode: shared, groups: { owner: write, friends: read }, risk: write }
+  portainer:  { upstream: ..., mode: shared, groups: { owner: read }, risk: read, tools: { deny: [docker_proxy] } }
+  greenhouse: { upstream: ..., mode: signed-identity, groups: { owner: write } }
+  firefly:    { upstream: ..., mode: per-user-credential, groups: { owner: write } }
   crm:        { mode: native-oauth }
 ```
 

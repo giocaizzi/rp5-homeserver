@@ -154,6 +154,7 @@ This repo is **public**, and so are its PRs, issues, comments, releases and Acti
 | Setup, networking, backup, cloud, monitoring | [docs/setup.md](docs/setup.md), [docs/networking.md](docs/networking.md), [docs/backup.md](docs/backup.md), [docs/cloud.md](docs/cloud.md), [docs/monitoring.md](docs/monitoring.md) |
 | Documentation and README conventions, file management | [docs/README.md](docs/README.md#documentation-conventions) |
 | Pocket ID (Access passkey login, bootstrap, recovery) | [docs/pocket-id.md](docs/pocket-id.md) |
+| MCP connectors (registry, tool policy, drift, audit, Portainer ops) | [docs/mcp-tower.md](docs/mcp-tower.md) |
 | Stdio MCP servers (add one, Garmin notes) | [docs/mcp-stdio.md](docs/mcp-stdio.md) |
 | Image updates, rollback, vulnerability scan | [docs/RUNBOOKS/image-updates.md](docs/RUNBOOKS/image-updates.md) |
 | Firefly runbook | `.claude/skills/firefly/SKILL.md` (not present in this checkout; referenced as before) |

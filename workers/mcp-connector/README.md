@@ -15,13 +15,13 @@ Live connectors:
 | n8n        | `https://mcp-connector-n8n.<account>.workers.dev/mcp`          | `https://n8n.<domain>/mcp-server/http`       |
 | Grafana    | `https://mcp-connector-grafana.<account>.workers.dev/mcp`      | `https://grafana.<domain>/mcp` (sidecar, read-only) |
 | Netdata    | `https://mcp-connector-netdata.<account>.workers.dev/mcp`  | `https://netdata-mcp.<domain>/mcp` (native)  |
-| Portainer  | `https://mcp-connector-portainer.<account>.workers.dev/mcp`    | `https://portainer.<domain>/mcp` (sidecar, full access) |
+| Portainer  | `https://mcp-connector-portainer.<account>.workers.dev/mcp`    | `https://portainer.<domain>/mcp` (sidecar; read-only by policy) |
 | Garmin Connect | `https://mcp-connector-garmin.<account>.workers.dev/mcp`   | `https://mcp-stdio.<domain>/garmin/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
 | Surfline   | `https://mcp-connector-surfline.<account>.workers.dev/mcp`     | `https://mcp-stdio.<domain>/surfline/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
 | LaMMA Toscana | `https://mcp-connector-lamma.<account>.workers.dev/mcp` | `https://mcp-stdio.<domain>/lamma/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
 | Camofox Browser | `https://mcp-connector-camofox.<account>.workers.dev/mcp` | `https://mcp-stdio.<domain>/camofox/mcp` (stealth browser, owner only; [browser runbook](../../docs/RUNBOOKS/browser.md)) |
 
-Langfuse was removed while its stack is not deployed; to restore it, re-add its registry entry (upstream `https://langfuse-mcp.<domain>/api/public/mcp`, `auth: Basic`) and its secrets. The already deployed `mcp-connector-langfuse` Worker is not deleted by CI: the owner removes it by hand (`npx wrangler delete --name mcp-connector-langfuse`; the rendered config no longer has a `langfuse` env).
+Langfuse was removed while its stack is not deployed; to restore it, re-add its registry entry (upstream `https://langfuse-mcp.<domain>/api/public/mcp`, `auth: Basic`) and its secrets. Its Worker, `mcp-connector-langfuse`, is already deleted; the rendered config has no `langfuse` env.
 
 ---
 
@@ -73,11 +73,16 @@ sequenceDiagram
 | `src/index.ts`      | Wires `OAuthProvider` (apiRoute `/mcp`, Google default handler).            |
 | `src/google-handler.ts` | `/authorize` → consent page → Google; `/callback` → email allowlist → complete auth. |
 | `src/policy.ts`     | Group allowlist and redirect-URI allowlist (Claude, VS Code, loopback).     |
-| `src/proxy.ts`      | Token-gated `/mcp` reverse proxy; injects upstream auth; streams response; audit log. |
+| `src/proxy.ts`      | Token-gated `/mcp` reverse proxy; enforces the tool policy, filters `tools/list`; injects upstream auth; streams other responses untouched (stateless-safe); audit log. |
 | `src/env.ts`        | Typed bindings (vars + secrets + KV + OAuthProvider).                       |
-| `registry.json`     | One entry per server: display name, upstream, auth scheme, mode, allowed groups. |
+| `src/audit.ts`      | The per-request audit line (shape, hashed caller, traceparent); no arguments or results. |
+| `src/admin.ts`      | `GET /admin/discover`: read-only upstream snapshot (`server/discover`, `tools/list`). |
+| `src/decide.ts`     | Tool policy: group level, allow/deny globs, snapshot, risk ceiling.         |
+| `src/registry.ts`   | Registry schema and validator (also run by `render-config.sh --check`).     |
+| `src/snapshots.ts`  | Tool snapshots bundled into the Worker (empty until a snapshot is committed). |
+| `registry.json`     | One entry per server: display name, upstream, auth scheme, mode, groups, tool policy, risk. |
 | `wrangler.jsonc`    | Shared Worker settings (no envs).                                           |
-| `render-config.sh`  | Generates one `env.<id>` per registry server into `wrangler.deploy.jsonc`, filling private values from the environment; `--check` validates the registry. |
+| `render-config.sh`  | Validates the registry, then generates one `env.<id>` per enabled server into `wrangler.deploy.jsonc`, filling private values and the policy; `--check` only validates. |
 | `deploy.sh`         | Idempotent deploy + secret-setting helper (pulls CF Access creds from TF).  |
 
 ---
@@ -87,7 +92,7 @@ sequenceDiagram
 Three independent gates protect the Pi origin; all must pass:
 
 1. **Identity (who):** OAuth login via Google, restricted to members of the
-   groups the connector allows (`allow` in `registry.json`; membership in
+   groups the connector allows (the keys of `groups` in `registry.json`; membership in
    `MCP_GROUPS`, see [Configuration](#-configuration)). The check runs at login,
    on every token refresh and on every `/mcp` call, so removing an address and
    redeploying revokes it immediately.
@@ -136,6 +141,7 @@ The plain `wrangler.jsonc` defines no envs, so `--env <id>` needs the rendered c
 | `UPSTREAM_BEARER`       | App-level bearer the upstream validates (per service — see below).      |
 | `CF_ACCESS_CLIENT_ID`   | `terraform -chdir=cloud output -raw claude_<svc>_mcp_client_id`.        |
 | `CF_ACCESS_CLIENT_SECRET` | `terraform -chdir=cloud output -raw claude_<svc>_mcp_client_secret`. |
+| `ADMIN_TOKEN` (optional) | Bearer for `GET /admin/discover`; unset means the route is a 404. Per service, any random value. |
 
 `UPSTREAM_BEARER` per service:
 - **firefly** — a Firefly III Personal Access Token carrying the `mcp:use` scope (Profile → OAuth → Personal Access Tokens; new PATs get it automatically, a PAT created before 2026-11-29 has none and gets `401`). One connector serves every tool; remove any old `?toolset=admin` connector ([Firefly MCP](../../docs/firefly.md#mcp-connector)).
@@ -143,7 +149,7 @@ The plain `wrangler.jsonc` defines no envs, so `--env <id>` needs the rendered c
 - **greenhouse** — the greenhouse `MCP_TOKEN`.
 - **grafana** — the sidecar's caller token (`observability_grafana_mcp_server_token`, `MCP_GRAFANA_SERVER_TOKEN`), **not** the Grafana service-account token (that one stays inside the sidecar); the sidecar is also started `--disable-write`.
 - **netdata** — the agent's MCP key: `docker exec $(docker ps -qf name=infra_monitoring) cat /var/lib/netdata/mcp_dev_preview_api_key`.
-- **portainer** — the `infra_portainer_mcp_auth_token` gate token (the sidecar's `PORTAINER_MCP_AUTH_TOKEN`). Also set `UPSTREAM_EXTRA_HEADERS` (secret, JSON) to `{"X-Portainer-API-Key":"ptr_…"}` — a dedicated Portainer access token (My Account → Access tokens); it carries the full Portainer permissions of that user.
+- **portainer** — the `infra_portainer_mcp_auth_token` gate token (the sidecar's `PORTAINER_MCP_AUTH_TOKEN`). Also set `UPSTREAM_EXTRA_HEADERS` (secret, JSON) to `{"X-Portainer-API-Key":"ptr_…"}` — a dedicated Portainer access token (My Account → Access tokens). The public connector is read-only by policy (`groups.owner: read`, default-deny, deny globs for `docker_proxy`/`kubernetes_proxy` and every write-, secret- and kubeconfig-shaped tool), enforced twice: in the Worker and by `PORTAINER_READ_ONLY=1` upstream. Use a token whose Portainer role is read-only too. Pinning `snapshots/portainer.json` is the follow-up.
 
 **Google OAuth client** — one "Web application" client, with every callback
 URL registered as Authorized redirect URIs (one per env, `https://mcp-connector-<env>.<account>.workers.dev/callback`):
@@ -169,16 +175,26 @@ https://mcp-connector-portainer.<account>.workers.dev/callback
 | `upstream` | The **full** upstream MCP endpoint, path included, with `${DOMAIN}` for the zone. |
 | `auth` | Scheme for `UPSTREAM_BEARER`: `Bearer` or `Basic`. |
 | `mode` | Identity propagation ([design](../../docs/wip/mcp-edge.md)); only `shared` is implemented. |
-| `allow` | Groups whose members may use this connector. |
+| `groups` | `{group: level}`: who may use this connector and how far (`none` connect only, `read`, `write`, `admin`). |
+| `risk` | The server's ceiling: `read`, `write` or `admin`. |
+| `tools` | `{allow: [glob], deny: [glob], default: "allow"\|"deny"}`; `*` and `?` globs on tool names. Default deny needs a non-empty `allow`. |
+| `codemode` | `off` or `optional`: whether a code-mode wrapper may be put in front (not implemented yet; recorded for the registry). |
 | `extra_headers` | Optional `true`: `deploy.sh` also prompts for `UPSTREAM_EXTRA_HEADERS`. |
+| `enabled` | Optional; `false` keeps the entry in the registry but never renders or deploys it. |
+| `note` | Optional free text (why it is disabled, caveats). |
+
+The schema is enforced by `src/registry.ts` (`render-config.sh --check` and the unit
+tests run it): unknown fields, a missing `risk`, a deny-all default-deny and a registry
+with no enabled server are errors.
 
 Group **membership** is private and never in the repo. It comes from the
 `MCP_GROUPS` secret, a JSON object `{"owner": ["<email>"], "friends": ["<email>"]}`;
 while it is unset, every address in `ALLOWED_EMAILS` (comma-separated) is in group
 `owner` and no other group exists.
 
-`render-config.sh` turns each registry entry into an `env.<id>` with vars
-`SERVICE_NAME`, `UPSTREAM_URL`, `UPSTREAM_AUTH_SCHEME`, `ALLOW_GROUPS`,
+`render-config.sh` turns each **enabled** registry entry into an `env.<id>` with vars
+`SERVICE_NAME`, `UPSTREAM_URL`, `UPSTREAM_AUTH_SCHEME`, `ALLOW_GROUPS` (the keys of
+`groups`), `POLICY` (the run-time policy JSON: id, groups, risk, tools, codemode),
 `ALLOWED_EMAILS` and `MCP_GROUPS`, and a dedicated **KV namespace** (`OAUTH_KV`,
 id from `KV_ID_<ID>`) that stores OAuth grants/tokens. It writes the gitignored
 `wrangler.deploy.jsonc` and fails on an invalid registry or a missing value; every
@@ -215,17 +231,40 @@ npx wrangler login
 # or per server: render, then deploy the rendered config
 ./render-config.sh <id>
 npx wrangler deploy -c wrangler.deploy.jsonc --env <id>
-npm run typecheck
+npm run typecheck && npm test
 ```
 
 **Logs / audit:** `npx wrangler tail mcp-connector-<id> --format pretty`, or the
-Worker's logs in the Cloudflare dashboard (private). Every `/mcp` call writes one
-JSON line `{"audit":"mcp","server","user","method","tool","status"}` (`method` and
-`tool` from the `Mcp-Method`/`Mcp-Name` headers, null for older clients), as a
-`warn` with the upstream `ct` (content-type) when the status is 4xx/5xx — enough
-to distinguish an origin WAF block (`403 text/plain`), a bad bearer (`401`), an
-app error, and a denied user (`403` without `ct`). Bodies and tokens are never
-logged.
+Worker's logs in the Cloudflare dashboard (private). Every `/mcp` request writes one
+JSON line (`src/audit.ts`):
+
+```json
+{"audit":"mcp","ts":"2026-01-02T03:04:05.000Z","server":"<id>","caller":"<16 hex>","method":"tools/call","tool":"<name>","decision":"allow","reason":"...","status":200,"latency_ms":42,"traceparent":"00-..."}
+```
+
+- `caller` is the first 16 hex chars of SHA-256 of the lower-cased email: stable per
+  person, never the address. `method`/`tool` come from the request body (the headers
+  for a non-POST), null when absent. `decision` is `allow` or `deny`; `reason` is the
+  policy reason (`not-a-tool-call` for every non-`tools/call` request, `access-revoked`,
+  `batch`, `header-body-mismatch`, `tool-denied`, ...). A denied call is a JSON-RPC
+  error with HTTP 200, so read `decision`, not `status`.
+- `traceparent` is the request body's `params._meta.traceparent` when it is a
+  well-formed W3C value (anything else is dropped from the log); the body is forwarded
+  upstream unchanged, so the upstream sees it too.
+- 4xx/5xx lines are `warn` and carry the upstream `ct` (content-type): an origin WAF
+  block is `403 text/plain`, a bad bearer `401`, an app error another status, a revoked
+  user `403` without `ct`.
+- Never logged: arguments, results, bodies, tokens, the email. No OTLP export is
+  configured (the destination is undecided).
+
+**Querying (Workers Observability).** `observability.enabled` is on in `wrangler.jsonc`,
+so these lines are indexed with no extra setup. Dashboard: Workers & Pages →
+`mcp-connector-<id>` → Observability → Events, then filter on `$workers.event`/the
+fields above (e.g. `decision = deny`, `tool = <name>`, `caller = <hash>`,
+`latency_ms > 2000`) or group by `reason`; the Query Builder charts counts and
+percentiles of `latency_ms` per `server`. Cross-server: query the account's
+Observability without selecting a Worker and group by `server`. To correlate with a
+trace, search `traceparent` for the 32-hex trace id.
 
 ### ➕ Adding a server
 
@@ -245,9 +284,55 @@ Runbook; the Worker id is permanent once the connector is added in Claude.ai.
 5. Merge; the next `mcp-connector` release deploys it with the others. Add the
    connector URL in Claude.ai and the table at the top of this README.
 
-To let a group in, add it to the server's `allow`; to change who is in a group,
-update the `MCP_GROUPS` secret and redeploy (`workflow_dispatch` on
+To let a group in, add it to the server's `groups` with a level; to change who is in a
+group, update the `MCP_GROUPS` secret and redeploy (`workflow_dispatch` on
 `deploy-workers.yml`).
+
+### 🛡️ Tool policy
+
+Every `tools/call` is decided in the Worker before it reaches the origin
+(`src/decide.ts`, wired in `src/proxy.ts`):
+
+1. The caller must belong to one of the server's `groups`; otherwise nothing passes.
+2. A tool matching a `tools.deny` glob is refused (deny always beats allow).
+3. With `tools.default: "deny"` a tool must match a `tools.allow` glob.
+4. **Risk ceiling:** a tool's risk (`read` < `write` < `admin`) may not exceed the
+   lower of the caller's group level and the server's `risk`. With a snapshot the
+   risk comes from the tool's annotations (`destructiveHint` → admin, `readOnlyHint`
+   → read, otherwise write); without one every tool is assumed to carry the server's `risk`.
+5. With a snapshot the tool must be in it; a tool the upstream added later is refused
+   until the snapshot is regenerated (see [`snapshots/README.md`](snapshots/README.md)).
+
+A refused call returns HTTP 200 with a JSON-RPC error (code `-32003`,
+`Tool call denied by policy (<reason>)`) and the upstream is never called. Before any
+policy glob runs, the request shape is enforced: only `GET`, `POST` and `DELETE` are
+proxied (`405` otherwise, bodies dropped on non-POST); a POST body must be one JSON
+object with a string `method` (else `-32700`/`-32600`, HTTP 200, `id: null`), with no
+key that collides case-insensitively with `method`, `params`, `name`, `arguments`, `id`
+or `jsonrpc` (`Method`, `Name`, also inside `params`). The Worker forwards the
+re-serialized canonical JSON, never the raw text, and not the client query string, so
+the upstream cannot parse a different method or tool than the one decided on. A header
+that disagrees with the body is rejected (`400`); JSON-RPC batches are rejected. Method
+allowlist (baseline; widening it is a code change in `src/proxy.ts`): `initialize`,
+`ping`, `notifications/*`, `tools/list`, `tools/call`, `server/discover`; every other
+method (`resources/*`, `prompts/*`, `tasks/*`) is refused with `-32601`. `tools/list`
+replies (JSON or SSE, LF or CRLF) are filtered by the same rule so the model never sees
+a tool it cannot call. A Worker without `POLICY` fails closed on `tools/call`.
+The audit line gains `denied: "<reason>"`.
+
+**Change a policy:** edit the server's entry in `registry.json`, `make lint`, merge and
+release (the deploy renders `POLICY` into each Worker). **Roll back:** revert the commit
+and redeploy (`workflow_dispatch` on `deploy-workers.yml`).
+
+**Ops connector (`portainer-ops`, disabled).** The write-capable Portainer tools are
+meant for a separate connector that only the owner group can reach, at `admin`, with
+`default: "deny"` and an allow list of exactly: `stackstart`, `stackstop`,
+`stackgitredeploy`, `endpointforceupdateservice`, `restartkubernetesapplication`,
+`restartkubernetespod`, `scalekubernetesdeployment`; deletes, creates, exec, volumes,
+users, teams, roles, settings, drain, helm and the `docker_proxy`/`kubernetes_proxy`
+escape hatches are denied. Its entry has `"enabled": false`: the write sidecar is
+LAN-only today, so no Worker can reach it, and `render-config.sh`, `deploy.sh` and the
+deploy workflow skip it. Flip `enabled` (and expose the upstream) only on the owner's say-so.
 
 ---
 
@@ -268,8 +353,57 @@ Claude.ai's `/mcp` requests carry a large browser/SDK header set (`User-Agent`,
 Cloudflare-proxied origin trips a **WAF managed rule** → `403 "Your request was
 blocked."`, which Claude.ai surfaces as *"Authorization with the MCP server failed."*
 `proxy.ts` therefore forwards only an **allowlist** of MCP-required headers
-(`content-type`, `accept`, `mcp-session-id`, `mcp-protocol-version`,
-`last-event-id`) plus the injected auth and a stable `User-Agent`.
+(`content-type`, `accept`, `mcp-session-id`, `mcp-protocol-version`, `mcp-method`,
+`mcp-name`, `last-event-id`) plus the injected auth and a stable `User-Agent`.
+
+### MCP 2026-07-28 baseline
+
+The Worker speaks the 2026-07-28 revision, where servers are stateless and tools may
+answer with a multi-round-trip `input_required` result:
+
+- **No session dependency.** `proxy.ts` never requires `Mcp-Session-Id`; it forwards
+  it, and returns the upstream's, only when present (the stdio gateway is stateful).
+  `Mcp-Method`, `Mcp-Name` and `Mcp-Protocol-Version` are forwarded unchanged.
+- **Bodies untouched.** Neither request nor response bodies are read or rewritten, so
+  `inputResponses`, `resultType`, `input_required`, `ttlMs` and `cacheScope` pass through.
+- **No caching.** The Worker never uses the Cache API, so a `cacheScope: private`
+  result is never shared between users. Keep it that way.
+- **Client ID Metadata Documents (CIMD).** `clientIdMetadataDocumentEnabled` is on and
+  `wrangler.jsonc` sets the `global_fetch_strictly_public` compatibility flag the
+  library needs to fetch the client's metadata URL (without the flag the library
+  silently leaves CIMD off and says so in the Worker log). Dynamic Client Registration
+  stays enabled for the deprecation window. A CIMD client's redirect URI goes through
+  the same allowlist as a DCR client, at `/authorize`.
+- **RFC 9207 `iss`.** `@cloudflare/workers-oauth-provider` 1.4.0 adds `iss` to every
+  authorization response it builds (success and error redirects) and advertises
+  `authorization_response_iss_parameter_supported: true` in the metadata; the
+  `/callback` error redirect in `google-handler.ts` uses the library helper, so it
+  carries `iss` too. No code of ours adds it.
+
+### Discovery probe and admin route
+
+- `GET /admin/discover` (bearer `ADMIN_TOKEN`, a per-Worker secret; the route is a
+  `404` while the secret is unset) sends `server/discover` and every page of
+  `tools/list` to the upstream with the Worker's own credentials and returns a
+  snapshot: tool names, annotations and a hash of each input schema. It never calls a
+  tool. If the upstream needs an `initialize` handshake first (stateful stdio
+  gateway), it performs one.
+- `scripts/mcp-discover.sh [id ...]` probes the upstreams directly from your machine
+  with credentials from the environment (never printed) and prints a table of
+  `server/discover` support, supported versions and tool count. It is read-only but
+  calls live upstreams: run it deliberately. See the script header for the variables.
+  Servers with `enabled: false` are skipped.
+- `scripts/mcp-discover.sh --write [id ...]` writes `snapshots/<id>.json`; `--check`
+  exits 1 when the live tools differ from the committed snapshot. The weekly
+  `.github/workflows/mcp-drift.yml` runs `--check` and opens or updates one
+  `mcp-drift` issue on drift; it never commits. See [`snapshots/README.md`](snapshots/README.md).
+
+### Tests
+
+```bash
+cd workers/mcp-connector
+npm ci && npm run typecheck && npm test   # vitest, plain Node; also the `worker` job in ci.yml
+```
 
 ### Tool-name limit
 

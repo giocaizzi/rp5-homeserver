@@ -72,6 +72,7 @@ flowchart TB
 | [Deployment Reference](./deployment.md) | Component→workflow map, Portainer mounts, infra VERSION, Homepage |
 | [CI/CD](./ci_cd.md) | Workflows, cloud/ Terraform auth and wiring, adding a public service |
 | [Pocket ID](./pocket-id.md) | Runbook: passkey login for Cloudflare Access (setup, day-to-day, recovery, rollback) |
+| [MCP control tower](./mcp-tower.md) | Runbook: connector registry and tool policy, snapshots and drift, audit queries, Portainer read-only/ops, add/remove a server, rollback |
 | [MCP stdio](./mcp-stdio.md) | Runbook: add a stdio-only MCP server (supergateway stack, Access, connector) |
 | [Browser](./RUNBOOKS/browser.md) | Runbook: camofox stealth browser for the MCP server (deploy, logins over noVNC, egress, smoke test, upgrade) |
 | [Image updates](./RUNBOOKS/image-updates.md) | Runbook: pinned images, Dependabot bump PRs, rollback, Trivy scan |

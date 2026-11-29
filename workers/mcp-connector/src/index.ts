@@ -12,6 +12,7 @@
  *   - /mcp is token-protected and reverse-proxied to the self-hosted upstream.
  */
 import OAuthProvider, { GrantType, OAuthError } from "@cloudflare/workers-oauth-provider";
+import { handleAdmin } from "./admin";
 import type { Env, Props } from "./env";
 import { GoogleHandler } from "./google-handler";
 import { isAllowedEmail, isAllowedRedirect } from "./policy";
@@ -36,6 +37,11 @@ function providerFor(origin: string): OAuthProvider<Env> {
       tokenEndpoint: "/token",
       // Claude.ai self-registers via Dynamic Client Registration (RFC 7591).
       clientRegistrationEndpoint: "/register",
+      // Client ID Metadata Documents (the successor to DCR): the client_id is an HTTPS URL
+      // the library fetches. Needs the `global_fetch_strictly_public` compatibility flag
+      // (wrangler.jsonc); without it the library leaves CIMD off. Its redirect URIs go
+      // through the same allowlist as DCR in /authorize (google-handler.ts).
+      clientIdMetadataDocumentEnabled: true,
       // DCR stays open (Claude.ai needs it), but a client may only name redirect URIs
       // we'd send a token to (policy.ts).
       clientRegistrationCallback: ({ clientMetadata }) => {
@@ -62,7 +68,10 @@ function providerFor(origin: string): OAuthProvider<Env> {
 }
 
 export default {
-  fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    // /admin/* is outside the OAuth flow: it has its own bearer (ADMIN_TOKEN).
+    const admin = await handleAdmin(request, env);
+    if (admin) return admin;
     return providerFor(new URL(request.url).origin).fetch(request, env, ctx);
   },
 };
