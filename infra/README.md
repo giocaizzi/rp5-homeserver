@@ -50,7 +50,7 @@ Services join `rp5_public` to receive nginx routing without exposing ports.
 
 ## 🔐 Secrets
 
-File-based secrets in `./secrets/` on the Pi (gitignored). Source of truth: Secrets Manager project `rp5-homeserver`, key `infra_<file stem>`; `sync_infra.sh` writes the files (the Mac holds none).
+File-based secrets in `./secrets/` on the Pi (gitignored). Copy loaded from the vault (`scripts/bw_to_bws.sh`): Secrets Manager project `rp5-homeserver`, key `infra_<file stem>`; `sync_infra.sh` writes the files (the Mac holds none).
 
 | Secret | File | Purpose |
 |--------|------|---------|
