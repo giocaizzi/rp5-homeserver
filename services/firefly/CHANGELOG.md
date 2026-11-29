@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.2](https://github.com/giocaizzi/rp5-homeserver/compare/firefly-v0.5.1...firefly-v0.5.2) (2026-11-29)
+
+
+### Documentation
+
+* **firefly:** fix stale stack and connector secret docs ([#631](https://github.com/giocaizzi/rp5-homeserver/issues/631)) ([f339275](https://github.com/giocaizzi/rp5-homeserver/commit/f339275d1e0d459d779c111a27350e2ab13832f9))
+
 ## [0.5.1](https://github.com/giocaizzi/rp5-homeserver/compare/firefly-v0.5.0...firefly-v0.5.1) (2026-11-29)
 
 

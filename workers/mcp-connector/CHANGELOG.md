@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.3](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.8.2...mcp-connector-v0.8.3) (2026-11-29)
+
+
+### Documentation
+
+* **firefly:** fix stale stack and connector secret docs ([#631](https://github.com/giocaizzi/rp5-homeserver/issues/631)) ([f339275](https://github.com/giocaizzi/rp5-homeserver/commit/f339275d1e0d459d779c111a27350e2ab13832f9))
+
 ## [0.8.2](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.8.1...mcp-connector-v0.8.2) (2026-11-29)
 
 
