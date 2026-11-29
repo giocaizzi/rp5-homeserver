@@ -137,7 +137,9 @@ snapshot() {
   while IFS= read -r t; do
     name=$(jq -r '.name' <<<"$t")
     ann=$(jq -c '.annotations // null' <<<"$t")
-    schema=$(jq -S -c '.inputSchema // null' <<<"$t")
+    # `.+0` re-emits every number as a double: jq 1.6 and 1.8 print a literal such as 100.0
+    # differently, and the hash must not depend on the jq of the machine that ran the check.
+    schema=$(jq -S -c '(.inputSchema // null) | walk(if type == "number" then . + 0 else . end)' <<<"$t")
     # shellcheck disable=SC2086  # $sum is a fixed command with an optional argument
     hash=$(printf '%s' "$schema" | $sum | cut -d' ' -f1)
     out=$(jq -c --arg n "$name" --argjson a "$ann" --arg h "$hash" '. + [{name:$n,annotations:$a,inputSchemaHash:$h}]' <<<"$out")
