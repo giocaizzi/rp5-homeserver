@@ -87,6 +87,12 @@ services:
       - PROXY_HOST=browser_egress
       - PROXY_PORT=3128
       - PROXY_PROTOCOL=http
+      # Node's own fetches (GeoIP database, ad-block add-on downloads) ignore
+      # PROXY_*; without these the browser never launches on the internal net.
+      - NODE_USE_ENV_PROXY=1
+      - HTTP_PROXY=http://browser_egress:3128
+      - HTTPS_PROXY=http://browser_egress:3128
+      - NO_PROXY=localhost,127.0.0.1,::1
       # Bounded for the Pi (2 GB limit below).
       - MAX_SESSIONS=2
       - MAX_TABS_PER_SESSION=4
@@ -157,6 +163,9 @@ services:
     hostname: browser-egress
     expose:
       - "3128"
+    environment:
+      # Pebble only forwards service output (the access log) to stdout when verbose.
+      - PEBBLE_VERBOSE=1
     volumes:
       - ./squid.conf:/etc/squid/squid.conf:ro
     networks:
