@@ -2,7 +2,7 @@
  * Who may connect, and where tokens may be sent.
  *
  * - Group allowlist: an email may use this server if it belongs to one of the
- *   server's ALLOW_GROUPS (registry.json `allow`); membership comes from
+ *   server's ALLOW_GROUPS (the keys of registry.json `groups`); membership comes from
  *   MCP_GROUPS, or ALLOWED_EMAILS as group `owner` while MCP_GROUPS is unset.
  *   Checked at login, on every token refresh and on every /mcp call, so removing
  *   an address (and redeploying) cuts it off at once instead of when its 30-day
@@ -43,11 +43,16 @@ function groups(env: Env): Record<string, string[]> {
   return { owner: list(env.ALLOWED_EMAILS) };
 }
 
-export function isAllowedEmail(env: Env, email: string | undefined): boolean {
-  if (!email) return false;
+/** The server's allowed groups (the keys of registry.json `groups`) this email belongs to. */
+export function groupsOf(env: Env, email: string | undefined): string[] {
+  if (!email) return [];
   const target = email.toLowerCase();
   const members = groups(env);
-  return list(env.ALLOW_GROUPS).some((g) =>
-    Object.hasOwn(members, g) && members[g].some((e) => e.trim().toLowerCase() === target),
+  return list(env.ALLOW_GROUPS).filter(
+    (g) => Object.hasOwn(members, g) && members[g].some((e) => e.trim().toLowerCase() === target),
   );
+}
+
+export function isAllowedEmail(env: Env, email: string | undefined): boolean {
+  return groupsOf(env, email).length > 0;
 }

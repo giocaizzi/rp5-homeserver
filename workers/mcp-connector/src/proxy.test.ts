@@ -6,6 +6,13 @@ const env = {
   SERVICE_NAME: "test",
   UPSTREAM_URL: "https://upstream.example/mcp",
   ALLOW_GROUPS: "owner",
+  POLICY: JSON.stringify({
+    id: "test",
+    groups: { owner: "write" },
+    risk: "write",
+    tools: { allow: ["*"], deny: ["forbidden"], default: "allow" },
+    codemode: "off",
+  }),
   ALLOWED_EMAILS: "owner@example.com",
   UPSTREAM_BEARER: "app-bearer",
   CF_ACCESS_CLIENT_ID: "cf-id",
@@ -126,5 +133,133 @@ describe("proxy access", () => {
     const resp = await proxyHandler.fetch(post("{}"), env, { props: { email: "gone@example.com" } } as typeof ctx);
     expect(resp.status).toBe(403);
     expect(seen).toHaveLength(0);
+  });
+});
+
+const rpc = (method: string, params?: unknown, id: number | string = 7) => JSON.stringify({ jsonrpc: "2.0", id, method, params });
+const callBody = (name: string) => rpc("tools/call", { name, arguments: {} });
+interface RpcErrorBody {
+  error: { code: number; message: string };
+}
+async function errorOf(r: Response): Promise<RpcErrorBody["error"]> {
+  const body = (await r.json()) as RpcErrorBody; // Response.json() is untyped; the callers assert the fields
+  return body.error;
+}
+
+describe("proxy policy: tools/call", () => {
+  it("forwards an allowed call verbatim", async () => {
+    const seen = upstream(() => new Response("{}"));
+    const body = callBody("get_thing");
+    const resp = await proxyHandler.fetch(post(body), env, ctx);
+    expect(resp.status).toBe(200);
+    expect(seen).toHaveLength(1);
+    expect(seen[0].body).toBe(body);
+  });
+
+  it("answers a denied call with a JSON-RPC error and never calls upstream", async () => {
+    const seen = upstream(() => new Response("{}"));
+    const resp = await proxyHandler.fetch(post(callBody("forbidden")), env, ctx);
+    expect(seen).toHaveLength(0);
+    expect(resp.status).toBe(200);
+    expect(resp.headers.get("content-type")).toBe("application/json");
+    expect(await resp.json()).toEqual({
+      jsonrpc: "2.0",
+      id: 7,
+      error: { code: -32003, message: "Tool call denied by policy (tool-denied)" },
+    });
+  });
+
+  it("takes method and name from the body when the headers are absent", async () => {
+    const seen = upstream(() => new Response("{}"));
+    await proxyHandler.fetch(post(callBody("forbidden")), env, ctx);
+    expect(seen).toHaveLength(0);
+  });
+
+  it("refuses a body that disagrees with its Mcp-Name header", async () => {
+    const seen = upstream(() => new Response("{}"));
+    const resp = await proxyHandler.fetch(post(callBody("forbidden"), { "mcp-method": "tools/call", "mcp-name": "get_thing" }), env, ctx);
+    expect(seen).toHaveLength(0);
+    expect(resp.status).toBe(400);
+  });
+
+  it("refuses a tools/call hidden behind a harmless Mcp-Method header", async () => {
+    const seen = upstream(() => new Response("{}"));
+    const resp = await proxyHandler.fetch(post(callBody("forbidden"), { "mcp-method": "tools/list" }), env, ctx);
+    expect(seen).toHaveLength(0);
+    expect(resp.status).toBe(400);
+  });
+
+  it("enforces the header name when the body is not JSON", async () => {
+    const seen = upstream(() => new Response("{}"));
+    const resp = await proxyHandler.fetch(post("not json", { "mcp-method": "tools/call", "mcp-name": "forbidden" }), env, ctx);
+    expect(seen).toHaveLength(0);
+    expect((await errorOf(resp)).code).toBe(-32003);
+  });
+
+  it("refuses JSON-RPC batches", async () => {
+    const seen = upstream(() => new Response("{}"));
+    const resp = await proxyHandler.fetch(post(`[${callBody("forbidden")}]`), env, ctx);
+    expect(seen).toHaveLength(0);
+    expect(resp.status).toBe(400);
+  });
+
+  it("refuses a tools/call without a name", async () => {
+    const seen = upstream(() => new Response("{}"));
+    const resp = await proxyHandler.fetch(post(rpc("tools/call", {})), env, ctx);
+    expect(seen).toHaveLength(0);
+    expect((await errorOf(resp)).message).toContain("missing-tool-name");
+  });
+
+  it("fails closed when the Worker has no policy", async () => {
+    const seen = upstream(() => new Response("{}"));
+    const bare = { ...env, POLICY: undefined } as Env;
+    const resp = await proxyHandler.fetch(post(callBody("get_thing")), bare, ctx);
+    expect(seen).toHaveLength(0);
+    expect((await errorOf(resp)).message).toContain("no-policy");
+  });
+
+  it("passes non-tool methods through", async () => {
+    const seen = upstream(() => new Response("{}"));
+    await proxyHandler.fetch(post(rpc("ping")), env, ctx);
+    expect(seen).toHaveLength(1);
+  });
+});
+
+describe("proxy policy: tools/list", () => {
+  const list = {
+    jsonrpc: "2.0",
+    id: 7,
+    result: { tools: [{ name: "get_thing" }, { name: "forbidden" }], nextCursor: "c1", ttlMs: 5000, cacheScope: "private", resultType: "complete" },
+  };
+
+  it("drops the tools the caller may not call and keeps every other field", async () => {
+    upstream(() => new Response(JSON.stringify(list), { headers: { "content-type": "application/json", "content-length": "999" } }));
+    const resp = await proxyHandler.fetch(post(rpc("tools/list")), env, ctx);
+    expect(resp.headers.get("content-length")).toBeNull();
+    expect(await resp.json()).toEqual({ ...list, result: { ...list.result, tools: [{ name: "get_thing" }] } });
+  });
+
+  it("filters an SSE reply event by event and keeps the other lines", async () => {
+    const sse = `event: message\nid: 1\ndata: ${JSON.stringify(list)}\n\nevent: ping\ndata: {}\n\n`;
+    upstream(() => new Response(sse, { headers: { "content-type": "text/event-stream" } }));
+    const resp = await proxyHandler.fetch(post(rpc("tools/list")), env, ctx);
+    const text = await resp.text();
+    expect(text).toBe(
+      `event: message\nid: 1\ndata: ${JSON.stringify({ ...list, result: { ...list.result, tools: [{ name: "get_thing" }] } })}\n\nevent: ping\ndata: {}\n\n`,
+    );
+  });
+
+  it("returns an upstream error reply unchanged", async () => {
+    upstream(() => new Response("boom", { status: 500, headers: { "content-type": "text/plain" } }));
+    const resp = await proxyHandler.fetch(post(rpc("tools/list")), env, ctx);
+    expect(resp.status).toBe(500);
+    expect(await resp.text()).toBe("boom");
+  });
+
+  it("leaves a reply that is not a tools list alone", async () => {
+    const reply = JSON.stringify({ jsonrpc: "2.0", id: 7, error: { code: -32601, message: "nope" } });
+    upstream(() => new Response(reply, { headers: { "content-type": "application/json" } }));
+    const resp = await proxyHandler.fetch(post(rpc("tools/list")), env, ctx);
+    expect(await resp.text()).toBe(reply);
   });
 });
