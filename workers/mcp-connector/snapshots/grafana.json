@@ -1,0 +1,697 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Manage alerting routing"
+      },
+      "inputSchemaHash": "3952615691f64675ef5be10ab35090d73217680eea338acde64a0cc21883bf3a",
+      "name": "alerting_manage_routing"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Read alert rules"
+      },
+      "inputSchemaHash": "2b754cb5d162ff10f321ec75bd834c786eb06bacb97227b1d20294c4044073da",
+      "name": "alerting_rules_read"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Read alerting silences"
+      },
+      "inputSchemaHash": "e6f827e7459fa81d9425582cc956593f9e745f5b4f54522a264ba8f6f6c18b4c",
+      "name": "alerting_silences_read"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Analyze Loki label strategy"
+      },
+      "inputSchemaHash": "c085ebc660e03fbdb438a0ffac4a67f38483ac061ad86d7b28764845801cda94",
+      "name": "analyze_loki_labels"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Check datasources health"
+      },
+      "inputSchemaHash": "a165100ee359e82369be5d092d9395a13f811d65731fbcb359b5ec587ff8f03a",
+      "name": "check_datasources_health"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Diff Tempo traces"
+      },
+      "inputSchemaHash": "4fffcffbfd4bced5dffd7216dfee090a5580a0710d43586f0ab54cf9a975a6eb",
+      "name": "diff_tempo_traces"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Generate navigation deeplink"
+      },
+      "inputSchemaHash": "7cb2d265c06c5e9f3b73695c01cd9dd3ee60cafdb29505c7d330ae0979024ba3",
+      "name": "generate_deeplink"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get IRM alert group"
+      },
+      "inputSchemaHash": "eb5342c97e31ab1455ba8057fb7aaf3430a6af99f0df030a02988e468dd9e805",
+      "name": "get_alert_group"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Annotation Tags"
+      },
+      "inputSchemaHash": "35bc327ce1434c78a5586c278e03e6d1d53e5975354628397354609ae2e90d70",
+      "name": "get_annotation_tags"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Annotations"
+      },
+      "inputSchemaHash": "62af628312f7e051a74f7c39e01c23abd0add0ac1d1e8227eb7276f26e2cd116",
+      "name": "get_annotations"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get assertions summary"
+      },
+      "inputSchemaHash": "57222dce6af3d3ded518836d74b77a84b255b80e3b6fd39d5be0b5a6b8b3bef5",
+      "name": "get_assertions"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get current on-call users"
+      },
+      "inputSchemaHash": "67d0cdf942a83c89515a06d124c028574e33d9d195e391b46112c37674a23a7e",
+      "name": "get_current_oncall_users"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get dashboard details"
+      },
+      "inputSchemaHash": "ed0a4aea00e1a57dc8ce59ff616da2828e1c52de1d9b43ed79fe23731b2ba8db",
+      "name": "get_dashboard_by_uid"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get dashboard panel queries"
+      },
+      "inputSchemaHash": "518fc9b6298b3699706d7792b7b3d634f9a283e383247abca7f3a18b30969237",
+      "name": "get_dashboard_panel_queries"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get dashboard property"
+      },
+      "inputSchemaHash": "39856b2cc396c32c19b1b2da7626e1726a0c7afae03bc09c38354b20d412ee65",
+      "name": "get_dashboard_property"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get dashboard summary"
+      },
+      "inputSchemaHash": "693ebf45320ff4e850a20f03389d9c2d7d4c2d3b793fc0db5cfff8d23c9f4ba8",
+      "name": "get_dashboard_summary"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get datasource"
+      },
+      "inputSchemaHash": "6d73511454d11b5fa5867da03f5eb0c25265f479e7070da8d2f831733a642bf8",
+      "name": "get_datasource"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Get Doc"
+      },
+      "inputSchemaHash": "635812c3344a492df998fe63251844cefc2d3658a56e738e448871f2a0052f8c",
+      "name": "get_doc"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get incident details"
+      },
+      "inputSchemaHash": "34f55dfc8fae4b753762d13c7757442e995e27a6ae286a93a3378d232eac4df2",
+      "name": "get_incident"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get OnCall shift"
+      },
+      "inputSchemaHash": "93db9341ab273175e25ae3822e852e8701139d1061bf0158694f6ddf1c37439c",
+      "name": "get_oncall_shift"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get panel or dashboard image"
+      },
+      "inputSchemaHash": "e8e72b71c2949a32e7ceb9514b49f0824a62bd1dca7a0da0419e8d997a678fc7",
+      "name": "get_panel_image"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get plugin"
+      },
+      "inputSchemaHash": "8a3298d9847784ce4d384773cecb259266f9df33cbcd95bf5483af2a3c8ac459",
+      "name": "get_plugin"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get snapshot"
+      },
+      "inputSchemaHash": "8abdf46edf2465048dd554a3f41a44d84b7fd2b3320d6b0cc3cf4ccdad22881e",
+      "name": "get_snapshot"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Tempo trace"
+      },
+      "inputSchemaHash": "2246b35654463121762043e75919ecdbfeffb2c23263a725e17e43c83889b49f",
+      "name": "get_tempo_trace"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get TraceQL documentation"
+      },
+      "inputSchemaHash": "df8837b88b17eb177f9254b838e7ee5f41655c579a7e915a87d5771e3544644e",
+      "name": "get_tempo_traceql_docs"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Grafana API request"
+      },
+      "inputSchemaHash": "8cad5d2e94117ff51308bc54b607f1e862028f6597555ad1935a38c281776277",
+      "name": "grafana_api_request"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List IRM alert groups"
+      },
+      "inputSchemaHash": "64e5cec79ce2efbacd7ceb4e2888af9bb336b044bd583402be2303c964cf6a37",
+      "name": "list_alert_groups"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List dashboard versions"
+      },
+      "inputSchemaHash": "b057b26b89554e883b11a5a4822ce80029eeee77c681a316e9cbaf8c755bc13c",
+      "name": "list_dashboard_versions"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List datasources"
+      },
+      "inputSchemaHash": "834a893f486d1b2b92e50b6b1c001567eab93e2e91478c48885f4c7b3299993a",
+      "name": "list_datasources"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List incident custom fields"
+      },
+      "inputSchemaHash": "17f358b73c90d7d843f292abd9396e0b12463f22f3c157465180d6e9855a2acf",
+      "name": "list_incident_custom_fields"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List incidents"
+      },
+      "inputSchemaHash": "6141835d3ca1377bab75629afa06711e25bdf43f57649c86889fda1ddc95866d",
+      "name": "list_incidents"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Loki label names"
+      },
+      "inputSchemaHash": "c58b0df163e6c37115d5097f7c4ca431bd0e4485c1a904859569203b3bc3fcce",
+      "name": "list_loki_label_names"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Loki label values"
+      },
+      "inputSchemaHash": "0e6a6642f9d97a0444665d37cdd73b9ef371127cb995757e3ed14ad4a146482c",
+      "name": "list_loki_label_values"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List OnCall schedules"
+      },
+      "inputSchemaHash": "6422e677437cbd6575c990527a833a906a0332fa84b5e4b04cbdc041fd01883b",
+      "name": "list_oncall_schedules"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List OnCall teams"
+      },
+      "inputSchemaHash": "f93c8513ad383e2fae653b985b6f928590a1def6ea0a464c7a5d40f037db6a5f",
+      "name": "list_oncall_teams"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List OnCall users"
+      },
+      "inputSchemaHash": "057893371625a1d2ba43c3e4ae780dd797090737b95ee88fd972b34375a1f35a",
+      "name": "list_oncall_users"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Prometheus label names"
+      },
+      "inputSchemaHash": "1abb5f5534c643582b068cdc19c1860467c6fd4a77e937ddd60d11fe05ca7e99",
+      "name": "list_prometheus_label_names"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Prometheus label values"
+      },
+      "inputSchemaHash": "ccacd0a00508cdb25e9f37501f262c15a4b8cc0d77085c1920d1b8ff556b909a",
+      "name": "list_prometheus_label_values"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Prometheus metric metadata"
+      },
+      "inputSchemaHash": "f93891aa106777c35b82bcf79e5e685b3362e2a0dd03dc4d914d1b1f340e64b0",
+      "name": "list_prometheus_metric_metadata"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Prometheus metric names"
+      },
+      "inputSchemaHash": "dd07d3c175ce35519dbceeb706af78efa3a1a376448bc738380fee9230c102fe",
+      "name": "list_prometheus_metric_names"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List provisioning repositories"
+      },
+      "inputSchemaHash": "99334726611ccf58a148b0814696bfa6fe08c1b2d027e946beccf5a74331c9aa",
+      "name": "list_provisioning_repositories"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Pyroscope label names"
+      },
+      "inputSchemaHash": "25573cbfeaf5ebad72846063731a4348a860511c2ba1c0666204cc8b6044b323",
+      "name": "list_pyroscope_label_names"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Pyroscope label values"
+      },
+      "inputSchemaHash": "874979e170c7c24960e1eec682f2604fe8637c6624ff9036d586f58bfc44b9de",
+      "name": "list_pyroscope_label_values"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Pyroscope profile types"
+      },
+      "inputSchemaHash": "593a321e4ef8bfbdcfd211f4eddaa5ff98c316686d206a50ac2a9b2ab2187c36",
+      "name": "list_pyroscope_profile_types"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List snapshots"
+      },
+      "inputSchemaHash": "dae2ec637f9d5eb15449462951ca5ce6371708be5d858ee9791ae799fc8d0245",
+      "name": "list_snapshots"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Tempo attribute names"
+      },
+      "inputSchemaHash": "1d2dbcea923657888f626bb91c0f510dd565b57b28be11866c9968df5c4d2756",
+      "name": "list_tempo_attribute_names"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Tempo attribute values"
+      },
+      "inputSchemaHash": "fb8b064441429ea1446f4ace2b92ddc23d61d53c99abaa1dbe72f7940b05fd6d",
+      "name": "list_tempo_attribute_values"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Query Loki logs"
+      },
+      "inputSchemaHash": "b84fac2eb71d5686cc6bfb1d5d8d69b4519fa4c461863bb10de668ed8a5d01e6",
+      "name": "query_loki_logs"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Query Loki patterns"
+      },
+      "inputSchemaHash": "92364b898154f12de4907a135357bde53f95df924f8d561fda7bea13de071daa",
+      "name": "query_loki_patterns"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Loki log statistics"
+      },
+      "inputSchemaHash": "946842965787610145e6f1022086ec733a820fc02029592d4b2edecd3951bc1a",
+      "name": "query_loki_stats"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Query Prometheus metrics"
+      },
+      "inputSchemaHash": "01fc673f0fda526cecfc78baa5531f892ddd13abf0fc817172cf3ec55ed6b437",
+      "name": "query_prometheus"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Query Prometheus histogram percentile"
+      },
+      "inputSchemaHash": "b427ff70cc1279b84d3f91743d803ca0cb3a6953f0b2bf50d4ff547ea47c5560",
+      "name": "query_prometheus_histogram"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Query Pyroscope"
+      },
+      "inputSchemaHash": "56aaa52e71950264def5decca187ec66e95b745244e1fa3a64de4f8738921351",
+      "name": "query_pyroscope"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Query Tempo metrics"
+      },
+      "inputSchemaHash": "24dcc4ba990ff38e71a977a62aa21ccbe89176080f04b264a8b0e479c3cd6676",
+      "name": "query_tempo_metrics"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Show Grafana App"
+      },
+      "inputSchemaHash": "cc7deb5a1fd6e1d1caed678e3d1b48403bfa8c416cfe4e35f9c39323d45fce2c",
+      "name": "render_grafana_app"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search dashboards"
+      },
+      "inputSchemaHash": "c85b36e17bb31d094213b33699ea4cdf23c4b17d6430ac32b7f1a44de603269b",
+      "name": "search_dashboards"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Search Docs"
+      },
+      "inputSchemaHash": "a772417a86770e8ef22bc5d49e6628901c3ea0aa62603a8ce2c57feab74b9d49",
+      "name": "search_docs"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search folders"
+      },
+      "inputSchemaHash": "41f3187361f65b750896e1b31d22121e2e76d3fb50b00a9dde5b91b69b54c86a",
+      "name": "search_folders"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Search plugins"
+      },
+      "inputSchemaHash": "f62c17bec25bde6b96bce5c15c884f4ca484ed3e4a7bd7093f9e92076437d067",
+      "name": "search_plugin_information"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search Tempo traces"
+      },
+      "inputSchemaHash": "04f72308522fc076789653159b17b513d73f91762f6629b17adf6303c3de8c10",
+      "name": "search_tempo_traces"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Suggest Alloy label enforcement config"
+      },
+      "inputSchemaHash": "e218aae7d352bae5afaa1d1a40f766b5447269863df52556bb175e3e19edaae5",
+      "name": "suggest_loki_alloy_label_config"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get current user info"
+      },
+      "inputSchemaHash": "99334726611ccf58a148b0814696bfa6fe08c1b2d027e946beccf5a74331c9aa",
+      "name": "user_info"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Validate provisioning file"
+      },
+      "inputSchemaHash": "f529e7019301538651cba4b7bcb5269367e50264d083f7855dbd38efcfe42c86",
+      "name": "validate_provisioning_file"
+    }
+  ]
+}

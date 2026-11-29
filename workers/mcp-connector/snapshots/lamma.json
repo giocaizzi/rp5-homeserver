@@ -1,0 +1,58 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "a3004420f5bda00ae1b49f615093203c37a4ced821c73e6cfbf881a9694afb88",
+      "name": "find_place"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "1ee46a00c12b8ff24754c1ab3def12b7bba548b75ce195bea0cc19adeef8a016",
+      "name": "get_chart"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "99334726611ccf58a148b0814696bfa6fe08c1b2d027e946beccf5a74331c9aa",
+      "name": "get_runs"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "3837d8034546244deca2442b9446bb6353a4040b836b0895855c09ccc48bb032",
+      "name": "get_sea_bulletin"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "ff965f22c241e91df0d10b8e3e1f05f8d0e45c6d54469b19f7b42526f7ff7759",
+      "name": "get_sea_forecast"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "2f0dd63cdaa4eabd104d94d2bf0e74b0d00eae5fc13152d0053a2e16a3b989d3",
+      "name": "list_areas"
+    }
+  ]
+}

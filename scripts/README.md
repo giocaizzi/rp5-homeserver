@@ -83,9 +83,25 @@ Re-running is safe (re-registers with `--replace`). See [docs/gitops.md](../docs
 
 ---
 
+### bw_to_bws.sh
+
+Loads Bitwarden Secrets Manager from the personal Bitwarden vault. `bw` is the source of truth and holds every secret; Secrets Manager holds only the subset deployments and CI need, so it is only ever written from `bw`, never read back into it. When a secret exists only in Secrets Manager, create its `bw` item first (login item, value in the password field), add a row to the map, then run the script.
+
+```bash
+./scripts/bw_to_bws.sh --dry-run   # show CREATE / UPDATE / ORPHAN, change nothing
+./scripts/bw_to_bws.sh             # create or update changed secrets
+./scripts/bw_to_bws.sh --prune     # also delete secrets absent from the map
+```
+
+**Required:** `BW_SESSION` (unlocked `bw`, unlock it in your own terminal), `BWS_ACCESS_TOKEN` with **write** access (the read-only machine token of CI is not enough), `bw`, `bws`, `jq`.
+
+`vault-map.tsv` lists `bws_key`, `bw_item`, `field` (`password`, `username`, `notes` or `field:<name>`) and `bws_project`; it holds names only. Values stay in memory and are never printed. Item names in `bw` follow `rp5-<service>-<kind>[-<detail>]`. The value reaches `bws` as an argument (the tool has no stdin option), visible to local processes for the length of the call: run it on a machine you alone use.
+
+Rotation: change the value in `bw`, run the script, then redeploy (`create_secrets.sh <stack>` or the infra release).
+
 ### create_secrets.sh
 
-Syncs Docker Swarm external secrets for a service stack from the **Bitwarden Secrets Manager** project `rp5-homeserver` (single source of truth; no local secret files). Used for services deployed via Portainer Remote Stacks.
+Syncs Docker Swarm external secrets for a service stack from the **Bitwarden Secrets Manager** project `rp5-homeserver` (a copy loaded from the personal Bitwarden vault by `bw_to_bws.sh`; no local secret files). Used for services deployed via Portainer Remote Stacks.
 
 **Required Environment Variables:**
 - `PI_SSH_USER` - SSH username for the Pi
@@ -178,6 +194,14 @@ CPU_THRESHOLD=5 RUNTIME_THRESHOLD=120 PI_SSH_USER=pi ./kill_stuck_processes.sh
 ### smartd_ntfy.sh
 
 `smartd -M exec` hook that publishes NVMe/SMART alerts to ntfy topic `rp5` (tag `smartd`, priority high). Runs on the Pi host as root, called by `smartd`, not by hand. Reads `NTFY_URL`, `NTFY_TOPIC` and `NTFY_TOKEN_FILE` (plus optional `NTFY_CURL_OPTS`, extra curl flags) from `/etc/smartd_ntfy.env` (root-only); the credential never appears on a command line. Install and wiring: [docs/setup.md](../docs/setup.md#nvme-health-smart).
+
+---
+
+### mcp-discover.sh
+
+Read-only probe of the upstream MCP servers in `workers/mcp-connector/registry.json` for MCP 2026-07-28 readiness: prints one row per server with whether `server/discover` answers, the supported protocol versions and the `tools/list` count. It never calls a tool, but it hits live upstreams with real credentials, so run it deliberately.
+
+**Usage:** `DOMAIN=<domain> scripts/mcp-discover.sh [--write | --check] [id ...]` (default: every id with `enabled` not `false`; a disabled server is skipped even when named). `--write` also writes `workers/mcp-connector/snapshots/<id>.json` (tool names, annotations, SHA-256 of each canonical input schema). `--check` compares the live tools with the committed snapshot, prints the differences and exits 1 on drift (2 when an upstream cannot be listed); a server with no snapshot is unpinned, not drift, and a snapshot file not registered in `src/snapshots.ts` is drift. `--check` is what the weekly `mcp-drift.yml` runs. Per id `<ID>` (upper case, `-` as `_`) it reads `MCP_BEARER_<ID>` (an id without it is skipped), `CF_ACCESS_CLIENT_ID_<ID>` / `CF_ACCESS_CLIENT_SECRET_<ID>` and optionally `MCP_EXTRA_HEADERS_<ID>` (JSON). Credentials reach `curl` on stdin and are never printed.
 
 ---
 

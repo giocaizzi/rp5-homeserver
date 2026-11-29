@@ -50,10 +50,12 @@ jobs:
           ONLY: ${{ inputs.env || 'all' }}
         run: |
           ./render-config.sh --check
-          matrix=$(jq -c --arg only "$ONLY" '[.servers | keys_unsorted[]
+          matrix=$(jq -c --arg only "$ONLY" '[.servers | to_entries[]
+            | select(.value.enabled != false)
+            | .key
             | select($only == "all" or . == $only)
             | {id: ., kv: "KV_ID_\(ascii_upcase | gsub("-"; "_"))"}]
-            | if length == 0 then error("no server \($only) in registry.json") end' registry.json)
+            | if length == 0 then error("no enabled server \($only) in registry.json") end' registry.json)
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   deploy:

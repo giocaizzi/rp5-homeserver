@@ -58,6 +58,14 @@ The runtime stacks deploy **when their release is published**, not on merge to `
 - Both Pi deploys also accept **`workflow_dispatch`** for manual runs (infra: `pull`/`restart`; services: a single `stack`).
 - **Why `cloud/` is excluded:** Terraform is desired-state — release-gating it would let `main` diverge from applied infra until a release is cut. Its review gate is the plan (`ci.yml`), and merge applies it. release-please still versions `cloud` (`cloud-vX.Y.Z`) for the changelog/tag record.
 
+### One heavy deploy at a time
+
+A batched Release PR fans out into one deploy per component, all at once. The Pi (8 GB) does not survive several heavy stack deploys in parallel: on 2026-11-29 an infra redeploy plus the browser, mcp-stdio and observability stacks exhausted its RAM and dropped SSH and the tunnel ([incident](./RUNBOOKS/browser.md#incident-2026-11-29)).
+
+- Heavy deploys are `infra` and any `services/<stack>` with a container memory limit of 1 GiB or more (for example ai, browser, calibre, crm, langfuse, mcp-stdio, n8n, observability). `cloud` and `mcp-connector` do not run on the Pi.
+- When a Release PR carries more than one heavy component, do not merge it as is: split it by merging the feature PRs and their Release PRs one at a time, or redeploy the components one by one (`workflow_dispatch` with a single `stack`) and wait for each to settle.
+- Before merging a Release PR, check `ssh pi.local free -m`: available memory above 2 GiB, and no other deploy running (`gh run list --workflow deploy-services.yml --status in_progress`, and the same for `deploy-infra.yml`).
+
 ## Versioning policy
 
 - **`infra` is the one mature line** (`vX.Y.Z`, seeded `1.13.0`), the only component past `1.0.0`. Normal SemVer applies: `feat`→minor, `fix`/`perf`/`refactor`→patch, `feat!`/`BREAKING CHANGE:`→major.

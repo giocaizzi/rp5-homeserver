@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/giocaizzi/rp5-homeserver/compare/n8n-v0.4.0...n8n-v0.4.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **n8n:** bump n8nio/n8n from 2.49.5 to 2.49.7 in /services/n8n in the n8n group ([#649](https://github.com/giocaizzi/rp5-homeserver/issues/649)) ([4ff8fe4](https://github.com/giocaizzi/rp5-homeserver/commit/4ff8fe4bd24a24f63828cff9216c7e53b01baa7f))
+
 ## [0.4.0](https://github.com/giocaizzi/rp5-homeserver/compare/n8n-v0.3.0...n8n-v0.4.0) (2026-11-25)
 
 

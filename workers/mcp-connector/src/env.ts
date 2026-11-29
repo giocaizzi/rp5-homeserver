@@ -19,8 +19,10 @@ export interface Env {
   UPSTREAM_URL: string;
   /** Authorization scheme for UPSTREAM_BEARER; defaults to "Bearer" (Langfuse: "Basic"). */
   UPSTREAM_AUTH_SCHEME?: string;
-  /** Comma-separated groups allowed on this server (registry.json `allow`). */
+  /** Comma-separated groups allowed on this server (the keys of registry.json `groups`). */
   ALLOW_GROUPS: string;
+  /** JSON ServerPolicy (registry.ts) of this server: id, groups, risk, tools, codemode. Unset fails closed on tools/call. */
+  POLICY?: string;
   /** JSON {"<group>": ["<email>", ...]}; empty means every ALLOWED_EMAILS address is in `owner`. */
   MCP_GROUPS?: string;
   /** Comma-separated emails: the `owner` group while MCP_GROUPS is unset. */
@@ -36,6 +38,8 @@ export interface Env {
   /** Cloudflare Access service-token credentials to traverse CF Access to the origin. */
   CF_ACCESS_CLIENT_ID: string;
   CF_ACCESS_CLIENT_SECRET: string;
+  /** Optional bearer for GET /admin/discover (src/admin.ts); the route is a 404 while unset. */
+  ADMIN_TOKEN?: string;
 }
 
 /** Props attached to the issued token; available as ctx.props in the API handler. */
