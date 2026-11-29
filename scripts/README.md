@@ -83,9 +83,25 @@ Re-running is safe (re-registers with `--replace`). See [docs/gitops.md](../docs
 
 ---
 
+### bw_to_bws.sh
+
+Loads Bitwarden Secrets Manager from the personal Bitwarden vault. `bw` is the source of truth and holds every secret; Secrets Manager holds only the subset deployments and CI need, so it is only ever written from `bw`, never read back into it. When a secret exists only in Secrets Manager, create its `bw` item first (login item, value in the password field), add a row to the map, then run the script.
+
+```bash
+./scripts/bw_to_bws.sh --dry-run   # show CREATE / UPDATE / ORPHAN, change nothing
+./scripts/bw_to_bws.sh             # create or update changed secrets
+./scripts/bw_to_bws.sh --prune     # also delete secrets absent from the map
+```
+
+**Required:** `BW_SESSION` (unlocked `bw`, unlock it in your own terminal), `BWS_ACCESS_TOKEN` with **write** access (the read-only machine token of CI is not enough), `bw`, `bws`, `jq`.
+
+`secrets-map.tsv` lists `bws_key`, `bw_item`, `field` (`password`, `username`, `notes` or `field:<name>`) and `bws_project`; it holds names only. Values stay in memory and are never printed. Item names in `bw` follow `rp5-<service>-<kind>[-<detail>]`. The value reaches `bws` as an argument (the tool has no stdin option), visible to local processes for the length of the call: run it on a machine you alone use.
+
+Rotation: change the value in `bw`, run the script, then redeploy (`create_secrets.sh <stack>` or the infra release).
+
 ### create_secrets.sh
 
-Syncs Docker Swarm external secrets for a service stack from the **Bitwarden Secrets Manager** project `rp5-homeserver` (single source of truth; no local secret files). Used for services deployed via Portainer Remote Stacks.
+Syncs Docker Swarm external secrets for a service stack from the **Bitwarden Secrets Manager** project `rp5-homeserver` (a copy loaded from the personal Bitwarden vault by `bw_to_bws.sh`; no local secret files). Used for services deployed via Portainer Remote Stacks.
 
 **Required Environment Variables:**
 - `PI_SSH_USER` - SSH username for the Pi
