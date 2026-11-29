@@ -22,7 +22,7 @@
 | Container | Image | Purpose |
 |-----------|-------|---------|
 | `postgres` (infra) | `postgres:16-alpine` | Shared PostgreSQL database |
-| firefly-app | `fireflyiii/core` | Finance app |
+| firefly-app | `ghcr.io/giocaizzi/firefly-iii:<X.Y.Z>-mcp` | Finance app: Firefly III fork with the MCP server at `/api/v1/mcp` ([MCP connector](../../docs/firefly.md#mcp-connector), [fork image](../../docs/RUNBOOKS/firefly-fork-image.md)) |
 | firefly-importer | `fireflyiii/data-importer` | Bank imports |
 | firefly-cron | `alpine` | Scheduled jobs |
 
@@ -43,7 +43,7 @@ Secrets live in the Secrets Manager project `rp5-homeserver`; `scripts/create_se
 | Secret | Source |
 |--------|--------|
 | `firefly_client_id` | Profile → OAuth → Create Personal Access Client |
-| `firefly_access_token` | Profile → OAuth → Personal Access Tokens |
+| `firefly_access_token` | Profile → OAuth → Personal Access Tokens (REST only: scheduler and auto-import; the MCP connector uses its own PAT, see [MCP connector](../../docs/firefly.md#mcp-connector)) |
 | `firefly_lunch_flow_api_key` | External: the bank-data provider's API key (Data Importer provider) |
 | `firefly_ntfy_token` | `ntfy token add --label firefly alerts` in the ntfy container (see [ntfy alert topics](../ntfy/README.md#-alert-topics)) |
 

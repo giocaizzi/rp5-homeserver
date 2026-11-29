@@ -38,14 +38,19 @@ Caveat: a top-up booked from the receiving account carries that account's date; 
 | API token | `firefly_access_token` expires within 30 days |
 | Review (Mondays) | transactions carry a tag listed in `FIREFLY_REVIEW_TAGS` |
 
-## MCP connectors
+## MCP connector
 
-The MCP endpoint `/api/v1/mcp` serves two disjoint tool sets, chosen by the `toolset` query parameter. Each tool is in exactly one, so a client with both connectors sees every tool once:
+The app image is the fork `ghcr.io/giocaizzi/firefly-iii:<X.Y.Z>-mcp` (upstream Firefly III plus the MCP server); how it is built and promoted: [Firefly fork image](./RUNBOOKS/firefly-fork-image.md).
 
-- **everyday** (default, no parameter): tools for reading, searching, totals, classification, imports, bills and rules (list/test/create/update). Use it as the always-on "Firefly" connector.
-- **admin** (`?toolset=admin`): every other tool: budgets, piggy banks, recurrences, currencies, attachments, links, object groups, webhooks, account/bill writes, rule groups, `apply-rule` and deletes of rules, accounts and categories. Add it as a second connector ("Firefly admin") and enable it only when needed.
-
-Claude Code in `~/ops` has both (`firefly` and `firefly-admin` in `~/ops/.mcp.json`). Both go through the same Worker (`mcp-connector-firefly`), which passes the query string through; see [workers/mcp-connector](../workers/mcp-connector/README.md). Any other value returns HTTP 400, and calling a tool on the wrong set returns an error naming the right one.
+- **One endpoint, every tool.** `/api/v1/mcp` serves all 61 tools (plus prompts and resources) to one connector. There is no `toolset` parameter and no admin connector any more: an old `?toolset=...` URL is ignored and gets the full set. Delete any second "Firefly admin" / `firefly-admin` connector from clients.
+- **Protocol.** MCP `2026-07-28` (stateless, via `laravel/mcp` 1.3). Clients that open with `initialize` on an older revision are still accepted. A proxy in front must forward the `MCP-Protocol-Version`, `Mcp-Method` and `Mcp-Name` headers unchanged; the Worker (`mcp-connector-firefly`, [workers/mcp-connector](../workers/mcp-connector/README.md)) does.
+- **Tokens need an MCP scope.** `mcp:use` allows every tool; OAuth tokens may instead carry `mcp:read` (read-only tools and resources) or `mcp:write` (the other tools); a call outside the scope is a `403 insufficient_scope`. A Personal Access Token created on `6.7.14-mcp` or later (from 2026-11-29) gets `mcp:use` automatically. A PAT created before has no scope: `401` on `/api/v1/mcp`, while the REST API (scheduler, Data Importer) keeps accepting it.
+- **Rotate the connector token** after deploying an image that introduces scopes: create a new PAT (Profile → OAuth → Personal Access Tokens) and pipe it into the Worker secret, never as an argument:
+  ```bash
+  <print the new PAT from your secret store> | wrangler secret put UPSTREAM_BEARER --name mcp-connector-firefly
+  ```
+- **Never `php artisan route:cache`** in the app container (or a custom entrypoint): the MCP scope registration does not run on cached routes, so new tokens get no `mcp:use` and MCP answers `401`.
+- **The app needs a real `APP_KEY`** (secret `firefly_app_key`, `base64:` + 32 random bytes, [README](../services/firefly/README.md#-secrets)); never a placeholder.
 
 ## Stack env (Portainer)
 
