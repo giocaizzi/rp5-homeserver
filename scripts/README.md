@@ -95,7 +95,7 @@ Loads Bitwarden Secrets Manager from the personal Bitwarden vault. `bw` is the s
 
 **Required:** `BW_SESSION` (unlocked `bw`, unlock it in your own terminal), `BWS_ACCESS_TOKEN` with **write** access (the read-only machine token of CI is not enough), `bw`, `bws`, `jq`.
 
-`secrets-map.tsv` lists `bws_key`, `bw_item`, `field` (`password`, `username`, `notes` or `field:<name>`) and `bws_project`; it holds names only. Values stay in memory and are never printed. Item names in `bw` follow `rp5-<service>-<kind>[-<detail>]`. The value reaches `bws` as an argument (the tool has no stdin option), visible to local processes for the length of the call: run it on a machine you alone use.
+`vault-map.tsv` lists `bws_key`, `bw_item`, `field` (`password`, `username`, `notes` or `field:<name>`) and `bws_project`; it holds names only. Values stay in memory and are never printed. Item names in `bw` follow `rp5-<service>-<kind>[-<detail>]`. The value reaches `bws` as an argument (the tool has no stdin option), visible to local processes for the length of the call: run it on a machine you alone use.
 
 Rotation: change the value in `bw`, run the script, then redeploy (`create_secrets.sh <stack>` or the infra release).
 
