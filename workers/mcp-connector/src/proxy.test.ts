@@ -374,3 +374,82 @@ describe("proxy bypass attempts", () => {
     expect(await resp.text()).not.toContain("forbidden");
   });
 });
+
+describe("discovery: search", () => {
+  const searchEnv = {
+    ...env,
+    POLICY: JSON.stringify({
+      id: "test",
+      groups: { owner: "read" },
+      risk: "read",
+      tools: { allow: ["*"], deny: ["secret_*"], default: "allow" },
+      codemode: "off",
+      discovery: "search",
+    }),
+  } as unknown as Env;
+  const catalog = {
+    jsonrpc: "2.0",
+    id: 1,
+    result: {
+      tools: [
+        { name: "list_pods", description: "List Kubernetes pods" },
+        { name: "get_logs", description: "Read the logs of a pod" },
+        { name: "secret_dump", description: "Dump secrets" },
+      ],
+    },
+  };
+  const text = (r: unknown) => JSON.parse(((r as { result: { content: { text: string }[] } }).result.content[0]).text);
+
+  it("lists only the three meta-tools, without asking the upstream", async () => {
+    const seen = upstream(() => new Response("{}"));
+    const body = (await (await proxyHandler.fetch(post(rpc("tools/list")), searchEnv, ctx)).json()) as { result: { tools: { name: string }[] } };
+    expect(body.result.tools.map((t) => t.name)).toEqual(["search_tools", "get_tool_details", "call_tool"]);
+    expect(seen).toHaveLength(0);
+  });
+
+  it("searches the upstream catalog and hides tools the policy refuses", async () => {
+    const seen = upstream(() => new Response(JSON.stringify(catalog), { headers: { "content-type": "application/json" } }));
+    const resp = await proxyHandler.fetch(post(rpc("tools/call", { name: "search_tools", arguments: { query: "pod logs" } }), { "mcp-name": "search_tools" }), searchEnv, ctx);
+    expect(text(await resp.json()).map((t: { name: string }) => t.name)).toEqual(["get_logs", "list_pods"]);
+    expect(JSON.parse(seen[0].body).method).toBe("tools/list");
+    expect(seen[0].headers.get("mcp-name")).toBeNull();
+    const none = await proxyHandler.fetch(post(rpc("tools/call", { name: "search_tools", arguments: { query: "secret" } })), searchEnv, ctx);
+    expect(text(await none.json()).map((t: { name: string }) => t.name)).not.toContain("secret_dump");
+  });
+
+  it("returns the full definition of one tool, and refuses one the policy hides", async () => {
+    upstream(() => new Response(JSON.stringify(catalog), { headers: { "content-type": "application/json" } }));
+    const ok = await proxyHandler.fetch(post(rpc("tools/call", { name: "get_tool_details", arguments: { name: "list_pods" } })), searchEnv, ctx);
+    expect(text(await ok.json()).description).toBe("List Kubernetes pods");
+    const hidden = await proxyHandler.fetch(post(rpc("tools/call", { name: "get_tool_details", arguments: { name: "secret_dump" } })), searchEnv, ctx);
+    expect(((await hidden.json()) as { result: { isError?: boolean } }).result.isError).toBe(true);
+  });
+
+  it("forwards call_tool as a plain tools/call of the target tool", async () => {
+    const seen = upstream(() => new Response("{}"));
+    await proxyHandler.fetch(
+      post(rpc("tools/call", { name: "call_tool", arguments: { name: "list_pods", arguments: { ns: "a" } }, _meta: { traceparent: "x" } }), { "mcp-name": "call_tool" }),
+      searchEnv,
+      ctx,
+    );
+    const sent = JSON.parse(seen[0].body);
+    expect(sent.params).toMatchObject({ name: "list_pods", arguments: { ns: "a" } });
+    expect(seen[0].headers.get("mcp-name")).toBe("list_pods");
+  });
+
+  it("runs call_tool through the policy: a denied target never reaches the upstream", async () => {
+    const seen = upstream(() => new Response("{}"));
+    const resp = await proxyHandler.fetch(post(rpc("tools/call", { name: "call_tool", arguments: { name: "secret_dump" } })), searchEnv, ctx);
+    expect(((await resp.json()) as { error: { code: number } }).error.code).toBe(-32003);
+    expect(seen).toHaveLength(0);
+  });
+
+  it("rejects call_tool with a bad target or a meta-tool as target", async () => {
+    const seen = upstream(() => new Response("{}"));
+    for (const args of [{}, { name: "call_tool" }, { name: "list_pods", arguments: [1] }]) {
+      const resp = await proxyHandler.fetch(post(rpc("tools/call", { name: "call_tool", arguments: args })), searchEnv, ctx);
+      expect(((await resp.json()) as { error: { code: number } }).error.code).toBe(-32602);
+    }
+    expect(seen).toHaveLength(0);
+  });
+});

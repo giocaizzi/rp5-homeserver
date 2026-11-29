@@ -29,6 +29,8 @@ export interface ServerPolicy {
   risk: ToolRisk;
   tools: ToolRules;
   codemode: "off" | "optional";
+  /** `search`: tools/list shows three meta-tools (discovery.ts) instead of the catalog. Unset = `full`. */
+  discovery?: "full" | "search";
 }
 
 export interface RegistryServer extends Omit<ServerPolicy, "id"> {
@@ -48,7 +50,7 @@ export interface Registry {
 }
 
 const SERVER_KEYS = [
-  "name", "upstream", "auth", "mode", "groups", "tools", "risk", "codemode", "extra_headers", "enabled", "note",
+  "name", "upstream", "auth", "mode", "groups", "tools", "risk", "codemode", "discovery", "extra_headers", "enabled", "note",
 ];
 const TOOLS_KEYS = ["allow", "deny", "default"];
 
@@ -90,6 +92,9 @@ export function validateRegistry(input: unknown): string[] {
     }
     if (raw.risk !== "read" && raw.risk !== "write" && raw.risk !== "admin") errors.push(`${at}.risk: must be one of read|write|admin`);
     if (raw.codemode !== "off" && raw.codemode !== "optional") errors.push(`${at}.codemode: must be off or optional`);
+    if (raw.discovery !== undefined && raw.discovery !== "full" && raw.discovery !== "search") errors.push(`${at}.discovery: must be full or search`);
+    // Meta-tools hide per-tool annotations from the client's approval UI: read-only servers only.
+    if (raw.discovery === "search" && raw.risk !== "read") errors.push(`${at}.discovery: search needs risk read`);
 
     if (!isObject(raw.tools)) {
       errors.push(`${at}.tools: must be an object {allow, deny, default}`);
@@ -109,5 +114,5 @@ export function validateRegistry(input: unknown): string[] {
 
 /** The run-time policy of one registry server. Call only on a validated registry. */
 export function policyOf(id: string, server: RegistryServer): ServerPolicy {
-  return { id, groups: server.groups, risk: server.risk, tools: server.tools, codemode: server.codemode };
+  return { id, groups: server.groups, risk: server.risk, tools: server.tools, codemode: server.codemode, ...(server.discovery ? { discovery: server.discovery } : {}) };
 }

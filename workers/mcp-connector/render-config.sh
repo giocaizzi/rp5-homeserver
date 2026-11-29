@@ -60,7 +60,7 @@ sed '/^[[:space:]]*\/\//d' wrangler.jsonc | jq \
       UPSTREAM_URL: (.upstream | gsub("\\$\\{DOMAIN\\}"; $domain)),
       UPSTREAM_AUTH_SCHEME: .auth,
       ALLOW_GROUPS: (.groups | keys_unsorted | join(",")),
-      POLICY: ({id: $id, groups, risk, tools, codemode} | tojson),
+      POLICY: ({id: $id, groups, risk, tools, codemode, discovery: (.discovery // "full")} | tojson),
       ALLOWED_EMAILS: $emails,
       MCP_GROUPS: $groups
     },
