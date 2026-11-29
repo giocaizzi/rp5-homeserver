@@ -9,7 +9,7 @@ Cloudflare Access gates the public hosts at the edge, but anything that reaches 
 | `infra/nginx/njs/cf_access.js` | Verifier (njs). RS256 signature against the team's JWKS (`https://<team>.cloudflareaccess.com/cdn-cgi/access/certs`, cached 1 h in a shared dict, refetched on an unknown `kid`), `iss`, `exp`/`nbf` (60 s skew) and the host's `aud` tag. |
 | `infra/nginx/snippets/cf-access.conf` | `auth_request` to the verifier. Included in every public server block that has a host-wide Access app or a Service Auth path. |
 | `infra/nginx/conf.d/cf-access.conf` | The per-host flag (`$cf_access_mode`: `off` / `log` / `enforce`), the Service Auth paths (`$cf_access_app`: host + path to the path-scoped app key, and `$cf_access_app_mode`: that app's own mode) and the paths Access bypasses (`$cf_access_bypass`). |
-| Swarm secret `cf_access_v3` (BWS key `infra_cf_access_v3`, mounted at `/run/secrets/cf_access`) | `{"team_domain": "<team>.cloudflareaccess.com", "aud": {"<subdomain>": "<aud tag>", "<path app key>": "<aud tag>"}}`. Private: never committed. |
+| Swarm secret `cf_access_v4` (BWS key `infra_cf_access_v4`, mounted at `/run/secrets/cf_access`) | `{"team_domain": "<team>.cloudflareaccess.com", "aud": {"<subdomain>": "<aud tag>", "<path app key>": "<aud tag>"}}`. Private: never committed. |
 
 Modes:
 
@@ -35,7 +35,7 @@ Access issues no JWT for a request let through by a **bypass** policy, so those 
 | `greenhouse` | users | `/mcp` (`greenhouse-mcp`) | none |
 | `crm` | users | `/rest` (`crm-api`) | `/mcp`, `/oauth`, `/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server` (IP: Anthropic egress ranges `160.79.104.0/21` and `153.61.208.0/20`, [published list](https://platform.claude.com/docs/en/api/ip-addresses)) |
 | `calibre` | users | none | `/opds`, `/kosync`, `/kobo` (everyone) |
-| `mcp-stdio` | owner | `/fli/mcp`, `/garmin/mcp`, `/surfline/mcp`, `/lamma/mcp` (`fli-mcp`, `garmin-mcp`, `surfline-mcp`, `lamma-mcp`) | none |
+| `mcp-stdio` | owner | `/fli/mcp`, `/garmin/mcp`, `/surfline/mcp`, `/lamma/mcp`, `/camofox/mcp` (`fli-mcp`, `garmin-mcp`, `surfline-mcp`, `lamma-mcp`, `camofox-mcp`) | none |
 | `otel` | no host-wide app | `/v1/` (`otel-ingest`) | none |
 | `netdata-mcp` | no host-wide app | `/mcp` (`netdata-mcp`) | none |
 | `langfuse-mcp` | no host-wide app | `/api/public/mcp` (`langfuse-mcp`) | none |
@@ -48,7 +48,7 @@ When a path-scoped Access app is added or changed in `cloud/main.tf`, update `$c
 1. Create the config secret from Terraform state (run in `cloud/`, with the team name in `CF_ACCESS_TEAM`; the value is never printed). Every Access application is keyed by the first label of its `name`: host-wide apps are named `<subdomain>.<zone>`, path-scoped apps `<key>.<zone>` (for example `grafana-mcp`), as `cloud/main.tf` names them all:
 
    ```bash
-   bws secret create infra_cf_access_v3 "$(terraform show -json | jq -c --arg team "$CF_ACCESS_TEAM" '
+   bws secret create infra_cf_access_v4 "$(terraform show -json | jq -c --arg team "$CF_ACCESS_TEAM" '
      {team_domain: ($team + ".cloudflareaccess.com"),
       aud: ([.values.root_module.resources[]
              | select(.type == "cloudflare_zero_trust_access_application")
@@ -58,15 +58,15 @@ When a path-scoped Access app is added or changed in `cloud/main.tf`, update `$c
 2. Add the team name and every `aud` tag to the `LEAK_PATTERNS` secret (repo and Dependabot), as for any private value.
 3. Write the secret file on the Pi before the infra release that ships the `cf_access` secret, or that deploy fails on the missing file: `BWS_ACCESS_TOKEN=<token> PI_SSH_USER=pi DOMAIN=<domain> ./scripts/sync_infra.sh`.
 
-Docker secrets are immutable: when an `aud` changes (an app recreated) or a host is added, bump the secret's version suffix (next: `cf_access_v4`, file `./secrets/cf_access_v4.json`, BWS key `infra_cf_access_v4`) and point the proxy's `source:` at it in the same infra change; keep `target: cf_access` so the verifier's path stays put.
+Docker secrets are immutable: when an `aud` changes (an app recreated) or a host is added, bump the secret's version suffix (next: `cf_access_v5`, file `./secrets/cf_access_v5.json`, BWS key `infra_cf_access_v5`) and point the proxy's `source:` at it in the same infra change; keep `target: cf_access` so the verifier's path stays put.
 
 ## Service Auth paths (log -> enforce)
 
-The 13 path-scoped service-token apps (`$cf_access_app`) start in `log` in `$cf_access_app_mode`. Roll them out in this order:
+The 14 path-scoped service-token apps (`$cf_access_app`) start in `log` in `$cf_access_app_mode`. Roll them out in this order:
 
-1. Create the BWS secret `infra_cf_access_v3` with the jq under [One-time setup](#one-time-setup), from the `cloud/` Terraform state after the Service Auth change is applied (the path apps' `aud` tags must exist).
+1. Create the BWS secret `infra_cf_access_v4` with the jq under [One-time setup](#one-time-setup), from the `cloud/` Terraform state after the Service Auth change is applied (the path apps' `aud` tags must exist).
 2. Add the new `aud` tags to `LEAK_PATTERNS` (repo and Dependabot).
-3. Run a non-local `PI_SSH_USER=pi DOMAIN=<domain> ./scripts/sync_infra.sh` to write `./secrets/cf_access_v3.json` on the Pi **before** step 4; otherwise `deploy-infra` fails on the missing file.
+3. Run a non-local `PI_SSH_USER=pi DOMAIN=<domain> ./scripts/sync_infra.sh` to write `./secrets/cf_access_v4.json` on the Pi **before** step 4; otherwise `deploy-infra` fails on the missing file.
 4. Cut the infra release.
 
 **Verify (at least 24 h of normal MCP and OTLP use).** Failures on these paths, in Loki (`service_name="proxy"` is the nginx container) or straight from the service log:
