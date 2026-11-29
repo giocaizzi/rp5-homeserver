@@ -1,5 +1,40 @@
 # Changelog
 
+## [0.11.1](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.11.0...mcp-connector-v0.11.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **mcp-connector:** mark call_tool read-only in search mode ([#668](https://github.com/giocaizzi/rp5-homeserver/issues/668)) ([64d1e9d](https://github.com/giocaizzi/rp5-homeserver/commit/64d1e9dd247e75f58b67ad368699180efe7d56a2))
+
+## [0.11.0](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.10.0...mcp-connector-v0.11.0) (2026-11-29)
+
+
+### Features
+
+* **mcp-connector:** add search-mode progressive tool discovery ([#666](https://github.com/giocaizzi/rp5-homeserver/issues/666)) ([943edd7](https://github.com/giocaizzi/rp5-homeserver/commit/943edd7b0584fa84224b868e9979df7a28907af9))
+
+## [0.10.0](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.9.0...mcp-connector-v0.10.0) (2026-11-29)
+
+
+### Features
+
+* **mcp-connector:** add audit lines and drift detection ([#661](https://github.com/giocaizzi/rp5-homeserver/issues/661)) ([46bccc2](https://github.com/giocaizzi/rp5-homeserver/commit/46bccc25043260493e4ea81c8b0dd488a7ab67eb))
+* **mcp-connector:** add the registry policy engine ([#660](https://github.com/giocaizzi/rp5-homeserver/issues/660)) ([594face](https://github.com/giocaizzi/rp5-homeserver/commit/594faceff2a3e6a3f585a65e31a54d111a9dbeff))
+* **mcp-connector:** adopt the MCP 2026-07-28 baseline ([#657](https://github.com/giocaizzi/rp5-homeserver/issues/657)) ([66835d9](https://github.com/giocaizzi/rp5-homeserver/commit/66835d932c84cfe7d4171d53b4bbe32604ab5fe2)), closes [#656](https://github.com/giocaizzi/rp5-homeserver/issues/656) [#261](https://github.com/giocaizzi/rp5-homeserver/issues/261)
+* **mcp-stdio:** drop fli MCP server ([#658](https://github.com/giocaizzi/rp5-homeserver/issues/658)) ([50b59fc](https://github.com/giocaizzi/rp5-homeserver/commit/50b59fc07ae1ebea2e7af57bbe8a1eb825b3cfc8))
+
+
+### Bug Fixes
+
+* **infra:** make Portainer MCP read-only, add LAN write sidecar ([#659](https://github.com/giocaizzi/rp5-homeserver/issues/659)) ([12ead13](https://github.com/giocaizzi/rp5-homeserver/commit/12ead13f71e045376c70ee38ab3f1c1aff5d66c2))
+* **mcp-connector:** bump the mcp-connector group across 1 directory with 3 updates ([#644](https://github.com/giocaizzi/rp5-homeserver/issues/644)) ([f0d9372](https://github.com/giocaizzi/rp5-homeserver/commit/f0d9372a25dc751ccec133a89eaf042c5a2fae41))
+
+
+### Documentation
+
+* **mcp-connector:** add the MCP control tower runbook ([#663](https://github.com/giocaizzi/rp5-homeserver/issues/663)) ([2157966](https://github.com/giocaizzi/rp5-homeserver/commit/215796632c81fe3e13a670a74fa207968c99aa29))
+
 ## [0.9.0](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.8.3...mcp-connector-v0.9.0) (2026-11-29)
 
 

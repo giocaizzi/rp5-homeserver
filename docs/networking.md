@@ -115,6 +115,17 @@ nginx reverse-proxies all `.home` domains to internal services via overlay DNS.
 
 **DNS Format**: `<stack>_<service>` (Swarm cross-stack resolution).
 
+### Portainer MCP endpoints
+
+| Endpoint | Reachable from | Access |
+|----------|----------------|--------|
+| `https://portainer.<domain>/mcp` | Internet (tunnel, via the mcp-connector Worker) | **Read-only** (`management-mcp`, `PORTAINER_READ_ONLY=1`) |
+| `https://portainer.home/mcp-rw` | LAN only (404 for any other `Host`, never routed through the tunnel) | Read + write (`management-mcp-rw`), own bearer gate token |
+
+Details and setup: [infra README](../infra/README.md#portainer-mcp).
+
+Public MCP endpoints (Worker, Access, per-tool policy): [MCP control tower](./mcp-tower.md).
+
 ## DNS Resolution
 
 Configure clients to resolve `.home` domains to the Pi's IP address.

@@ -10,11 +10,6 @@
   "stateful": true,
   "sessionTimeout": 900000,
   "mcpServers": {
-    // Google Flights (PyPI `flights`). Shared upstream: no user data.
-    "fli": {
-      "command": "/opt/mcp/fli/bin/fli-mcp",
-      "apiKeyFile": "/run/secrets/fli_api_key"
-    },
     // Garmin Connect (Taxuspt/garmin_mcp). Owner only: personal data. Tokens
     // come from a one-time interactive `garmin-mcp-auth` (docs/mcp-stdio.md).
     "garmin": {

@@ -4,7 +4,7 @@ Stdio-only MCP servers run in [`services/mcp-stdio`](../services/mcp-stdio/READM
 supergateway serves each at `https://mcp-stdio.<domain>/<id>/mcp`, one server process
 per session, behind its own API key. claude.ai and remote CLIs reach it through the
 [mcp-connector](../workers/mcp-connector/README.md) Worker. Design:
-[MCP edge](./wip/mcp-edge.md) (Phase 3). `<id>` is lowercase `[a-z0-9-]+` and is the same
+[MCP edge](./wip/mcp-edge.md) (Phase 3); policy, snapshots and drift: [MCP control tower](./mcp-tower.md). `<id>` is lowercase `[a-z0-9-]+` and is the same
 everywhere below (path, secret, Access token, registry key).
 
 One PR per component, in this order (each lands on its own; nothing is live until the
@@ -23,7 +23,7 @@ last deploy step).
 
    A Node server instead goes into `gateway/package.json` (re-lock with
    `npm install --package-lock-only --ignore-scripts`) and runs from `/opt/gateway/node_modules/.bin`.
-2. `Dockerfile`: add a venv next to fli's:
+2. `Dockerfile`: add a venv next to garmin's:
    `uv venv /opt/mcp/<id> --python 3.12 && uv pip install --python /opt/mcp/<id> --require-hashes -r /opt/mcp/requirements/<id>.txt`.
 3. `servers.jsonc`: add `"<id>": { "command": "/opt/mcp/<id>/bin/<entrypoint>", "apiKeyFile": "/run/secrets/<id>_api_key" }`.
    Optional: `"tools": [...]` to expose only some tools, `"env": {...}`.
@@ -36,7 +36,7 @@ last deploy step).
    ```sh
    docker buildx build --platform linux/arm64 --load -t rp5-mcp-stdio:test services/mcp-stdio
    docker run --rm -p 18000:8000 \
-     -v "$PWD/fli.key:/run/secrets/fli_api_key:ro" \
+     -v "$PWD/garmin.key:/run/secrets/garmin_api_key:ro" \
      -v "$PWD/<id>.key:/run/secrets/<id>_api_key:ro" rp5-mcp-stdio:test
    ```
 
@@ -46,7 +46,7 @@ last deploy step).
 
 ## 2. Access (`cloud/`, `feat(cloud):`)
 
-Copy the `fli` block at the end of `cloud/main.tf`: service token `claude-<id>-mcp`, bypass
+Copy the `garmin` block at the end of `cloud/main.tf`: service token `claude-<id>-mcp`, bypass
 policy, path-scoped app on `mcp-stdio.${var.zone_name}/<id>/mcp`, and the two sensitive
 outputs `claude_<id>_mcp_client_id` / `_secret` in `outputs.tf`. The host, DNS and nginx
 route already exist. `cloud/` applies on merge: the plan comment must show only additions.
@@ -57,7 +57,7 @@ check rejects the connector once the host is enforced.
 
 ## 3. Connector (`workers/mcp-connector`, `feat(mcp-connector):`)
 
-Registry entry: `"<id>": { "name": "...", "upstream": "https://mcp-stdio.${DOMAIN}/<id>/mcp", "auth": "Bearer", "mode": "shared", "allow": [...] }`,
+Registry entry: `"<id>": { "name": "...", "upstream": "https://mcp-stdio.${DOMAIN}/<id>/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" }`,
 then the [connector runbook](../workers/mcp-connector/README.md#-adding-a-server).
 
 ## 4. Secrets and deploy (operator)
@@ -81,7 +81,7 @@ Local CLIs: add the connector URL to `.chezmoidata/mcp.toml` in the dotfiles.
 
 Garmin Connect ([Taxuspt/garmin_mcp](https://github.com/Taxuspt/garmin_mcp), all 155
 tools, each annotated read-only / additive / destructive) is personal data and needs one
-interactive login, so it differs from fli:
+interactive login, so it differs from the other servers:
 
 - **Owner only.** `allow: ["owner"]` in the registry, never a shared group; its own Access
   app and service token as above.
@@ -110,7 +110,7 @@ interactive login, so it differs from fli:
 The `camofox` server ([`@askjo/camofox-browser-mcp`](https://www.npmjs.com/package/@askjo/camofox-browser-mcp),
 Node, in `gateway/package.json`) is a thin client: the browser itself runs in its own stack,
 [`services/browser`](../services/browser/README.md), reached over the internal
-`rp5_browser_api` network. Differences from fli:
+`rp5_browser_api` network. Differences from the other servers:
 
 - **Two stacks.** Deploy the `browser` release first; the gateway task cannot start until the
   external network `rp5_browser_api` exists, and the adapter's calls fail until
@@ -125,3 +125,16 @@ Node, in `gateway/package.json`) is a thin client: the browser itself runs in it
 - **Version coupling.** The adapter and the image move together, by hand
   ([image updates](./RUNBOOKS/image-updates.md#exceptions)).
 - Logins, egress and the smoke test: [browser runbook](./RUNBOOKS/browser.md).
+
+## Removing a server (fli)
+
+The `fli` (Google Flights) server was dropped in favour of the camofox browser. Merging
+the removal does not delete what is already deployed; the owner does, after the merge:
+
+- Delete the `mcp-connector-fli` Worker (`wrangler delete --name mcp-connector-fli`) and
+  its claude.ai connector.
+- Remove the Swarm secret on the Pi once the new `mcp-stdio` release is running (the old
+  task holds it until then): `docker secret rm mcp-stdio_fli_api_key`, and the
+  `mcp-stdio_fli_api_key` entry in Secrets Manager.
+- Build and push the `rp5-mcp-stdio` image at the tag in `docker-compose.yml`.
+- `cloud/` apply destroys the `fli-mcp` Access app and its service token.

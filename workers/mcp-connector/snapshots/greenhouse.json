@@ -1,0 +1,753 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Acknowledge alert"
+      },
+      "inputSchemaHash": "00d28d6e59971c09843f9bf3e395a61bd4c25e1a4656b7a611806262cc64c8ec",
+      "name": "acknowledge_alert"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Add irrigator"
+      },
+      "inputSchemaHash": "05a3e03dda027c636dc2ad103fb0133fb8e14b2c1150e18c9acef7b8ef11baac",
+      "name": "add_irrigator"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Add plant"
+      },
+      "inputSchemaHash": "60920dafc43773a4ac7b779e7b492b48f24a62df7c6eab93b22db0d7738dc011",
+      "name": "add_plant"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Add sensor"
+      },
+      "inputSchemaHash": "25e05808ef59abdbc04605f85cd20c9f163f3db582a4d14dfaa4bd0713029168",
+      "name": "add_sensor"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Add watering window"
+      },
+      "inputSchemaHash": "751acb913ddffcce380553e3ad3f7e5fe0fbd2e9b105a5a8ca19d11c215a50dd",
+      "name": "add_window"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false,
+        "title": "Emergency stop all irrigators"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "bulk_stop_all"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false,
+        "title": "Check all clusters"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "check_all"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false,
+        "title": "Check cluster"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "check_single"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get cluster chart data"
+      },
+      "inputSchemaHash": "2095cb6ef50c062c11a6bb819c4ba2563cd77ae139d7da5434fa128067a15ced",
+      "name": "cluster_chart_data"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get irrigation efficacy"
+      },
+      "inputSchemaHash": "d897e4d3992e61240c0fd04f216b2166d62d3e60bcfb06065211c0903d8d7521",
+      "name": "cluster_efficacy"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get cluster heatmap"
+      },
+      "inputSchemaHash": "1ee8dc1db8b8fdf799ca857afaa03020e4bd8affd516444995e8c3d350c0cca2",
+      "name": "cluster_heatmap"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get cluster insights"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "cluster_insights"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get cluster overlay"
+      },
+      "inputSchemaHash": "ceb84b10a89bb04e4aa0f1fcbfea6b17c0da22c7c9a888b249af1c5e3435afb5",
+      "name": "cluster_overlay"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get cluster status"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "cluster_status"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Create cluster"
+      },
+      "inputSchemaHash": "f288fed0f0f6d34b8d8337f130ef9f7ca849bfd147bf9ff8934d2d28892c5b3c",
+      "name": "create_cluster"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Create vacation window"
+      },
+      "inputSchemaHash": "4296fb8a3c79c81d88d5833df5d750eed03c608b5ec17feecb191b273490824d",
+      "name": "create_vacation_window"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false,
+        "title": "Delete cluster"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "delete_cluster"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false,
+        "title": "Delete irrigator"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "delete_irrigator"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false,
+        "title": "Delete scheduler job"
+      },
+      "inputSchemaHash": "a1306e0875aad0b5968c0c206ac6646b0ecba228feb70d3e2cf4cb6b361aeeab",
+      "name": "delete_job"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false,
+        "title": "Delete plant"
+      },
+      "inputSchemaHash": "ca921c8b412d981407bc0c43ededb0ba0822bad7c666989c0792c0e823e42d39",
+      "name": "delete_plant"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false,
+        "title": "Delete sensor"
+      },
+      "inputSchemaHash": "26b9488fc039a5463b8e4ea48cf1549ce0ae4239ff06f238af928394614f3fd5",
+      "name": "delete_sensor"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false,
+        "title": "Delete vacation window"
+      },
+      "inputSchemaHash": "9e7b728f800323a81542b67f268a11a4768a95061728dfa84787ccc2bfd6694f",
+      "name": "delete_vacation_window"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false,
+        "title": "Delete watering window"
+      },
+      "inputSchemaHash": "c662f97666e73080b0d318f216edcbd471be308850d2c2bdc4108c31008bffdc",
+      "name": "delete_window"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get alert"
+      },
+      "inputSchemaHash": "00d28d6e59971c09843f9bf3e395a61bd4c25e1a4656b7a611806262cc64c8ec",
+      "name": "get_alert"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get cluster"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "get_cluster"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get cluster detail"
+      },
+      "inputSchemaHash": "83345789826408f73ed356c66b14059353dd4f670d058a1b9c5fe3a7313a16d0",
+      "name": "get_cluster_detail"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get cluster forecast"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "get_cluster_forecast"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get cluster config"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "get_config"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get effective cluster config"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "get_effective_config"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get global config"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "get_global_config"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get irrigator"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "get_irrigator"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get plant"
+      },
+      "inputSchemaHash": "571e558c950ae04f915a261b3f6ae39c1e1ba000c142c86560611511700173da",
+      "name": "get_plant"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get plant health"
+      },
+      "inputSchemaHash": "571e558c950ae04f915a261b3f6ae39c1e1ba000c142c86560611511700173da",
+      "name": "get_plant_health"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get preferences"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "get_preferences"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get sensor"
+      },
+      "inputSchemaHash": "cc1faf8b498f4b637301793e64ef72a6fef2a43ccb92253afdabb29d145ca31c",
+      "name": "get_sensor"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Search"
+      },
+      "inputSchemaHash": "5d7c75fbc8c0776c1edc67bda29b4bd02650bf0512e13d3f1793dafc9e57283d",
+      "name": "global_search"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Health check"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "health"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get irrigation history"
+      },
+      "inputSchemaHash": "e98663a507a3e96aaeb61d63dead83cf34997bc264eb16e3097f20118888ac19",
+      "name": "history"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false,
+        "title": "Run smart irrigation"
+      },
+      "inputSchemaHash": "7d6719af8d6ee67cd55b18a6ed79e2964f00638769a99cade80a7ec66c57cbbc",
+      "name": "irrigate"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get learning report"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "learn"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List activity"
+      },
+      "inputSchemaHash": "6b9a1d42ec32a76b0737caf9ad1a89f43be8bcc278c5a553cdec9bebeb49e746",
+      "name": "list_activity"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List alerts"
+      },
+      "inputSchemaHash": "f3feddde6d9736e95900ae3e24b65d77791b72698f55df875ce8f3e18bdd2a22",
+      "name": "list_alerts"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List all irrigators"
+      },
+      "inputSchemaHash": "eeeeba7fb14f466fd3352c343d16c113d4203a01c46cac17f1df3fe3cd99262c",
+      "name": "list_all_irrigators"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List all plants"
+      },
+      "inputSchemaHash": "340dde9fcccee7a2db2d6ab0982d1794dc435261c17aa6813ab0c55612252a55",
+      "name": "list_all_plants"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List all sensors"
+      },
+      "inputSchemaHash": "447978d78dd2e7ca09603a5a0fa8b0aa8360e6f56375ee24b89998b3308c87f1",
+      "name": "list_all_sensors"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List clusters"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "list_clusters"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List irrigation decisions"
+      },
+      "inputSchemaHash": "b155e122228339e906694ee4ec9749de1e43869b0d36895b8b1da6e9e0e59eb9",
+      "name": "list_decisions"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List scheduler jobs"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "list_jobs"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List plants in a cluster"
+      },
+      "inputSchemaHash": "9625eaf4d6cf4ab64942a3594715cf02671005f413cad08f7b89fdd0d4844d1b",
+      "name": "list_plants"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List sensor assignments"
+      },
+      "inputSchemaHash": "dc9ba26b256d8bfe16ee671e075efccad50150575abae80312192d4bc81d08bb",
+      "name": "list_sensor_assignments"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List sensors in a cluster"
+      },
+      "inputSchemaHash": "9625eaf4d6cf4ab64942a3594715cf02671005f413cad08f7b89fdd0d4844d1b",
+      "name": "list_sensors"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List vacation windows"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "list_vacation_windows"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "List watering windows"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "list_windows"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Log manual watering"
+      },
+      "inputSchemaHash": "6b43c33594b7cf3e4edf547122c2925b181fd6bc9b048a9e454aadb91ab9036e",
+      "name": "log_manual"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Log in"
+      },
+      "inputSchemaHash": "6fb5e654abaee1ce197e5d2e0e2f6919f9f56a1aed113780c44d1ac1959c4170",
+      "name": "login"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Log out"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "logout"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Monitor cluster sensors"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "monitor"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Move plant to another cluster"
+      },
+      "inputSchemaHash": "e807f6353596125b6c8302f1590a6bc4a492328efd4309b3940a92051bed17af",
+      "name": "move_plant"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Move sensor to another cluster"
+      },
+      "inputSchemaHash": "5e101caa6ca6e2fc482b32e69d494423746de7fb389c4d5c765bfe75556cca76",
+      "name": "move_sensor"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Pause scheduler"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "pause_scheduler"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get plant chart data"
+      },
+      "inputSchemaHash": "ed9be6f13a419d4686dfbca2a9fedf2f41226b7264e41d95f645e0eb3053e41b",
+      "name": "plant_chart_data"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get plant health timeline"
+      },
+      "inputSchemaHash": "571e558c950ae04f915a261b3f6ae39c1e1ba000c142c86560611511700173da",
+      "name": "plant_health_timeline"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get data quality report"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "quality_report"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Refresh all alerts"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "refresh_all_alerts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Refresh cluster alerts"
+      },
+      "inputSchemaHash": "f43dec26db3fab8ad56e183e9cb4acb878baefdb1d9f1a31c92c98935b9ae62a",
+      "name": "refresh_cluster_alerts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Resolve alert"
+      },
+      "inputSchemaHash": "00d28d6e59971c09843f9bf3e395a61bd4c25e1a4656b7a611806262cc64c8ec",
+      "name": "resolve_alert"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Restore plant"
+      },
+      "inputSchemaHash": "bf66e7e5f5b5c3d00cd8204910e8290dfec7d2089dba162964d69c319219b590",
+      "name": "restore_plant"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Restore sensor"
+      },
+      "inputSchemaHash": "cc1faf8b498f4b637301793e64ef72a6fef2a43ccb92253afdabb29d145ca31c",
+      "name": "restore_sensor"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Resume scheduler"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "resume_scheduler"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "readOnlyHint": false,
+        "title": "Set cluster config"
+      },
+      "inputSchemaHash": "bfc0d9eda71177faf523ea4342a59c1a2fa30e2b3c2cef8e0e8d349a6f4d89b8",
+      "name": "set_config"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "readOnlyHint": false,
+        "title": "Start irrigator"
+      },
+      "inputSchemaHash": "63f6722ab6232a1f66533cb4f4b31e2b861cb7690a447f2c0bfcd5129164a160",
+      "name": "start_irrigator"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get cluster stats"
+      },
+      "inputSchemaHash": "09a89d1dfa1a332fb4fbfd8a43e7ff88eba24fec39a30365f789357e5311887b",
+      "name": "stats"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Export cluster stats (CSV)"
+      },
+      "inputSchemaHash": "09a89d1dfa1a332fb4fbfd8a43e7ff88eba24fec39a30365f789357e5311887b",
+      "name": "stats_export"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Stop irrigator"
+      },
+      "inputSchemaHash": "b5a8e38ca96a0d500ef9698899b3e91c6dfc3337dce09da69acf38840d8a0302",
+      "name": "stop_irrigator"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Sync sensor readings"
+      },
+      "inputSchemaHash": "bde1b4238ca9bd233cbe8d21194c81e9446fbd2b9d6d9614694dceb537b6d4e0",
+      "name": "sync"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Sync plant care data"
+      },
+      "inputSchemaHash": "1a758f665f67494bf3c20741311f43d05da2fe420e18520ec9b16492b73dd469",
+      "name": "sync_plants"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get system health"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "system_health"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "readOnlyHint": false,
+        "title": "Take plant health snapshot"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "trigger_health_snapshot"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "readOnlyHint": false,
+        "title": "Update cluster"
+      },
+      "inputSchemaHash": "67b262952096db00f4603e869dd4aecee988605adfa7a1fbab666405be1d5a2d",
+      "name": "update_cluster"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "readOnlyHint": false,
+        "title": "Update global config"
+      },
+      "inputSchemaHash": "924212bdce27c12aa98a582f4f44579b4c53fa25d59608ddb91fe328dbb84acf",
+      "name": "update_global_config"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "readOnlyHint": false,
+        "title": "Update irrigator"
+      },
+      "inputSchemaHash": "aacb9c2432646d40ebc99c0bdce4002c43388534ae5042fbca99e9f1d0351be8",
+      "name": "update_irrigator"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "readOnlyHint": false,
+        "title": "Update plant"
+      },
+      "inputSchemaHash": "ddc74cc3c0afd3e91ab0586c5efa84af6bbfbd3843269543450f81be739fe3cf",
+      "name": "update_plant"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "readOnlyHint": false,
+        "title": "Update preferences"
+      },
+      "inputSchemaHash": "ca2cb2bebde5b864aea0da15e0882be134ecb6e7896d312e42da3dcc589fe272",
+      "name": "update_preferences"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "readOnlyHint": false,
+        "title": "Update sensor"
+      },
+      "inputSchemaHash": "b30980af177d58027cccc2985bf269ff54001b1f92cb91182f9803cc2dcb125d",
+      "name": "update_sensor"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "readOnlyHint": false,
+        "title": "Update vacation window"
+      },
+      "inputSchemaHash": "124ebe4e090bd98396fc7532eae5fbdbcab0ec26a740ecf9d9678406e96e469d",
+      "name": "update_vacation_window"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "readOnlyHint": false,
+        "title": "Update watering window"
+      },
+      "inputSchemaHash": "b6f31247962a2786db869bf3f1bf2593e33a2b19ad02805d684da3a0efef29da",
+      "name": "update_window"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true,
+        "title": "Get current user"
+      },
+      "inputSchemaHash": "c8a1ac469a826ea3547ac220c7bbfdcd6b58080d4ec596ff2a0149c5ccb9b699",
+      "name": "whoami"
+    }
+  ]
+}

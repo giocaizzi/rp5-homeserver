@@ -1,19 +1,21 @@
 {
   "name": "mcp-connector",
-  "version": "0.9.0",
+  "version": "0.11.1",
   "private": true,
   "type": "module",
   "description": "Single-origin OAuth + MCP reverse-proxy Worker fronting self-hosted MCP servers for Claude.ai connectors",
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "tail:greenhouse": "wrangler tail mcp-connector-greenhouse"
   },
   "dependencies": {
-    "@cloudflare/workers-oauth-provider": "^1.2.4"
+    "@cloudflare/workers-oauth-provider": "^1.4.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261122.2",
+    "@cloudflare/workers-types": "^5.20261125.1",
     "typescript": "^7.0.2",
-    "wrangler": "^4.166.0"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.168.0"
   }
 }

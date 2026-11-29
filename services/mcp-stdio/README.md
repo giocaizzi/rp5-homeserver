@@ -8,7 +8,6 @@ Cloudflare Access. Design: [MCP edge](../../docs/wip/mcp-edge.md) (Phase 3).
 
 | Server | Path | Package | Users |
 |--------|------|---------|-------|
-| `fli` | `/fli/mcp` | [`flights[mcp]`](https://github.com/punitarani/fli) (Google Flights) | shared, no user data |
 | `garmin` | `/garmin/mcp` | [Taxuspt/garmin_mcp](https://github.com/Taxuspt/garmin_mcp) (Garmin Connect, all tools) | owner only |
 | `surfline` | `/surfline/mcp` | [giocaizzi/pysurfline](https://github.com/giocaizzi/pysurfline) `[mcp]` (Surfline forecasts, private repo) | owner only |
 | `lamma` | `/lamma/mcp` | [giocaizzi/pylamma](https://github.com/giocaizzi/pylamma) `[mcp]` (LaMMA Toscana wind and sea forecasts, private repo) | owner only |
@@ -76,7 +75,6 @@ ssh pi@pi.local 'docker exec $(docker ps -q -f name=infra_proxy) \
 
 ```
 Worker ──(CF Access service token)──► nginx (mcp-stdio.<domain>) ──► gateway:8000
-                                                                       ├─ /fli/mcp ─► fli-mcp (one process per session)
                                                                        ├─ /garmin/mcp ─► garmin-mcp (one process per session)
                                                                        ├─ /surfline/mcp ─► surfline-mcp (one process per session)
                                                                        ├─ /lamma/mcp ─► lamma-mcp (one process per session)
@@ -113,8 +111,8 @@ Update a pin: edit `servers/<name>.in` (or `gateway/package.json`), re-lock, reb
 
 ```sh
 cd services/mcp-stdio
-uv pip compile servers/fli.in --python-version 3.12 \
-  --python-platform aarch64-unknown-linux-gnu --generate-hashes --no-header -o servers/fli.txt
+uv pip compile servers/garmin.in --python-version 3.12 \
+  --python-platform aarch64-unknown-linux-gnu --generate-hashes --no-header -o servers/garmin.txt
 (cd gateway && npm install --package-lock-only --ignore-scripts)
 ```
 
@@ -140,7 +138,6 @@ One API key per server, sent by the Worker as `Authorization: Bearer <key>`
 
 | Secret | Create (Secrets Manager project `rp5-homeserver`) |
 |--------|----------------------------------------------------|
-| `mcp-stdio_fli_api_key` | `bws secret create mcp-stdio_fli_api_key "$(openssl rand -hex 32)" <project-id>` |
 | `mcp-stdio_garmin_api_key` | `bws secret create mcp-stdio_garmin_api_key "$(openssl rand -hex 32)" <project-id>` |
 | `mcp-stdio_surfline_api_key` | `bws secret create mcp-stdio_surfline_api_key "$(openssl rand -hex 32)" <project-id>` |
 | `mcp-stdio_lamma_api_key` | `bws secret create mcp-stdio_lamma_api_key "$(openssl rand -hex 32)" <project-id>` |
@@ -160,9 +157,9 @@ read it back with `bws secret get <secret-id> | jq -r .value` piped straight int
 
 ```sh
 # Without the service token, Access stops the request (403)
-curl -s -o /dev/null -w '%{http_code}\n' -X POST https://mcp-stdio.<domain>/fli/mcp
+curl -s -o /dev/null -w '%{http_code}\n' -X POST https://mcp-stdio.<domain>/garmin/mcp
 # Without the key, the gateway answers 401 (from the nginx container)
 ssh pi@pi.local 'docker exec $(docker ps -q -f name=infra_proxy) \
-  wget -S -qO- --post-data={} http://mcp-stdio_gateway:8000/fli/mcp 2>&1 | head -1'
+  wget -S -qO- --post-data={} http://mcp-stdio_gateway:8000/garmin/mcp 2>&1 | head -1'
 ssh pi@pi.local 'docker service logs --tail 50 mcp-stdio_gateway'
 ```

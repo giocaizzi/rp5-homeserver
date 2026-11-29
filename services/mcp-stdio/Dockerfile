@@ -19,11 +19,9 @@ RUN uv python install 3.12 \
 # One venv per server, from a hash-locked requirements file (servers/<name>.txt,
 # compiled from servers/<name>.in; see README).
 COPY servers/*.txt /opt/mcp/requirements/
-RUN uv venv /opt/mcp/fli --python 3.12 \
-    && uv pip install --python /opt/mcp/fli --require-hashes -r /opt/mcp/requirements/fli.txt
 
-# Garmin (Taxuspt/garmin_mcp) is not on PyPI: its dependencies are hash-locked
-# like fli's, the package comes from a checksum-pinned commit tarball, --no-deps.
+# Garmin (Taxuspt/garmin_mcp) is not on PyPI: its dependencies are hash-locked,
+# the package comes from a checksum-pinned commit tarball, --no-deps.
 ADD --checksum=sha256:4e4f2e8167325d60ba4e54957d21d7d4bfa369eeb762838777246976f713e4a5 \
     https://github.com/Taxuspt/garmin_mcp/archive/202913fde53c9d15890d661fc9748dc6d0d5af52.tar.gz \
     /tmp/garmin_mcp.tar.gz
@@ -34,7 +32,7 @@ RUN uv venv /opt/mcp/garmin --python 3.12 \
 
 # pysurfline (giocaizzi/pysurfline) is private: its wheel comes from the
 # `pysurfline` build context (a local `uv build --wheel`, README → Build),
-# dependencies hash-locked like fli's, the package itself --no-deps.
+# dependencies hash-locked like garmin's, the package itself --no-deps.
 # `pysurfline` is a named build context (--build-context), not a stage.
 # hadolint ignore=DL3022
 COPY --from=pysurfline pysurfline-*-py3-none-any.whl /tmp/

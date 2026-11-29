@@ -22,7 +22,8 @@ BWS_ACCESS_TOKEN=<token> PI_SSH_USER=<user> DOMAIN=<domain> ./scripts/sync_infra
 |-----------|-------|---------|
 | nginx | `nginx` | Reverse proxy, SSL termination |
 | portainer | `portainer/portainer-ee` | Docker management UI |
-| management-mcp | `portainer/portainer-mcp` | Portainer MCP (full access) for the [mcp-connector](../workers/mcp-connector/README.md) |
+| management-mcp | `portainer/portainer-mcp` | Portainer MCP, read-only (`PORTAINER_READ_ONLY=1`), public via the [mcp-connector](../workers/mcp-connector/README.md) |
+| management-mcp-rw | `portainer/portainer-mcp` | Portainer MCP with write tools, LAN-only at `portainer.home/mcp-rw` |
 | cloudflared | `cloudflare/cloudflared` | Secure tunnel (no port forwarding) |
 | netdata | `netdata/netdata` | Real-time system monitoring |
 | backrest | `garethgeorge/backrest` | Restic backup web UI; dumps the databases before each snapshot |
@@ -49,7 +50,7 @@ Services join `rp5_public` to receive nginx routing without exposing ports.
 
 ## 🔐 Secrets
 
-File-based secrets in `./secrets/` on the Pi (gitignored). Source of truth: Secrets Manager project `rp5-homeserver`, key `infra_<file stem>`; `sync_infra.sh` writes the files (the Mac holds none).
+File-based secrets in `./secrets/` on the Pi (gitignored). Copy loaded from the vault (`scripts/bw_to_bws.sh`): Secrets Manager project `rp5-homeserver`, key `infra_<file stem>`; `sync_infra.sh` writes the files (the Mac holds none).
 
 | Secret | File | Purpose |
 |--------|------|---------|
@@ -63,6 +64,7 @@ File-based secrets in `./secrets/` on the Pi (gitignored). Source of truth: Secr
 | `adguard_password` | `adguard_password.txt` | Homepage widget |
 | `grafana_admin_password` | `grafana_admin_password.txt` | Homepage widget |
 | `portainer_mcp_auth_token` | `portainer_mcp_auth_token.txt` | Portainer MCP gate token (`openssl rand -hex 32`; key `infra_portainer_mcp_auth_token`) |
+| `portainer_mcp_rw_auth_token` | `portainer_mcp_rw_auth_token.txt` | Portainer MCP write-sidecar gate token (`openssl rand -hex 32`; key `infra_portainer_mcp_rw_auth_token`) |
 | `domain` | `domain.txt` | Production domain |
 | `ntfy_token` | `ntfy_token.txt` | Netdata → ntfy publisher token |
 
@@ -97,7 +99,27 @@ Docker management at `https://portainer.home`.
 
 ### Portainer MCP
 
-`management-mcp` serves MCP at `https://portainer.<domain>/mcp` (public host only), reached through the Worker connector. **Full Portainer access**: the Worker sends the gate token (`Authorization`, `UPSTREAM_BEARER`) and a dedicated Portainer access token (`X-Portainer-API-Key`, `UPSTREAM_EXTRA_HEADERS`). Create that token under a separate Portainer user so it can be revoked on its own. The upstream project is unsupported and its image minor must match Portainer's (`2.45` ↔ 2.45.x) — bump the tag with Portainer.
+Two sidecars, same image (`portainer/portainer-mcp`, minor must match Portainer's: `2.45` ↔ 2.45.x — bump the tag with Portainer, on both):
+
+| | `management-mcp` | `management-mcp-rw` |
+|---|---|---|
+| Endpoint | `https://portainer.<domain>/mcp` (public, via the Worker) | `https://portainer.home/mcp-rw` (LAN only) |
+| Tools | **Read only**: `PORTAINER_READ_ONLY=1` registers GET/HEAD tools only; `docker_proxy` / `kubernetes_proxy` refuse non-GET | Read and write (no read-only flag) |
+| Gate token (`Authorization: Bearer`) | `portainer_mcp_auth_token` | `portainer_mcp_rw_auth_token` |
+| Portainer key (`X-Portainer-API-Key`) | injected by the Worker (`UPSTREAM_EXTRA_HEADERS`) | sent by the LAN client itself |
+
+The public Worker therefore cannot write, even with a full-access Portainer key. nginx serves `/mcp-rw` only when `$host = portainer.home` (404 otherwise); tunnel traffic always carries `Host: portainer.<domain>`, so it is never reachable from the internet, and the sidecar still requires its own gate token. Create the Portainer access token under a separate Portainer user so it can be revoked on its own.
+
+**Add the write gate token** (once, before the `infra` release; a new infra secret needs a non-local `sync_infra.sh` run, never `--local`):
+
+```bash
+bws secret create infra_portainer_mcp_rw_auth_token "$(openssl rand -hex 32)" <project-id>
+PI_SSH_USER=pi DOMAIN=<domain> ./scripts/sync_infra.sh   # writes secrets/portainer_mcp_rw_auth_token.txt
+```
+
+**Use it from a LAN client** (the host must resolve `portainer.home`, see [networking](../docs/networking.md#portainer-mcp-endpoints)): MCP server URL `https://portainer.home/mcp-rw`, headers `Authorization: Bearer <gate token>` and `X-Portainer-API-Key: ptr_…`.
+
+**Rollback**: set `PORTAINER_READ_ONLY` back off by deploying the previous `infra` release (or remove the variable and redeploy with `sync_infra.sh`); to drop the write path, remove `management-mcp-rw`, its secret and the `/mcp-rw` location. Writes without the sidecar: use the Portainer UI.
 
 ### Netdata MCP
 
