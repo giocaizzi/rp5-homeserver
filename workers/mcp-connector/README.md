@@ -15,7 +15,7 @@ Live connectors:
 | n8n        | `https://mcp-connector-n8n.<account>.workers.dev/mcp`          | `https://n8n.<domain>/mcp-server/http`       |
 | Grafana    | `https://mcp-connector-grafana.<account>.workers.dev/mcp`      | `https://grafana.<domain>/mcp` (sidecar, read-only) |
 | Netdata    | `https://mcp-connector-netdata.<account>.workers.dev/mcp`  | `https://netdata-mcp.<domain>/mcp` (native)  |
-| Portainer  | `https://mcp-connector-portainer.<account>.workers.dev/mcp`    | `https://portainer.<domain>/mcp` (sidecar; read-only by policy) |
+| Portainer  | `https://mcp-connector-portainer.<account>.workers.dev/mcp`    | `https://portainer.<domain>/mcp` (sidecar, read-only; writes only on the LAN at `portainer.home/mcp-rw`) |
 | Garmin Connect | `https://mcp-connector-garmin.<account>.workers.dev/mcp`   | `https://mcp-stdio.<domain>/garmin/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
 | Surfline   | `https://mcp-connector-surfline.<account>.workers.dev/mcp`     | `https://mcp-stdio.<domain>/surfline/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
 | LaMMA Toscana | `https://mcp-connector-lamma.<account>.workers.dev/mcp` | `https://mcp-stdio.<domain>/lamma/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
@@ -149,7 +149,7 @@ The plain `wrangler.jsonc` defines no envs, so `--env <id>` needs the rendered c
 - **greenhouse** — the greenhouse `MCP_TOKEN`.
 - **grafana** — the sidecar's caller token (`observability_grafana_mcp_server_token`, `MCP_GRAFANA_SERVER_TOKEN`), **not** the Grafana service-account token (that one stays inside the sidecar); the sidecar is also started `--disable-write`.
 - **netdata** — the agent's MCP key: `docker exec $(docker ps -qf name=infra_monitoring) cat /var/lib/netdata/mcp_dev_preview_api_key`.
-- **portainer** — the `infra_portainer_mcp_auth_token` gate token (the sidecar's `PORTAINER_MCP_AUTH_TOKEN`). Also set `UPSTREAM_EXTRA_HEADERS` (secret, JSON) to `{"X-Portainer-API-Key":"ptr_…"}` — a dedicated Portainer access token (My Account → Access tokens). The public connector is read-only by policy (`groups.owner: read`, default-deny, deny globs for `docker_proxy`/`kubernetes_proxy` and every write-, secret- and kubeconfig-shaped tool), enforced twice: in the Worker and by `PORTAINER_READ_ONLY=1` upstream. Use a token whose Portainer role is read-only too. Pinning `snapshots/portainer.json` is the follow-up.
+- **portainer** — the `infra_portainer_mcp_auth_token` gate token (the sidecar's `PORTAINER_MCP_AUTH_TOKEN`). Also set `UPSTREAM_EXTRA_HEADERS` (secret, JSON) to `{"X-Portainer-API-Key":"ptr_…"}` — a dedicated Portainer access token (My Account → Access tokens). The sidecar is read-only (`PORTAINER_READ_ONLY=1`), so the key's write permissions are unreachable through the Worker. Pinning `snapshots/portainer.json` is the follow-up; the Worker policy also denies write-shaped, secret and kubeconfig tools ([control tower](../../docs/mcp-tower.md)).
 
 **Google OAuth client** — one "Web application" client, with every callback
 URL registered as Authorized redirect URIs (one per env, `https://mcp-connector-<env>.<account>.workers.dev/callback`):

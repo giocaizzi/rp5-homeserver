@@ -242,17 +242,19 @@ services:
     logging:
       <<: *logging-base
 
-  # Portainer MCP - HTTP MCP server for Portainer (full access, via mcp-connector Worker)
+  # Portainer MCP - HTTP MCP server for Portainer (READ-ONLY, public, via mcp-connector Worker)
   # Unsupported upstream project (see portainer/portainer-mcp README); the image minor
   # must track the Portainer minor (portainer-ee 2.45.x).
   # Gate token (Authorization) + caller's Portainer key (X-Portainer-API-Key) are both
-  # injected by the Worker; nothing Portainer-side is stored here.
+  # injected by the Worker; nothing Portainer-side is stored here. Writes go through
+  # management-mcp-rw (LAN only).
   management-mcp:
     image: portainer/portainer-mcp:2.45.3
     hostname: infra-management-mcp
     environment:
       - PORTAINER_URL=http://infra-management:9000
       - PORTAINER_MCP_ALLOWED_HOSTS=portainer.${DOMAIN:?DOMAIN must be set (see sync_infra.sh)}
+      - PORTAINER_READ_ONLY=1   # registers GET/HEAD tools only; docker_proxy/kubernetes_proxy GET-only
       - PORTAINER_MCP_TRUST_PROXY_TLS=1
       - PORTAINER_MCP_FORWARDED_ALLOW_IPS=10.0.2.0/24   # rp5_infra subnet (nginx)
     secrets:
@@ -271,6 +273,49 @@ services:
     labels:
       <<: *labels-base
       com.giocaizzi.service: "management-mcp"
+      com.giocaizzi.component: "gateway"
+      com.giocaizzi.tier: "extra"
+      com.giocaizzi.technology: "portainer-mcp"
+    <<: *security-base
+    deploy:
+      <<: *deploy-base
+      labels:
+        com.giocaizzi.tier: "extra"
+      resources:
+        limits:
+          # Python (fastmcp) process: ~140 MiB anon + ~70 MiB reclaimable slab at steady state;
+          # 128M OOM-killed it at startup (#303).
+          memory: 256M
+    logging:
+      <<: *logging-base
+
+  # Portainer MCP write sidecar - same image, NOT read-only; reachable only on the LAN host
+  # (nginx `location = /mcp-rw` on portainer.home). The caller sends its own gate token
+  # (Authorization) and Portainer key (X-Portainer-API-Key).
+  management-mcp-rw:
+    image: portainer/portainer-mcp:2.45.3
+    hostname: infra-management-mcp-rw
+    environment:
+      - PORTAINER_URL=http://infra-management:9000
+      - PORTAINER_MCP_ALLOWED_HOSTS=portainer.home
+      - PORTAINER_MCP_TRUST_PROXY_TLS=1
+      - PORTAINER_MCP_FORWARDED_ALLOW_IPS=10.0.2.0/24   # rp5_infra subnet (nginx)
+    secrets:
+      - portainer_mcp_rw_auth_token
+    # Image runs HTTP by default; wrap the gate token into env, keep the original entrypoint.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        export PORTAINER_MCP_AUTH_TOKEN="$$(cat /run/secrets/portainer_mcp_rw_auth_token)"
+        exec mcp-portainer
+    expose:
+      - "17717"
+    networks:
+      - infra_network
+    labels:
+      <<: *labels-base
+      com.giocaizzi.service: "management-mcp-rw"
       com.giocaizzi.component: "gateway"
       com.giocaizzi.tier: "extra"
       com.giocaizzi.technology: "portainer-mcp"
@@ -633,3 +678,5 @@ secrets:
     file: ./secrets/ntfy_token.txt
   portainer_mcp_auth_token:
     file: ./secrets/portainer_mcp_auth_token.txt
+  portainer_mcp_rw_auth_token:
+    file: ./secrets/portainer_mcp_rw_auth_token.txt
