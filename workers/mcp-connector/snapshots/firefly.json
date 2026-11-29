@@ -1,0 +1,642 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Account Balance"
+      },
+      "inputSchemaHash": "81177fb5526365c1d1899bcc2970a6a10ca848ef1a2f0fff243a58c27faa5c1c",
+      "name": "account-balance-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Accounts Write"
+      },
+      "inputSchemaHash": "316fb7a2b263aeb11443a45b3b36b52ea00275bbdfbb5f9aeaa0a77e7d8b0fee",
+      "name": "accounts-write-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Apply Rule"
+      },
+      "inputSchemaHash": "13d16780b9f49e985bbce07a425020bb2d0daa7acb871a27290b3a6d9171c4a4",
+      "name": "apply-rule-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Attachments Read"
+      },
+      "inputSchemaHash": "d98f1a1d98529c7f7199975edf3aa112904c1e01b9a18c8953d9a5ee6f217fd3",
+      "name": "attachments-read-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Attachments Write"
+      },
+      "inputSchemaHash": "aa84ddec1b2b77a32431eb2c7314579b2bc0bfe2a704d371de1fda39f9cf4862",
+      "name": "attachments-write-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Bills Read"
+      },
+      "inputSchemaHash": "6b91fea9733879c7af6b4b043629afcf8e2fdf8665b0764ca7622cd93b6397a5",
+      "name": "bills-read-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Bills Write"
+      },
+      "inputSchemaHash": "3ef4f07b16c3261e1a770e8aaaede3058857e987da56ef1adcfdedf1889397fa",
+      "name": "bills-write-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Budgets Read"
+      },
+      "inputSchemaHash": "dd341bfb5f9cc5aa91c4fb1a37b227798b2a365e93b4b46efe00a99cb3d384e1",
+      "name": "budgets-read-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Budgets Write"
+      },
+      "inputSchemaHash": "05799b6b372fd76e57bc763662a196f7d4f02be27e6050ec934e5dff12bdda87",
+      "name": "budgets-write-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Bulk Create Transactions"
+      },
+      "inputSchemaHash": "191a8180923e0ac5aab5c18f4777a1a32c63fbfc80d5a948bda1c60e3d7dbc12",
+      "name": "bulk-create-transactions-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Categories Write"
+      },
+      "inputSchemaHash": "d919c3844eafd13e9c1293c6f2d30efc5a844eef6ff74366990ccb065da51b9b",
+      "name": "categories-write-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Chart Data"
+      },
+      "inputSchemaHash": "9fdfd8dbb22064f47142dae15acfd6198e05716dc4c95b757fc8cd98a09754ab",
+      "name": "chart-data-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Classify Transactions"
+      },
+      "inputSchemaHash": "c6e69d7fbbf015ee384506fb7f5cca4ca1a127b4752e29d523f8672ab37314eb",
+      "name": "classify-transactions-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Convert Transaction"
+      },
+      "inputSchemaHash": "89d123be419481e88f3513b6d42018c2e8e087f312468cdd4abd2c0b84f798d1",
+      "name": "convert-transaction-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create Deposit"
+      },
+      "inputSchemaHash": "7f433e5a5612d6134b5ff6c5f7ea753917a9a1b6923007f113b59bdcb9d94653",
+      "name": "create-deposit-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create Rule Group"
+      },
+      "inputSchemaHash": "3526d7e69fa5da11343a4afb591f07193f47e38379a46158585529e6407baa01",
+      "name": "create-rule-group-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create Rule"
+      },
+      "inputSchemaHash": "4f95fb9ffad00fccdf6fbc16f388c7244a199ced946a8b5c9423aa2b56e3bbd1",
+      "name": "create-rule-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create Transfer"
+      },
+      "inputSchemaHash": "3cad5ae4a49b4c34714e584166aca2067ae8629c90553cf3360476e92cd2e9c8",
+      "name": "create-transfer-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create Withdrawal"
+      },
+      "inputSchemaHash": "6b1f3b910f6d8549236b1d39a96bfbddb465b3a4f1e7810f1d9e671447177160",
+      "name": "create-withdrawal-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Currencies Read"
+      },
+      "inputSchemaHash": "2f738223c3b8e566e4e39576f5d7f80405eb6bd335f20976f37215e1af7132a9",
+      "name": "currencies-read-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Currencies Write"
+      },
+      "inputSchemaHash": "28b53dbdc77338dc0b3b2a78f7640c0f8464e5b38a741a4520b59a08ede29d6f",
+      "name": "currencies-write-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Delete Account"
+      },
+      "inputSchemaHash": "1ca4808d8849c0e24b5091cd1479a1a5a27cc54a7905fbf3fe5270ede14a103a",
+      "name": "delete-account-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Delete Category"
+      },
+      "inputSchemaHash": "d2d0463944339d62b08e4e1c4526451bccc89df9b4d699b2f8b05af4f65ebae3",
+      "name": "delete-category-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Delete Rule"
+      },
+      "inputSchemaHash": "c89165cdb6e53508070cf9e240c416a3550e53ec2ea9a61a96f28f0a1b5e4c36",
+      "name": "delete-rule-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Delete Transaction"
+      },
+      "inputSchemaHash": "b6bb3602ed28e6dda6b0f5d9fbeec99de5f39ab5584b77b341ca533526230828",
+      "name": "delete-transaction-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Export Transactions"
+      },
+      "inputSchemaHash": "cc2756f2291ce1a2629770460e93f8aea5eb37de19964b6eaadd14541fdcf6e3",
+      "name": "export-transactions-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Account"
+      },
+      "inputSchemaHash": "fd9b2eed1161d68e0fbbd18079a3137688d8337cdf4a3ef1ce9eca4bd41f3310",
+      "name": "get-account-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Audit Log"
+      },
+      "inputSchemaHash": "46556f0199b5a9fabb26fbbdb3629471b98b869db8cad5bb46706163de85dd09",
+      "name": "get-audit-log-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Budget"
+      },
+      "inputSchemaHash": "a712483c4a32db154423e5cce9cdea07c4b90b7d6a1884f058f9b7b945319198",
+      "name": "get-budget-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Category"
+      },
+      "inputSchemaHash": "731b56c0676bf6875795fd58ad0ef3906af10fb991d29fd80a66d69e7db83a0b",
+      "name": "get-category-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Rule"
+      },
+      "inputSchemaHash": "4c78d1c5a3be0ad150eba614b306a910cb28dd6739ad92e2daecbaf6e3fc1c4f",
+      "name": "get-rule-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Tag"
+      },
+      "inputSchemaHash": "464df113ab82724c7eed590a4184835a7a578d3198d894751c2e8779572770f8",
+      "name": "get-tag-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Transaction"
+      },
+      "inputSchemaHash": "2067a537e41036eb0fc565ff57250b77dc6e8cbe9364374585d9684b90e22739",
+      "name": "get-transaction-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Health"
+      },
+      "inputSchemaHash": "ef34cc6271c739a3efd4d07d4f3a040a37aeaf24343086f2c5f394caba62c9e1",
+      "name": "health-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Insight Expense"
+      },
+      "inputSchemaHash": "ae291f83a5cfd11bb98cb4be362a7a10c41ca35a5d72997f0833491e0c31fa37",
+      "name": "insight-expense-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Insight Income"
+      },
+      "inputSchemaHash": "ae291f83a5cfd11bb98cb4be362a7a10c41ca35a5d72997f0833491e0c31fa37",
+      "name": "insight-income-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Links Read"
+      },
+      "inputSchemaHash": "070e25873e764ccdb8b01bc6377e2f48cef1622b0241709890e6f2a5761353a4",
+      "name": "links-read-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Links Write"
+      },
+      "inputSchemaHash": "f679240e449c36ffe8cb38ecda96d1fe93e9ce4d84e03b76cbb41a0ef97ce873",
+      "name": "links-write-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Accounts"
+      },
+      "inputSchemaHash": "a9674642bd62c18952647a0296660a484f80a70f06ea1cf049b6cfd6a086cbd8",
+      "name": "list-accounts-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Budgets"
+      },
+      "inputSchemaHash": "ab867ae390dbff4db290e9c99b9534a557aa875095c6a6576a14c517796fc71d",
+      "name": "list-budgets-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Categories"
+      },
+      "inputSchemaHash": "a42ff4f5f1c64b8da12b6b8766a17e354360ce167c8804557dc08c72eaf8cb5d",
+      "name": "list-categories-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Rule Groups"
+      },
+      "inputSchemaHash": "275b95b69502d4653e7a2748486032243248935ad628d831c0b320c772825d97",
+      "name": "list-rule-groups-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Rules"
+      },
+      "inputSchemaHash": "7fea8e543981839bcdee11620a94aa06a24b90f2f7384c71e84fcc3fa624651e",
+      "name": "list-rules-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Tags"
+      },
+      "inputSchemaHash": "ceb04df1f94912519fb4e919ff69c13aafdc5721de49f6c1d9d65590f8b98d8a",
+      "name": "list-tags-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Transactions"
+      },
+      "inputSchemaHash": "bc48619aa64b0df52107a24a3555e016a502c6a869ba85a849b69b085c9fb13a",
+      "name": "list-transactions-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Webhooks"
+      },
+      "inputSchemaHash": "a42ff4f5f1c64b8da12b6b8766a17e354360ce167c8804557dc08c72eaf8cb5d",
+      "name": "list-webhooks-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Match Transactions"
+      },
+      "inputSchemaHash": "eef9c31ad8eddad6f35d0b642db2ce28f2f2306ca3a7c3b356a0901fa60281db",
+      "name": "match-transactions-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Object Groups Read"
+      },
+      "inputSchemaHash": "ddd088b9efd11f5386d72dffbacd2014867c90f5a450f89ffbef40d7081cbbfc",
+      "name": "object-groups-read-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Object Groups Write"
+      },
+      "inputSchemaHash": "c420dedec7d60fc429bc620a3b85d87ea47ac30266f2dc1378ddd9e5e70b141c",
+      "name": "object-groups-write-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Piggy Banks Read"
+      },
+      "inputSchemaHash": "674fe6e3b2e720c14a927a9a45df92290ee8339857d145402ff497776e95e62b",
+      "name": "piggy-banks-read-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Piggy Banks Write"
+      },
+      "inputSchemaHash": "a8fdfdf8671062865fbfc3acdfda790b3f85e577c0dce61bc2780dd8045ded87",
+      "name": "piggy-banks-write-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Recurrences Read"
+      },
+      "inputSchemaHash": "18b3682e7e5ec4b771c4fd3f717815a3ed0ef5ed7e069c19cbc3b99e0da2240d",
+      "name": "recurrences-read-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Recurrences Write"
+      },
+      "inputSchemaHash": "d4acb99494e2852ec633280b7f8faf026d8348d6a8eef8e3fa6e64ff21693062",
+      "name": "recurrences-write-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search Transactions"
+      },
+      "inputSchemaHash": "bc8d4a890713c4e223851fd43cc2330eb562e280231893e5f2721698d63f9596",
+      "name": "search-transactions-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Summary Basic"
+      },
+      "inputSchemaHash": "de4f610d70f09ca7bbd34355646c549fddce9543ec55ab8fa043aefe37658724",
+      "name": "summary-basic-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Tags Write"
+      },
+      "inputSchemaHash": "3e5ac508cbfa93d0542381bfc3cd5643ac4edf47690fba5fba88de33ca801a21",
+      "name": "tags-write-tool"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Test Rule"
+      },
+      "inputSchemaHash": "fa4c6c3e315f0c7eece90d496e5621f11753d8ba7ea697ea85774ee52ccc7cab",
+      "name": "test-rule-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update Rule Group"
+      },
+      "inputSchemaHash": "23dfb255641add46c0c44124997df863afa78866870c368029402330df6625c3",
+      "name": "update-rule-group-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update Rule"
+      },
+      "inputSchemaHash": "71714ae3e83f9a689605b1b9f8d32f4e8c1d600a1f3d487072f2cc63aff8f91c",
+      "name": "update-rule-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update Transaction"
+      },
+      "inputSchemaHash": "113cc3578cecebfee1e9b888cf4511597027483211d177aa91f80b85f80c1105",
+      "name": "update-transaction-tool"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Webhooks Write"
+      },
+      "inputSchemaHash": "15712df7828f7fbfb926121ef6c98370b773b65689b5c9808d35523db2d51b59",
+      "name": "webhooks-write-tool"
+    }
+  ]
+}

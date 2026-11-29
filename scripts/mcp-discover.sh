@@ -30,11 +30,23 @@ SNAP_DIR=workers/mcp-connector/snapshots
 mode=table
 while [ $# -gt 0 ]; do
   case $1 in
-    --write) mode="write"; shift ;;
-    --check) mode="check"; shift ;;
-    --) shift; break ;;
-    -*) echo "unknown option $1" >&2; exit 1 ;;
-    *) break ;;
+  --write)
+    mode="write"
+    shift
+    ;;
+  --check)
+    mode="check"
+    shift
+    ;;
+  --)
+    shift
+    break
+    ;;
+  -*)
+    echo "unknown option $1" >&2
+    exit 1
+    ;;
+  *) break ;;
   esac
 done
 : "${DOMAIN:?export DOMAIN (the public zone)}"
@@ -42,35 +54,71 @@ done
 # shellcheck disable=SC2207  # ids are [a-z0-9-]+ (render-config.sh --check)
 if [ $# -gt 0 ]; then ids=("$@"); else ids=($(jq -r '.servers | to_entries[] | select(.value.enabled != false) | .key' "$REGISTRY")); fi
 
+# PROTO / SESSION / DUMP: the protocol header sent by `post`, the Mcp-Session-Id of the current
+# upstream session (empty when stateless) and, when set, the file that receives the reply headers.
+# `server/discover` speaks 2026-07-28; `tools/list` runs after a 2025-06-18 `initialize`
+# handshake (see `handshake`), the one every upstream answers today.
+PROTO=2026-07-28
+SESSION=""
+DUMP=""
+
 # post <url> <headers-file> <method> [params-json]: prints "<http-status> <json-body>".
-# The reply may be JSON or one SSE event; the last `data:` line wins.
+# The reply may be JSON or one SSE event; the last `data:` line wins. A `notifications/*`
+# method is sent without an id.
 post() {
   local url=$1 hdrs=$2 method=$3 params=${4:-} body out
   body=$(jq -nc --arg m "$method" --argjson p "${params:-null}" \
-    '{jsonrpc:"2.0",id:1,method:$m} + (if $p then {params:$p} else {} end)')
-  out=$(curl -sS --max-time 20 -w '\n%{http_code}' --config - "$url" <<EOF || true
+    '{jsonrpc:"2.0",method:$m} + (if ($m | startswith("notifications/")) then {} else {id:1} end) + (if $p then {params:$p} else {} end)')
+  out=$(
+    curl -sS --max-time 20 -w '\n%{http_code}' --config - "$url" <<EOF || true
 request = POST
 data = $(jq -Rn --arg b "$body" '$b')
 $(sed 's/^\(.*\)$/header = "\1"/' "$hdrs")
 header = "Content-Type: application/json"
 header = "Accept: application/json, text/event-stream"
-header = "Mcp-Protocol-Version: 2026-07-28"
-header = "Mcp-Method: $method"
+header = "Mcp-Protocol-Version: $PROTO"
+$([ "$PROTO" = 2026-07-28 ] && echo "header = \"Mcp-Method: $method\"")
+$([ -n "$SESSION" ] && echo "header = \"Mcp-Session-Id: $SESSION\"")
+$([ -n "$DUMP" ] && echo "dump-header = \"$DUMP\"")
 EOF
-)
+  )
   local status=${out##*$'\n'} payload=${out%$'\n'*}
   if grep -q '^data:' <<<"$payload"; then payload=$(grep '^data:' <<<"$payload" | tail -n1 | sed 's/^data: *//'); fi
   printf '%s %s' "$status" "$payload"
 }
 
+# handshake <url> <headers-file>: MCP 2025-06-18 `initialize` + `notifications/initialized`; sets
+# PROTO and SESSION for the calls that follow. Returns 1 when the upstream refuses to initialize.
+handshake() {
+  local r
+  PROTO=2025-06-18
+  SESSION=""
+  DUMP=$(mktemp)
+  r=$(post "$1" "$2" initialize '{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"mcp-discover","version":"1"}}')
+  SESSION=$(awk 'tolower($1) == "mcp-session-id:" {print $2}' "$DUMP" | tr -d '\r')
+  rm -f "$DUMP"
+  DUMP=""
+  [ "${r%% *}" = 200 ] || return 1
+  post "$1" "$2" notifications/initialized >/dev/null
+}
+
 # snapshot <url> <headers-file>: the pinned tools of the upstream as JSON, every tools/list page.
-# Prints nothing (and returns 1) when a page fails.
+# Prints nothing (and returns 1) when the handshake or a page fails.
 snapshot() {
   local url=$1 hdrs=$2 cursor="" page tools="[]" n=0 params
+  if ! handshake "$url" "$hdrs"; then
+    PROTO=2026-07-28
+    SESSION=""
+    return 1
+  fi
   while [ "$n" -lt 50 ]; do
     params=$(jq -nc --arg c "$cursor" 'if $c == "" then null else {cursor:$c} end')
     page=$(post "$url" "$hdrs" tools/list "$params")
-    [ "${page%% *}" = 200 ] || return 1
+    [ "${page%% *}" = 200 ] || {
+      PROTO=2026-07-28
+      SESSION=""
+      return 1
+    }
     jq -e '.result.tools | type == "array"' <<<"${page#* }" >/dev/null 2>&1 || return 1
     tools=$(jq -c --argjson acc "$tools" '$acc + .result.tools' <<<"${page#* }")
     cursor=$(jq -r '.result.nextCursor // ""' <<<"${page#* }")
@@ -108,7 +156,10 @@ drift=0
 failed=0
 printf '%-12s %-10s %-24s %s\n' SERVER DISCOVER VERSIONS TOOLS
 for id in "${ids[@]}"; do
-  jq -e --arg id "$id" '.servers | has($id)' "$REGISTRY" >/dev/null || { echo "no server $id in registry.json" >&2; exit 1; }
+  jq -e --arg id "$id" '.servers | has($id)' "$REGISTRY" >/dev/null || {
+    echo "no server $id in registry.json" >&2
+    exit 1
+  }
   if [ "$(jq -r --arg id "$id" '.servers[$id].enabled' "$REGISTRY")" = false ]; then
     printf '%-12s %-10s %-24s %s\n' "$id" skipped "-" "(enabled: false)"
     continue
@@ -145,10 +196,10 @@ for id in "${ids[@]}"; do
     versions="-"
   fi
 
-  t=$(post "$url" "$hdrs" tools/list)
-  t_status=${t%% *}
+  # tools/list needs a session on some upstreams: count through the same handshake as snapshot.
+  if t=$(snapshot "$url" "$hdrs" 2>/dev/null); then t_status=200; else t_status=failed; fi
   if [ "$t_status" = 200 ]; then
-    tools=$(jq -r '.result.tools // [] | length' <<<"${t#* }" 2>/dev/null || echo "?")
+    tools=$(jq -r '.tools | length' <<<"$t" 2>/dev/null || echo "?")
   else
     tools="HTTP $t_status"
   fi

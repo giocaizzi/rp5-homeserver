@@ -30,3 +30,9 @@ annotations (`src/decide.ts`).
   unpinned and is not checked. Servers with `enabled: false` are skipped.
 
 No snapshot is committed yet, so every server is unpinned.
+- **Unpinned today:** `camofox` (its tools carry no annotations, so a snapshot would
+  classify every tool as `write`) and `netdata` (its endpoint does not answer
+  `tools/list` with the bearer alone).
+- **Handshake:** `mcp-discover.sh` lists tools after an MCP `initialize` handshake
+  (2025-06-18) and keeps the session id: upstreams answer neither a bare `tools/list`
+  nor the 2026-07-28 header for it.
