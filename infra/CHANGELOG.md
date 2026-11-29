@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.31.0](https://github.com/giocaizzi/rp5-homeserver/compare/v1.30.0...v1.31.0) (2026-11-29)
+
+
+### Features
+
+* **scripts:** load Secrets Manager from the personal vault ([#669](https://github.com/giocaizzi/rp5-homeserver/issues/669)) ([7eb22d8](https://github.com/giocaizzi/rp5-homeserver/commit/7eb22d81ee3478133566fc36cfd4b6d4b894ec84))
+
 ## [1.30.0](https://github.com/giocaizzi/rp5-homeserver/compare/v1.29.1...v1.30.0) (2026-11-29)
 
 
