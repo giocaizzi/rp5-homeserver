@@ -75,7 +75,7 @@ services:
     secrets:
       - ssl_cert
       - ssl_key
-      - source: cf_access_v3   # Access team domain + aud per host (njs/cf_access.js)
+      - source: cf_access_v4   # Access team domain + aud per host (njs/cf_access.js)
         target: cf_access
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -476,7 +476,7 @@ services:
   # redeploys leave ~1 GiB/day of old images otherwise). Volumes are never pruned;
   # nothing builds on the Pi, so there is no build cache. See docs/monitoring.md#disk-hygiene.
   janitor:
-    image: docker:29.10.0-cli
+    image: docker:29.10.1-cli
     hostname: infra-janitor
     init: true  # sleep as PID 1 ignores SIGTERM -> SIGKILL on stop (#316)
     environment:
@@ -627,8 +627,8 @@ secrets:
     file: ./secrets/cert.pem
   ssl_key:
     file: ./secrets/key.pem
-  cf_access_v3:
-    file: ./secrets/cf_access_v3.json
+  cf_access_v4:
+    file: ./secrets/cf_access_v4.json
   ntfy_token:
     file: ./secrets/ntfy_token.txt
   portainer_mcp_auth_token:

@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.29.1](https://github.com/giocaizzi/rp5-homeserver/compare/v1.29.0...v1.29.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **infra:** bump docker from 29.10.0-cli to 29.10.1-cli in /infra in the infra group ([#640](https://github.com/giocaizzi/rp5-homeserver/issues/640)) ([1b936ff](https://github.com/giocaizzi/rp5-homeserver/commit/1b936ff497ec9774868676af89200b1b3db31f32))
+* **infra:** check the camofox MCP Access token at nginx ([#638](https://github.com/giocaizzi/rp5-homeserver/issues/638)) ([a204eb1](https://github.com/giocaizzi/rp5-homeserver/commit/a204eb1280b3dc3d3173426bcffb904894b22581))
+
 ## [1.29.0](https://github.com/giocaizzi/rp5-homeserver/compare/v1.28.0...v1.29.0) (2026-11-25)
 
 

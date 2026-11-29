@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-stdio-v1.7.0...mcp-stdio-v1.8.0) (2026-11-29)
+
+
+### Features
+
+* **mcp-stdio:** serve the camofox browser MCP ([#636](https://github.com/giocaizzi/rp5-homeserver/issues/636)) ([4206272](https://github.com/giocaizzi/rp5-homeserver/commit/4206272d85c7b5ca45db57d6ac28197d867f588b))
+
 ## [1.7.0](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-stdio-v1.6.0...mcp-stdio-v1.7.0) (2026-11-25)
 
 

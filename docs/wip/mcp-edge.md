@@ -94,6 +94,8 @@ revisit mcphub only if friends need their own credentials on a shared server.
    Garmin: owner only, interactive first login ([runbook](../mcp-stdio.md#garmin)).
    Surfline (giocaizzi/pysurfline): owner only, public forecast data.
    LaMMA Toscana (giocaizzi/pylamma): owner only, public forecast data.
+   Camofox Browser (jo-inc/camofox-browser): owner only, drives the owner's
+   logged-in browser profile (services/browser).
 4. #398 sharing: groups, published Google client, rate limits.
 
 ## Open questions
