@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.19.0](https://github.com/giocaizzi/rp5-homeserver/compare/cloud-v0.18.0...cloud-v0.19.0) (2026-11-29)
+
+
+### Features
+
+* **mcp-stdio:** drop fli MCP server ([#658](https://github.com/giocaizzi/rp5-homeserver/issues/658)) ([50b59fc](https://github.com/giocaizzi/rp5-homeserver/commit/50b59fc07ae1ebea2e7af57bbe8a1eb825b3cfc8))
+
 ## [0.18.0](https://github.com/giocaizzi/rp5-homeserver/compare/cloud-v0.17.2...cloud-v0.18.0) (2026-11-29)
 
 
