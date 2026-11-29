@@ -57,7 +57,7 @@ networks:
 # =============================================================================
 services:
   app:
-    image: ghcr.io/giocaizzi/firefly-iii:6.7.9-mcp
+    image: ghcr.io/giocaizzi/firefly-iii:6.7.14-mcp
     hostname: firefly-app
     stop_grace_period: 30s # default 10s SIGKILLs (exit 137) in-flight requests on update (#316)
     # Image STOPSIGNAL is SIGQUIT, a no-op for s6-svscan (PID 1) -> always SIGKILLed (137).

@@ -74,6 +74,7 @@ flowchart TB
 | [Pocket ID](./pocket-id.md) | Runbook: passkey login for Cloudflare Access (setup, day-to-day, recovery, rollback) |
 | [MCP stdio](./mcp-stdio.md) | Runbook: add a stdio-only MCP server (supergateway stack, Access, connector) |
 | [Image updates](./RUNBOOKS/image-updates.md) | Runbook: pinned images, Dependabot bump PRs, rollback, Trivy scan |
+| [Firefly fork image](./RUNBOOKS/firefly-fork-image.md) | Runbook: build, promote, roll back the Firefly MCP fork image (`<X.Y.Z>-mcp`) |
 | [Ollama benchmark](./ollama-benchmark.md) | Small-model benchmark on the Pi: method, results, Netdata data; runbook in [RUNBOOKS](./RUNBOOKS/run-ollama-benchmark.md) |
 
 ## Services
