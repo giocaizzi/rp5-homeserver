@@ -6,7 +6,6 @@
     "grafana": { "name": "Grafana", "upstream": "https://grafana.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
     "netdata": { "name": "Netdata", "upstream": "https://netdata-mcp.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
     "portainer": { "name": "Portainer", "upstream": "https://portainer.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"], "extra_headers": true },
-    "fli": { "name": "Google Flights", "upstream": "https://mcp-stdio.${DOMAIN}/fli/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
     "garmin": { "name": "Garmin Connect", "upstream": "https://mcp-stdio.${DOMAIN}/garmin/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
     "surfline": { "name": "Surfline", "upstream": "https://mcp-stdio.${DOMAIN}/surfline/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
     "lamma": { "name": "LaMMA Toscana", "upstream": "https://mcp-stdio.${DOMAIN}/lamma/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
