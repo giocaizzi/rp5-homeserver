@@ -19,8 +19,10 @@ export interface Env {
   UPSTREAM_URL: string;
   /** Authorization scheme for UPSTREAM_BEARER; defaults to "Bearer" (Langfuse: "Basic"). */
   UPSTREAM_AUTH_SCHEME?: string;
-  /** Comma-separated groups allowed on this server (registry.json `allow`). */
+  /** Comma-separated groups allowed on this server (the keys of registry.json `groups`). */
   ALLOW_GROUPS: string;
+  /** JSON ServerPolicy (registry.ts) of this server: id, groups, risk, tools, codemode. Unset fails closed on tools/call. */
+  POLICY?: string;
   /** JSON {"<group>": ["<email>", ...]}; empty means every ALLOWED_EMAILS address is in `owner`. */
   MCP_GROUPS?: string;
   /** Comma-separated emails: the `owner` group while MCP_GROUPS is unset. */

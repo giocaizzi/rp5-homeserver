@@ -15,7 +15,7 @@ Live connectors:
 | n8n        | `https://mcp-connector-n8n.<account>.workers.dev/mcp`          | `https://n8n.<domain>/mcp-server/http`       |
 | Grafana    | `https://mcp-connector-grafana.<account>.workers.dev/mcp`      | `https://grafana.<domain>/mcp` (sidecar, read-only) |
 | Netdata    | `https://mcp-connector-netdata.<account>.workers.dev/mcp`  | `https://netdata-mcp.<domain>/mcp` (native)  |
-| Portainer  | `https://mcp-connector-portainer.<account>.workers.dev/mcp`    | `https://portainer.<domain>/mcp` (sidecar, full access) |
+| Portainer  | `https://mcp-connector-portainer.<account>.workers.dev/mcp`    | `https://portainer.<domain>/mcp` (sidecar; read-only by policy) |
 | Google Flights | `https://mcp-connector-fli.<account>.workers.dev/mcp`      | `https://mcp-stdio.<domain>/fli/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
 | Garmin Connect | `https://mcp-connector-garmin.<account>.workers.dev/mcp`   | `https://mcp-stdio.<domain>/garmin/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
 | Surfline   | `https://mcp-connector-surfline.<account>.workers.dev/mcp`     | `https://mcp-stdio.<domain>/surfline/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
@@ -74,12 +74,15 @@ sequenceDiagram
 | `src/index.ts`      | Wires `OAuthProvider` (apiRoute `/mcp`, Google default handler).            |
 | `src/google-handler.ts` | `/authorize` → consent page → Google; `/callback` → email allowlist → complete auth. |
 | `src/policy.ts`     | Group allowlist and redirect-URI allowlist (Claude, VS Code, loopback).     |
-| `src/proxy.ts`      | Token-gated `/mcp` reverse proxy; injects upstream auth; streams response untouched (stateless-safe); audit log. |
+| `src/proxy.ts`      | Token-gated `/mcp` reverse proxy; enforces the tool policy, filters `tools/list`; injects upstream auth; streams other responses untouched (stateless-safe); audit log. |
 | `src/env.ts`        | Typed bindings (vars + secrets + KV + OAuthProvider).                       |
 | `src/admin.ts`      | `GET /admin/discover`: read-only upstream snapshot (`server/discover`, `tools/list`). |
-| `registry.json`     | One entry per server: display name, upstream, auth scheme, mode, allowed groups. |
+| `src/decide.ts`     | Tool policy: group level, allow/deny globs, snapshot, risk ceiling.         |
+| `src/registry.ts`   | Registry schema and validator (also run by `render-config.sh --check`).     |
+| `src/snapshots.ts`  | Tool snapshots bundled into the Worker (empty until a snapshot is committed). |
+| `registry.json`     | One entry per server: display name, upstream, auth scheme, mode, groups, tool policy, risk. |
 | `wrangler.jsonc`    | Shared Worker settings (no envs).                                           |
-| `render-config.sh`  | Generates one `env.<id>` per registry server into `wrangler.deploy.jsonc`, filling private values from the environment; `--check` validates the registry. |
+| `render-config.sh`  | Validates the registry, then generates one `env.<id>` per enabled server into `wrangler.deploy.jsonc`, filling private values and the policy; `--check` only validates. |
 | `deploy.sh`         | Idempotent deploy + secret-setting helper (pulls CF Access creds from TF).  |
 
 ---
@@ -89,7 +92,7 @@ sequenceDiagram
 Three independent gates protect the Pi origin; all must pass:
 
 1. **Identity (who):** OAuth login via Google, restricted to members of the
-   groups the connector allows (`allow` in `registry.json`; membership in
+   groups the connector allows (the keys of `groups` in `registry.json`; membership in
    `MCP_GROUPS`, see [Configuration](#-configuration)). The check runs at login,
    on every token refresh and on every `/mcp` call, so removing an address and
    redeploying revokes it immediately.
@@ -146,7 +149,7 @@ The plain `wrangler.jsonc` defines no envs, so `--env <id>` needs the rendered c
 - **greenhouse** — the greenhouse `MCP_TOKEN`.
 - **grafana** — the sidecar's caller token (`observability_grafana_mcp_server_token`, `MCP_GRAFANA_SERVER_TOKEN`), **not** the Grafana service-account token (that one stays inside the sidecar); the sidecar is also started `--disable-write`.
 - **netdata** — the agent's MCP key: `docker exec $(docker ps -qf name=infra_monitoring) cat /var/lib/netdata/mcp_dev_preview_api_key`.
-- **portainer** — the `infra_portainer_mcp_auth_token` gate token (the sidecar's `PORTAINER_MCP_AUTH_TOKEN`). Also set `UPSTREAM_EXTRA_HEADERS` (secret, JSON) to `{"X-Portainer-API-Key":"ptr_…"}` — a dedicated Portainer access token (My Account → Access tokens); it carries the full Portainer permissions of that user.
+- **portainer** — the `infra_portainer_mcp_auth_token` gate token (the sidecar's `PORTAINER_MCP_AUTH_TOKEN`). Also set `UPSTREAM_EXTRA_HEADERS` (secret, JSON) to `{"X-Portainer-API-Key":"ptr_…"}` — a dedicated Portainer access token (My Account → Access tokens). The public connector is read-only by policy (`groups.owner: read`, default-deny, no `docker_proxy`/`kubernetes_proxy`), but that is enforced in the Worker: use a token whose Portainer role is read-only too.
 
 **Google OAuth client** — one "Web application" client, with every callback
 URL registered as Authorized redirect URIs (one per env, `https://mcp-connector-<env>.<account>.workers.dev/callback`):
@@ -172,16 +175,26 @@ https://mcp-connector-portainer.<account>.workers.dev/callback
 | `upstream` | The **full** upstream MCP endpoint, path included, with `${DOMAIN}` for the zone. |
 | `auth` | Scheme for `UPSTREAM_BEARER`: `Bearer` or `Basic`. |
 | `mode` | Identity propagation ([design](../../docs/wip/mcp-edge.md)); only `shared` is implemented. |
-| `allow` | Groups whose members may use this connector. |
+| `groups` | `{group: level}`: who may use this connector and how far (`none` connect only, `read`, `write`, `admin`). |
+| `risk` | The server's ceiling: `read`, `write` or `admin`. |
+| `tools` | `{allow: [glob], deny: [glob], default: "allow"\|"deny"}`; `*` and `?` globs on tool names. Default deny needs a non-empty `allow`. |
+| `codemode` | `off` or `optional`: whether a code-mode wrapper may be put in front (not implemented yet; recorded for the registry). |
 | `extra_headers` | Optional `true`: `deploy.sh` also prompts for `UPSTREAM_EXTRA_HEADERS`. |
+| `enabled` | Optional; `false` keeps the entry in the registry but never renders or deploys it. |
+| `note` | Optional free text (why it is disabled, caveats). |
+
+The schema is enforced by `src/registry.ts` (`render-config.sh --check` and the unit
+tests run it): unknown fields, a missing `risk`, a deny-all default-deny and a registry
+with no enabled server are errors.
 
 Group **membership** is private and never in the repo. It comes from the
 `MCP_GROUPS` secret, a JSON object `{"owner": ["<email>"], "friends": ["<email>"]}`;
 while it is unset, every address in `ALLOWED_EMAILS` (comma-separated) is in group
 `owner` and no other group exists.
 
-`render-config.sh` turns each registry entry into an `env.<id>` with vars
-`SERVICE_NAME`, `UPSTREAM_URL`, `UPSTREAM_AUTH_SCHEME`, `ALLOW_GROUPS`,
+`render-config.sh` turns each **enabled** registry entry into an `env.<id>` with vars
+`SERVICE_NAME`, `UPSTREAM_URL`, `UPSTREAM_AUTH_SCHEME`, `ALLOW_GROUPS` (the keys of
+`groups`), `POLICY` (the run-time policy JSON: id, groups, risk, tools, codemode),
 `ALLOWED_EMAILS` and `MCP_GROUPS`, and a dedicated **KV namespace** (`OAUTH_KV`,
 id from `KV_ID_<ID>`) that stores OAuth grants/tokens. It writes the gitignored
 `wrangler.deploy.jsonc` and fails on an invalid registry or a missing value; every
@@ -248,9 +261,46 @@ Runbook; the Worker id is permanent once the connector is added in Claude.ai.
 5. Merge; the next `mcp-connector` release deploys it with the others. Add the
    connector URL in Claude.ai and the table at the top of this README.
 
-To let a group in, add it to the server's `allow`; to change who is in a group,
-update the `MCP_GROUPS` secret and redeploy (`workflow_dispatch` on
+To let a group in, add it to the server's `groups` with a level; to change who is in a
+group, update the `MCP_GROUPS` secret and redeploy (`workflow_dispatch` on
 `deploy-workers.yml`).
+
+### 🛡️ Tool policy
+
+Every `tools/call` is decided in the Worker before it reaches the origin
+(`src/decide.ts`, wired in `src/proxy.ts`):
+
+1. The caller must belong to one of the server's `groups`; otherwise nothing passes.
+2. A tool matching a `tools.deny` glob is refused (deny always beats allow).
+3. With `tools.default: "deny"` a tool must match a `tools.allow` glob.
+4. **Risk ceiling:** a tool's risk (`read` < `write` < `admin`) may not exceed the
+   lower of the caller's group level and the server's `risk`. With a snapshot the
+   risk comes from the tool's annotations (`destructiveHint` → admin, `readOnlyHint`
+   → read, otherwise write); without one every tool is assumed to carry the server's `risk`.
+5. With a snapshot the tool must be in it; a tool the upstream added later is refused
+   until the snapshot is regenerated (see [`snapshots/README.md`](snapshots/README.md)).
+
+A refused call returns HTTP 200 with a JSON-RPC error (code `-32003`,
+`Tool call denied by policy (<reason>)`) and the upstream is never called. The method
+and tool name come from the body (the `Mcp-Method`/`Mcp-Name` headers are a fallback
+and a header that disagrees with the body is rejected, `400`); JSON-RPC batches are
+rejected. `tools/list` replies (JSON or SSE) are filtered by the same rule so the model
+never sees a tool it cannot call. A Worker without `POLICY` fails closed on `tools/call`.
+The audit line gains `denied: "<reason>"`.
+
+**Change a policy:** edit the server's entry in `registry.json`, `make lint`, merge and
+release (the deploy renders `POLICY` into each Worker). **Roll back:** revert the commit
+and redeploy (`workflow_dispatch` on `deploy-workers.yml`).
+
+**Ops connector (`portainer-ops`, disabled).** The write-capable Portainer tools are
+meant for a separate connector that only the owner group can reach, at `admin`, with
+`default: "deny"` and an allow list of exactly: `stackstart`, `stackstop`,
+`stackgitredeploy`, `endpointforceupdateservice`, `restartkubernetesapplication`,
+`restartkubernetespod`, `scalekubernetesdeployment`; deletes, creates, exec, volumes,
+users, teams, roles, settings, drain, helm and the `docker_proxy`/`kubernetes_proxy`
+escape hatches are denied. Its entry has `"enabled": false`: the write sidecar is
+LAN-only today, so no Worker can reach it, and `render-config.sh`, `deploy.sh` and the
+deploy workflow skip it. Flip `enabled` (and expose the upstream) only on the owner's say-so.
 
 ---
 

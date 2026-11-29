@@ -15,16 +15,113 @@
  *
  * Stateless-safe for MCP 2026-07-28: the proxy never needs Mcp-Session-Id (a stateless
  * server issues none) but passes it through, both ways, when a stateful upstream uses
- * it. Bodies are never read or rewritten, so input_required / inputResponses /
- * resultType / ttlMs / cacheScope reach both sides untouched, and nothing is cached
- * here (no Cache API), which keeps `cacheScope: private` results private.
+ * it. A POST body is read only to find the method and tool name and is forwarded
+ * verbatim, so input_required / inputResponses / resultType / ttlMs / cacheScope reach
+ * both sides untouched; nothing is cached here (no Cache API), which keeps
+ * `cacheScope: private` results private.
+ *
+ * Policy (decide.ts) runs on every `tools/call`: a refused call is answered with a
+ * JSON-RPC error (not an HTTP 403) and never reaches the upstream. `tools/list` replies
+ * are rewritten to drop the tools the caller may not call; every other response streams
+ * back unchanged.
  *
  * Every call writes one audit line to the Worker logs (private): server, user,
- * MCP method and tool name (Mcp-Method / Mcp-Name headers), status. Never bodies
- * or tokens.
+ * MCP method and tool name, status, and the refusal reason. Never bodies or tokens.
  */
+import { decide } from "./decide";
 import type { Env, Props } from "./env";
-import { isAllowedEmail } from "./policy";
+import { groupsOf, isAllowedEmail } from "./policy";
+import type { ServerPolicy } from "./registry";
+import { SNAPSHOTS } from "./snapshots";
+
+/** JSON-RPC error code for a call refused by policy (implementation-defined server range). */
+const DENIED = -32003;
+
+type Json = Record<string, unknown>;
+
+interface Rpc {
+  method?: string;
+  name?: string;
+  id: string | number | null;
+  /** The body is a JSON-RPC batch (removed from MCP in 2025-06-18); it would dodge per-message policy. */
+  batch?: boolean;
+}
+
+/** Method, tool name and id of a JSON-RPC request body; null when it is not JSON. */
+function parseRpc(text: string): Rpc | null {
+  let body: unknown;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (Array.isArray(body)) return { id: null, batch: true };
+  if (typeof body !== "object" || body === null) return null;
+  const o = body as Json;
+  const params = (typeof o.params === "object" && o.params !== null ? o.params : {}) as Json;
+  return {
+    method: typeof o.method === "string" ? o.method : undefined,
+    name: typeof params.name === "string" ? params.name : undefined,
+    id: typeof o.id === "string" || typeof o.id === "number" ? o.id : null,
+  };
+}
+
+function serverPolicy(env: Env): ServerPolicy | undefined {
+  if (!env.POLICY) return undefined;
+  try {
+    return JSON.parse(env.POLICY) as ServerPolicy;
+  } catch {
+    return undefined; // fails closed: tools/call is denied without a policy
+  }
+}
+
+function rpcError(id: string | number | null, code: number, message: string, status: number): Response {
+  return new Response(JSON.stringify({ jsonrpc: "2.0", id, error: { code, message } }), {
+    status,
+    headers: { "content-type": "application/json" },
+  });
+}
+
+function filterResult(message: Json, keep: (name: string) => boolean): boolean {
+  const result = message.result;
+  if (typeof result !== "object" || result === null) return false;
+  const tools = (result as Json).tools;
+  if (!Array.isArray(tools)) return false;
+  (result as Json).tools = tools.filter((t) => typeof (t as Json | null)?.name === "string" && keep((t as Json).name as string));
+  return true;
+}
+
+/**
+ * Remove from a `tools/list` reply (JSON, or SSE with one JSON message per event) every tool
+ * `keep` refuses. Everything else in the reply (nextCursor, _meta, ttlMs, cacheScope,
+ * resultType, SSE event/id lines) is left as it was; an unparseable reply is returned as is.
+ */
+export function filterToolsList(text: string, kind: "json" | "sse", keep: (name: string) => boolean): string {
+  if (kind === "json") {
+    try {
+      const message = JSON.parse(text) as Json;
+      return filterResult(message, keep) ? JSON.stringify(message) : text;
+    } catch {
+      return text;
+    }
+  }
+  return text
+    .split(/\n\n/)
+    .map((event) => {
+      const lines = event.split("\n");
+      const dataLines = lines.filter((l) => l.startsWith("data:"));
+      if (dataLines.length === 0) return event;
+      try {
+        const message = JSON.parse(dataLines.map((l) => l.slice(5).replace(/^ /, "")).join("\n")) as Json;
+        if (!filterResult(message, keep)) return event;
+        const others = lines.filter((l) => !l.startsWith("data:"));
+        return [...others, `data: ${JSON.stringify(message)}`].join("\n");
+      } catch {
+        return event;
+      }
+    })
+    .join("\n\n");
+}
 
 // Forward ONLY the headers the MCP streamable-HTTP transport needs. The inbound
 // request from Claude.ai carries a large browser/SDK header set (User-Agent,
@@ -76,14 +173,24 @@ export const proxyHandler = {
     ctx: ExecutionContext & { props?: Props },
   ): Promise<Response> {
     const email = ctx.props?.email;
-    const audit = (status: number, contentType?: string | null) => {
+    const isPost = request.method === "POST";
+    // A POST body is read once, only to find the method and tool name; the same text is forwarded.
+    const text = isPost ? await request.text() : "";
+    const rpc = isPost ? parseRpc(text) : null;
+    const headerMethod = request.headers.get("mcp-method");
+    const headerName = request.headers.get("mcp-name");
+    // The body is what the upstream executes, so it wins; a header that disagrees is a forgery attempt.
+    const method = rpc?.method ?? headerMethod;
+    const tool = rpc?.method === "tools/call" ? rpc.name : rpc?.method ? null : headerName;
+    const audit = (status: number, contentType?: string | null, denied?: string) => {
       const line = JSON.stringify({
         audit: "mcp",
         server: env.SERVICE_NAME,
         user: email ?? null,
-        method: request.headers.get("mcp-method"),
-        tool: request.headers.get("mcp-name"),
+        method,
+        tool: tool ?? null,
         status,
+        ...(denied ? { denied } : {}),
         // Content-type tells an origin WAF block (403 text/plain) from a bad bearer (401) or an app error.
         ...(status >= 400 && contentType !== undefined ? { ct: contentType } : {}),
       });
@@ -97,6 +204,28 @@ export const proxyHandler = {
       return new Response("Access revoked", { status: 403 });
     }
 
+    const policy = serverPolicy(env);
+    const identity = { groups: groupsOf(env, email) };
+    const snapshot = policy ? SNAPSHOTS[policy.id] : undefined;
+
+    if (rpc?.batch) {
+      audit(400, null, "batch");
+      return rpcError(null, -32600, "JSON-RPC batches are not supported", 400);
+    }
+    if (rpc?.method && ((headerMethod && headerMethod !== rpc.method) || (rpc.method === "tools/call" && headerName && headerName !== rpc.name))) {
+      audit(400, null, "header-body-mismatch");
+      return rpcError(rpc.id, -32600, "Mcp-Method/Mcp-Name header does not match the request body", 400);
+    }
+    if (method === "tools/call") {
+      const verdict = policy
+        ? decide(identity, policy, method, tool, snapshot)
+        : { allow: false, reason: "no-policy" };
+      if (!verdict.allow) {
+        audit(200, null, verdict.reason);
+        return rpcError(rpc?.id ?? null, DENIED, `Tool call denied by policy (${verdict.reason})`, 200);
+      }
+    }
+
     const inUrl = new URL(request.url);
     // UPSTREAM_URL already carries the full path (e.g. .../mcp); preserve query string.
     const target = env.UPSTREAM_URL + inUrl.search;
@@ -108,7 +237,9 @@ export const proxyHandler = {
       headers,
       redirect: "manual",
     };
-    if (request.method !== "GET" && request.method !== "HEAD") {
+    if (isPost) {
+      init.body = text;
+    } else if (request.method !== "GET" && request.method !== "HEAD") {
       init.body = request.body;
       // Required by the Workers runtime when streaming a request body.
       (init as RequestInit & { duplex: string }).duplex = "half";
@@ -118,9 +249,24 @@ export const proxyHandler = {
 
     audit(upstream.status, upstream.headers.get("content-type"));
 
-    // Stream the response back unchanged (supports SSE / chunked MCP responses).
     const outHeaders = new Headers(upstream.headers);
     outHeaders.delete("transfer-encoding");
+
+    // tools/list: drop the tools this caller may not call, keep every other field.
+    if (method === "tools/list" && policy && upstream.ok) {
+      const ct = upstream.headers.get("content-type") ?? "";
+      const kind = ct.includes("text/event-stream") ? "sse" : ct.includes("json") ? "json" : null;
+      if (kind) {
+        const filtered = filterToolsList(await upstream.text(), kind, (name) =>
+          decide(identity, policy, "tools/call", name, snapshot).allow,
+        );
+        outHeaders.delete("content-length");
+        outHeaders.delete("content-encoding");
+        return new Response(filtered, { status: upstream.status, statusText: upstream.statusText, headers: outHeaders });
+      }
+    }
+
+    // Stream every other response back unchanged (supports SSE / chunked MCP responses).
     return new Response(upstream.body, {
       status: upstream.status,
       statusText: upstream.statusText,
