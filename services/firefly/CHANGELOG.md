@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/giocaizzi/rp5-homeserver/compare/firefly-v0.5.0...firefly-v0.5.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **firefly:** bump firefly-iii to 6.7.14-mcp ([#628](https://github.com/giocaizzi/rp5-homeserver/issues/628)) ([e8ea479](https://github.com/giocaizzi/rp5-homeserver/commit/e8ea479c60e74e268ada7f63b1e8ebbc45fa86ed))
+
 ## [0.5.0](https://github.com/giocaizzi/rp5-homeserver/compare/firefly-v0.4.0...firefly-v0.5.0) (2026-11-25)
 
 
