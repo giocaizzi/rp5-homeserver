@@ -1,0 +1,763 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Add Data Table Column"
+      },
+      "inputSchemaHash": "ca0a1b61f7076d898d4b3786195820c1959db0f8efa7d38c4436c18497712560",
+      "name": "add_data_table_column"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Add Data Table Rows"
+      },
+      "inputSchemaHash": "d444f493a6e61241bfd00b1125f9b51eb42808b709ad1bcfb9047e31f4c1d419",
+      "name": "add_data_table_rows"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Archive Agent"
+      },
+      "inputSchemaHash": "be970582ff34268ba8188463e52ca934937f12a5dd6067de74d6bd01fc9e76c4",
+      "name": "archive_agent"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Archiving workflow"
+      },
+      "inputSchemaHash": "7ff4c09957855542404b2454bd9e1cc227f67a5a5a1044359dec862a1382ceab",
+      "name": "archive_workflow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Call Agent"
+      },
+      "inputSchemaHash": "bcfa640f7dec26353a62ac854af0b3538d235c400a53163416a44e575f60e292",
+      "name": "call_agent"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create Agent"
+      },
+      "inputSchemaHash": "1b2f275c3a32cefa7db312705aedfc22018ff7d59a9638fb5094bfa5d5727f83",
+      "name": "create_agent"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create Data Table"
+      },
+      "inputSchemaHash": "315fefd9c612e8dc5d149f886699bf10e868497bb066c4613c563e3023018520",
+      "name": "create_data_table"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create Folder"
+      },
+      "inputSchemaHash": "6118e9f6e5d670d1d68932e42436ddf20ae5d596ffaf6bd19f1d119dd6697fb5",
+      "name": "create_folder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Create Skill"
+      },
+      "inputSchemaHash": "b468fcd2a99fbe9018a3e9c0becf4e5480697c33f67b2346bb572035c82369ea",
+      "name": "create_skill"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Creating workflow from code"
+      },
+      "inputSchemaHash": "e86a77354c60d79d5927eb6cbeaa0236e48b6dfb4856b418d7aabb1a1719d552",
+      "name": "create_workflow_from_code"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Delete Data Table Column"
+      },
+      "inputSchemaHash": "b806ebdeb26dee34c31cb20bc62bc3885261e88750f173526c1516d867bd5be9",
+      "name": "delete_data_table_column"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Delete Skill"
+      },
+      "inputSchemaHash": "3a8198e87f32415db6b5c3a6a0cfb394eef594c923762ff6e974b515feb291ce",
+      "name": "delete_skill"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Discover Agent Assets"
+      },
+      "inputSchemaHash": "c25d6098036e5f3c0d0d00ebc680f024b4de996c4b6e96974f6f250543665915",
+      "name": "discover_agent_assets"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Execute Workflow"
+      },
+      "inputSchemaHash": "5ed5467d3493c432303df97ce6503ef4193477dbe0e81d5b51cb6c8c85fc3b1b",
+      "name": "execute_workflow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Exploring node resources"
+      },
+      "inputSchemaHash": "411b93b043fa1530862574883dd798a4fb411f7a0c801ccfbd6740485ff0b4b5",
+      "name": "explore_node_resources"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Agent"
+      },
+      "inputSchemaHash": "a8c6a27b40fab62dc36ee96ef0cc4f5b74dcba3a45b28367b6ccfff6ae54ee95",
+      "name": "get_agent"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Agent Builder Reference"
+      },
+      "inputSchemaHash": "71fc596a20f27da3dec80050e5d1f553eba34aea24c2853b853488a811e6b892",
+      "name": "get_agent_builder_reference"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Agent Session"
+      },
+      "inputSchemaHash": "c47b997906774ebb8c3432561d91d1819639a68a4283a49f3ce1b4c1d9573b23",
+      "name": "get_agent_session"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Data Table Rows"
+      },
+      "inputSchemaHash": "0f09e5d0489cf778efb97c59c2869f719b5f5694fdbd2648f1a18d1bb72c73c9",
+      "name": "get_data_table_rows"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Migration Findings"
+      },
+      "inputSchemaHash": "85cf0df8f8be646bb2b8c59ee933f33db276adca8f140dab643052d40549c56f",
+      "name": "get_migration_findings"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Migration Report"
+      },
+      "inputSchemaHash": "71fc596a20f27da3dec80050e5d1f553eba34aea24c2853b853488a811e6b892",
+      "name": "get_migration_report"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Getting node definitions"
+      },
+      "inputSchemaHash": "99124c64ad695ae6b6940dd641f9e0c0a8fadf2b8ea2000daf746ac6093ed7cf",
+      "name": "get_node_types"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Skill"
+      },
+      "inputSchemaHash": "3a8198e87f32415db6b5c3a6a0cfb394eef594c923762ff6e974b515feb291ce",
+      "name": "get_skill"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get User Preferences"
+      },
+      "inputSchemaHash": "840517f80567326a3e70179bba71d9ccdd309b2f94959c28165b35508c7d68d8",
+      "name": "get_user_preferences"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Getting workflow best practices"
+      },
+      "inputSchemaHash": "d95120da8063c53d7dc379b938043cfdc81da869c40a33ce608fe76ddda31423",
+      "name": "get_workflow_best_practices"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Workflow Details"
+      },
+      "inputSchemaHash": "7067a05a2627114b465b51933f53029e2ad5a286f274f2fd8ecba0a65949805b",
+      "name": "get_workflow_details"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Workflow Execution"
+      },
+      "inputSchemaHash": "94ad7ab9f982e852934e9cd2cc2b9cd2636c1c8fb1110567d6e0c41e23acf809",
+      "name": "get_workflow_execution"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Workflow History"
+      },
+      "inputSchemaHash": "270bd06e6922fef78af429d4281e6701362fa22e541d6cf6bcf56507130f50c9",
+      "name": "get_workflow_history"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Getting workflow SDK reference"
+      },
+      "inputSchemaHash": "c0c69d975afd16845bee57cbd37e0cf0a50b7d5741810625963dedf60279fda2",
+      "name": "get_workflow_sdk_reference"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Workflow Version"
+      },
+      "inputSchemaHash": "e92debebd5856aac4650172038e32f96d2392fc6f83620f361ec01a818e15304",
+      "name": "get_workflow_version"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get Workflow Versions Diff"
+      },
+      "inputSchemaHash": "f35d8b4e036e04f89963a397f8a2d6ac0673207f53712db38e7beb8019820da6",
+      "name": "get_workflow_versions_diff"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Agent Sessions"
+      },
+      "inputSchemaHash": "35ce437b468be2f86fabfb73462cade56c40c86e9c188b3e7a53c004d84275f9",
+      "name": "list_agent_sessions"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Agent Versions"
+      },
+      "inputSchemaHash": "1da36a583ea5fce8267fda3713583b1a2b64d17f3c3af738684249770cd69669",
+      "name": "list_agent_versions"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Credentials"
+      },
+      "inputSchemaHash": "a29acfec48d5f9919cb4fb65ce44c7fe544624a4ea537638d148b5c93ee3a821",
+      "name": "list_credentials"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List services available with Gateway credits"
+      },
+      "inputSchemaHash": "71fc596a20f27da3dec80050e5d1f553eba34aea24c2853b853488a811e6b892",
+      "name": "list_n8n_gateway_services"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List Workflow Tags"
+      },
+      "inputSchemaHash": "c0602bd0434d0c2aeafb763bc12512b63443448c9331dc0cb1ebf02973603e8e",
+      "name": "list_workflow_tags"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Migrate Workflow"
+      },
+      "inputSchemaHash": "60d9dda2f3531675090db0088ade32aac2b260a9cab02201d688837030105bc2",
+      "name": "migrate_workflow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Move Workflows to Folder"
+      },
+      "inputSchemaHash": "9e22bde24fc138da077e7da915069b0b8629a3544c6209fe2dfd1d1c9a401d98",
+      "name": "move_workflows_to_folder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Mutate Agent"
+      },
+      "inputSchemaHash": "473911bdcecb6d319502c033838d75efad6c70b492e30cc54524c67723cf0530",
+      "name": "mutate_agent"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Prepare Workflow Pin Data"
+      },
+      "inputSchemaHash": "e0ece7cf753d1f8ec92464bbd2a541c5634b3e5b4c50a634be32b08a3ac3b961",
+      "name": "prepare_workflow_pin_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Publish Agent"
+      },
+      "inputSchemaHash": "be0486cfdfe6400d1dab4363686e7d861b953391db8ed95f9528aeb60a8c5791",
+      "name": "publish_agent"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Publish Workflow"
+      },
+      "inputSchemaHash": "3212c0c11ab353f55176857f5305fdd723da926b71461b4f78f4aa8eda8f9537",
+      "name": "publish_workflow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Rename Data Table"
+      },
+      "inputSchemaHash": "ff4caf4a8d920e28cef05d26a55710150cf1e8c1c06c968eb5deb60f49790871",
+      "name": "rename_data_table"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Rename Data Table Column"
+      },
+      "inputSchemaHash": "59e016c85847b757e5720f3c40237757546050317076811696f21a91d0c51aec",
+      "name": "rename_data_table_column"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Restore Workflow Version"
+      },
+      "inputSchemaHash": "aa559739a8c36d0830910a47c56dbeba4f6f7b24cf21d4f01a853c2b4d587252",
+      "name": "restore_workflow_version"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Revert Agent"
+      },
+      "inputSchemaHash": "df38555e323b80c349802418675ba8063d8f8289f1d86ee13da30176ef0498af",
+      "name": "revert_agent"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Save User Preference"
+      },
+      "inputSchemaHash": "8127af871aa781b81109f2d495fccfcdb7703b9806e3e252eb9e4f62a881d8e6",
+      "name": "save_user_preference"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search Agents"
+      },
+      "inputSchemaHash": "385f074c899f26d503f7f69be93d2c888003fb0d3d6c28565312435a11225729",
+      "name": "search_agents"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search Data Tables"
+      },
+      "inputSchemaHash": "47bd2eb07927a5a9eb643922104a893e565ed8d6970307250a80511ee0185c32",
+      "name": "search_data_tables"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search Folders"
+      },
+      "inputSchemaHash": "20a822576c3a6e883e942dfc695ccc7114ffc18e2e3a7bf555af8b07da314269",
+      "name": "search_folders"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search n8n Skills"
+      },
+      "inputSchemaHash": "9640b85111ac3833eef2686d6feeb27b22de0ae91666d9077b70474f179aa9ac",
+      "name": "search_n8n_skills"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Searching nodes"
+      },
+      "inputSchemaHash": "561eb9192c605865970b9794243aa5761eafea63aeea7a844867f00e37638f15",
+      "name": "search_nodes"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search Projects"
+      },
+      "inputSchemaHash": "d37453c28e110141c606ef901d7651367544f8d272f183bd181978e086712200",
+      "name": "search_projects"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search Workflow Executions"
+      },
+      "inputSchemaHash": "7b4f442c476860ebe2ef53beb71a5e5a0929aecf9f697feed8818b7dc13f0a11",
+      "name": "search_workflow_executions"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Search Workflows"
+      },
+      "inputSchemaHash": "179069c19267545edc43d943befdcff9743bbf4557e6a10efe7fa0cb7b91e714",
+      "name": "search_workflows"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Set Migration Finding Status"
+      },
+      "inputSchemaHash": "693ad008a16ecd28b4336cc6f19c01932114b714608dcafa05a70af184170676",
+      "name": "set_migration_finding_status"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Test Workflow"
+      },
+      "inputSchemaHash": "5252accd04b07ddb9ad3929a191aa2605b4be0e44249815b4fa1d91f4c4f089b",
+      "name": "test_workflow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Undo Saved Preference"
+      },
+      "inputSchemaHash": "2635b25d4eac6da6a769c5df20848a69c1ef144a278e9b5aa708f25512504870",
+      "name": "undo_user_preference"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Unpublish Agent"
+      },
+      "inputSchemaHash": "be970582ff34268ba8188463e52ca934937f12a5dd6067de74d6bd01fc9e76c4",
+      "name": "unpublish_agent"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Unpublish Workflow"
+      },
+      "inputSchemaHash": "0042470662fcc1488e5d5438ddb3d713675bce04315121b801a3faa7fbea415a",
+      "name": "unpublish_workflow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false,
+        "title": "Update Agent Integration"
+      },
+      "inputSchemaHash": "cd81f89454769e532ed88d92d34d5e8536112d41d82d604f94d386ad0e21a51d",
+      "name": "update_agent_integration"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update Folder"
+      },
+      "inputSchemaHash": "a501e6d5ed2b472496b992d75b34977dc8dc100402d37186854e1e3cd84a09f1",
+      "name": "update_folder"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update Skill"
+      },
+      "inputSchemaHash": "632f1628532a899754e8b823df59692b7d915655ee9071b697f3e529a60cd7ed",
+      "name": "update_skill"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Update User Preference"
+      },
+      "inputSchemaHash": "6c9ec508b8a9447f89d59f5fcd4533d5bc94e3b9514b655ae8a91bc520aeb20f",
+      "name": "update_user_preference"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false,
+        "title": "Updating workflow"
+      },
+      "inputSchemaHash": "dc12edeb75c5805527b85b4175ab1e66dd5b1d0d4f28ecf5dbbc109a87a6e032",
+      "name": "update_workflow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Validate Agent"
+      },
+      "inputSchemaHash": "be970582ff34268ba8188463e52ca934937f12a5dd6067de74d6bd01fc9e76c4",
+      "name": "validate_agent"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Validating node config"
+      },
+      "inputSchemaHash": "37231a38664a9375573c84d8484fc30cef2e99efbca5f6172f1a4cd308c34f8d",
+      "name": "validate_node_config"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Validating workflow"
+      },
+      "inputSchemaHash": "34160cafc3bf8971e214a3b35195b12d5e33a22f3738d49d68c1e2aeb736e9f0",
+      "name": "validate_workflow"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Verify Agent MCP Server"
+      },
+      "inputSchemaHash": "b867074816dd122f06170f21703f16f417d0d16e82ccf26012ba58ea4504e994",
+      "name": "verify_agent_mcp_server"
+    }
+  ]
+}

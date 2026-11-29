@@ -1,0 +1,844 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "AgentVersions"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "dfdae6591cfa5cf8e276b1241c6c2473846b97deb456207275e6ad0f4622e4be",
+      "name": "DescribeResource"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "05243ddf83e7cb5ce9630b4236cf7da5314c65cb99d34dd3d9bcf5a818e8f1f7",
+      "name": "EndpointInspect"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "f1cb7eef5a958ee2e5a184101b72ec203ea9c45fb9e3e41d0bb888a350c130a0",
+      "name": "EndpointList"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4dda883ba8193d8d9d9b31fbb4bf90932153191854fe275f7c06a0ed8cffdf26",
+      "name": "EndpointMTLSAgentCertificateError"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4dda883ba8193d8d9d9b31fbb4bf90932153191854fe275f7c06a0ed8cffdf26",
+      "name": "EndpointMTLSCertificate"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "EndpointSummaryCounts"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "97f4078a6951765a0e9aa44af2332c92c2d58fc91d64faaf2ce4ba1668d291b3",
+      "name": "GetAllKubernetesApplication"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "05d1aa86fc613575fe22fea8b698ce69e3911edcafece5d0a97955b9eba36a82",
+      "name": "GetAllKubernetesApplications"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "1812045bd48cdc22d67ddcc9bcecfc63ae275182e1e7797be77c57e192462632",
+      "name": "GetAllKubernetesClusterIngresses"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetAllKubernetesClusterIngressesCount"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetAllKubernetesClusterRoleBindings"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetAllKubernetesClusterRoles"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "a9559cac415708573dece650dc78be466468b81caad2c5c5f40d748f4eb77c98",
+      "name": "GetAllKubernetesConfigMaps"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetAllKubernetesConfigMapsCount"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "05d53b26b2f73cd83e27e231c5befe7cb4b068ab3d123274d1c9c9229992fcf2",
+      "name": "GetAllKubernetesIngressControllers"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "0ed2b471e857e81818474d89242d8fac06a04fd6b5228cb7010ff2d9d17ccba9",
+      "name": "GetAllKubernetesIngresses"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetAllKubernetesPersistentVolumeClaims"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetAllKubernetesPersistentVolumes"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetAllKubernetesServicesCount"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetAllKubernetesStorageClasses"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4e89545ec5eac7d1dd4f502f6579cb829d147cc06cb03baac0db787214844d08",
+      "name": "GetAllKubernetesVolumes"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "b3742c6a2c98373d786d8f7387ac211c22bb1c5ab9c15377a0fce4baede20f4e",
+      "name": "GetApplicationsResources"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "f7a7946f0815eea20faaa3d44a2027463cd4e217741ee2d8bf6b149ba46be939",
+      "name": "GetKubernetesConfigMap"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetKubernetesCronJobs"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "07230730ea636bec7e04b9f5ecafdcc3c8f658ad7a26730fe77bbe4b899fe85a",
+      "name": "GetKubernetesDashboard"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetKubernetesEndpoints"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4dda883ba8193d8d9d9b31fbb4bf90932153191854fe275f7c06a0ed8cffdf26",
+      "name": "GetKubernetesGPUInfo"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "b5e65027e15ee962ae0069770bdf8678dd157ce8195969d86197ee49461bee7f",
+      "name": "GetKubernetesIngress"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "051ef7349395da80bc414b99f5a305e27cf1325af3a7e3f9d0efd67c93732d78",
+      "name": "GetKubernetesIngressControllersByNamespace"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "f60f62a4ae63dc52766ddd32e976e92a92792d242bcbdaec10286f494a178a59",
+      "name": "GetKubernetesJobs"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4dda883ba8193d8d9d9b31fbb4bf90932153191854fe275f7c06a0ed8cffdf26",
+      "name": "GetKubernetesMaxResourceLimits"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetKubernetesMetricsForAllNodes"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "051ef7349395da80bc414b99f5a305e27cf1325af3a7e3f9d0efd67c93732d78",
+      "name": "GetKubernetesMetricsForAllPods"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "3efe16390bec682ed5ebc1eb6e430a127e83175331c12fcddabcfffaa0bb5582",
+      "name": "GetKubernetesMetricsForNode"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "0c831483af2237f5a5d3259e33f683fe79ed5d1196c9fbdc5809bd3312bc0d11",
+      "name": "GetKubernetesMetricsForPod"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "0b02b95a482bc48cb17eac2fade094652dbce13ea20b039009bf76a68147cd63",
+      "name": "GetKubernetesNamespace"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "62f2f8c8cd4005b1f621924e67a7f20a50c21d259618ea1a41023fe36233b21c",
+      "name": "GetKubernetesNamespaces"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetKubernetesNamespacesCount"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4dda883ba8193d8d9d9b31fbb4bf90932153191854fe275f7c06a0ed8cffdf26",
+      "name": "GetKubernetesNodes"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4dda883ba8193d8d9d9b31fbb4bf90932153191854fe275f7c06a0ed8cffdf26",
+      "name": "GetKubernetesNodesLimits"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "88a7a9213eec074f388121ebeb9cff6f66fb5c219f6ebe28ddb0ffdd7fc12b35",
+      "name": "GetKubernetesPersistentVolume"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "a87a57dc1dd5e3e38808ab76a24f3c4bfbc1ec98cc3c428962fe6be16920437b",
+      "name": "GetKubernetesPersistentVolumeClaim"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "0ed2b471e857e81818474d89242d8fac06a04fd6b5228cb7010ff2d9d17ccba9",
+      "name": "GetKubernetesPersistentVolumeClaimsInNamespace"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4dda883ba8193d8d9d9b31fbb4bf90932153191854fe275f7c06a0ed8cffdf26",
+      "name": "GetKubernetesRBACStatus"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetKubernetesRoleBindings"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetKubernetesRoles"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "86d1d5886d78e027fe9d2dbb62d682692a2d1d19f5bbb5377f33f993eca59997",
+      "name": "GetKubernetesScopedKubeconfig"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "a7f692b99fd53a48dc7cf888159832a87489e8c722d7e9a611a77385130084c8",
+      "name": "GetKubernetesSecret"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "86b329bda2005b911a2dda203ffb796436d1284c4e9fbdbb3aefc2c273eb0aa0",
+      "name": "GetKubernetesSecrets"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetKubernetesSecretsCount"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "0ff96d6575f69fd692f230dc9090adfd508c54c0bcdde4dd8d01052492a04159",
+      "name": "GetKubernetesServiceAccount"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "GetKubernetesServiceAccounts"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "9fe85ffbfae438b485172f3d6b82d4349cc6ce2cc062a908886fed22564cd274",
+      "name": "GetKubernetesServices"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "0ed2b471e857e81818474d89242d8fac06a04fd6b5228cb7010ff2d9d17ccba9",
+      "name": "GetKubernetesServicesByNamespace"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "d10af6b512719cf33b239bcfcae8e614e82874f0894d640b105bc7081b3df081",
+      "name": "GetKubernetesStorageClass"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4dda883ba8193d8d9d9b31fbb4bf90932153191854fe275f7c06a0ed8cffdf26",
+      "name": "GetKubernetesVersion"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "64e36191760d25a549e7b02b31f00725250cfecf7edcb3eea1cbadf5db3508ca",
+      "name": "GetKubernetesVolume"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "8adebdde8ebd21ec1eccc2343cfe03c8a99f7617d98784883e00ff72b6132b74",
+      "name": "GetKubernetesVolumesInNamespace"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "e26365c660fbe99da157364c2b73000cffff3bda0ea62ce7eb730924dd6f62cf",
+      "name": "GitOpsSourceGet"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "e26365c660fbe99da157364c2b73000cffff3bda0ea62ce7eb730924dd6f62cf",
+      "name": "GitOpsSourceWorkflowsList"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "9a4a13ba87ac0c58e4f5f6b3f18e2ea101a7eafaf18a8f69481bd84f56415823",
+      "name": "GitOpsSourcesList"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "GitOpsSourcesSummary"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "8ad2925d5ed35c02520ee919bf64d450f55f63caca53d27fdd5df07e0a25b341",
+      "name": "GitOpsWorkflowGet"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "7a6649e003798f0c71496749abf190ce210f6c187ed9aafebc3896ea286120b3",
+      "name": "GitOpsWorkflowsList"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "GitOpsWorkflowsSummary"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4b48a8a71a45969eeddc83ae107fcf2f373a2b97a59672b27c5fa33f7b5b634f",
+      "name": "HelmGet"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "1885fb59ccb05d0e110e7dd0e6995748479dc64f8fc17a536719d3c35e6da0e6",
+      "name": "HelmGetHistory"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "c29636be80201eb804c2869d73358762e6d2ea2fb1a15aa870643c93f1372dff",
+      "name": "HelmList"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "3f34a0beb2f5ce2200b4a9e1cd9530404489f00bfc9844956a5cf3d59ca8df80",
+      "name": "HelmRepoSearch"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "5d5306c75fc774f9a3929698e6ac6f56602aa482fa2e22de10040b633a1af1d7",
+      "name": "HelmShow"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "9e96a8ac51e5292052f4f1786ecc92ec145b0a66a5ba7939bbe90a4f3819cb9c",
+      "name": "HelmUserRepositoriesList"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "MOTD"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "c7e2715a4545389ee3367e494d08ab7ab25fcba17a9be80ce76635034531fccf",
+      "name": "ServiceImageStatus"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "SettingsAdditionalFunctionalityInspect"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "SettingsEdgeMTLSCACertificates"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "SettingsEdgeMTLSCertificates"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "SettingsExperimentalInspect"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "SettingsInspect"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "SettingsPublic"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "d7d346264baa2f70339b92cd7013defbb1adb8049271906addd6ecbd4624d908",
+      "name": "StackFileInspect"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "f1ed3a548f9357b23bb4c7d4557be47bce4298009aac4277a186f8ec6a0faafa",
+      "name": "StackInspect"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "e1f083fb9161c852b74a78943af47e0b13a759c46fef7cbf382b856024a8bd1d",
+      "name": "StackList"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "StatusInspect"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "675b3cadd6001e352e2220cea47c03de7258758622ee63281f99349055c43578",
+      "name": "containerImageStatus"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "5bd7fe761effacf63f60225f0e073bc0bf1816cb11c0f3d4a55aa6d34137be14",
+      "name": "dockerContainerGpusInspect"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "9d201fc7679dd73952d68ac2b226b9176e437cf0d81eee272c6b71a20bab3271",
+      "name": "dockerDashboard"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "c64da9be07c41565ad23fd7e8a757727b6e047c791b32874be5ba8ee6ee3973a",
+      "name": "dockerImagesList"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "160468f7ad6f4b392eb7e54f05c7ab986ad0c1b853a570c47ff013e80b30c4d8",
+      "name": "docker_proxy"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "0d2dd3628af4f5643799463631371fd2314a9dd28170c0b7f384464b8578c0ff",
+      "name": "endpointDockerhubStatus"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4eb7feafcfdf06638a2ba835cec63870b26fa62afdd37654d2a022358dd50276",
+      "name": "endpointRegistriesList"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "getAllKubernetesApplicationsCount"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "5b94d96dc1ebb4b7228e6759dcdd6899a149e81f90b089cf0a167825b2955039",
+      "name": "getAllKubernetesDeployments"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "9c9e8b7888b202e7d36a815696eeeffe70982ede5942e9595ef95041d0f5e596",
+      "name": "getAllKubernetesEvents"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "526b2bcbb695a3cf1ac052e1a95ba5a9d7e98e65b2ad92faabc2e14b66d0c782",
+      "name": "getAllKubernetesPods"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "getAllKubernetesVolumesCount"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "b56fd4d4a6c4961942f50096bf3e8b9f65d4840f973fee341c1eb336ee6b9583",
+      "name": "getKubernetesAllCustomResources"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "cf4adb489172c3bad5116fa999a3bd5ad934db812fb54ea189afa8a63fb60f0b",
+      "name": "getKubernetesClusterScopedCustomResource"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "9ccc65371560968bedb08b2dca9015101c9bce9c99b3c0acd7f63cf88acebaf4",
+      "name": "getKubernetesCustomResourceDefinition"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "db64bba86e7750180d1819bc658a12b3ec2a114857fe94cd401a0a8c0ede807d",
+      "name": "getKubernetesCustomResourceDefinitions"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "15fc64ffdf27f26a23128645a4d5dc8d3ba803e51e7f480c69bd7685bf208a03",
+      "name": "getKubernetesDeployment"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4c051250b525fcab5aa5fc94fac0c844a6f423d680dc860ba8428a7e537d815a",
+      "name": "getKubernetesDeploymentsForNamespace"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "370f2e62bd3a3fb04304965c454d8347f6f44e2681bb7a742e8cf4bcf1fb4fff",
+      "name": "getKubernetesEventsForNamespace"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4dda883ba8193d8d9d9b31fbb4bf90932153191854fe275f7c06a0ed8cffdf26",
+      "name": "getKubernetesIngressClasses"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "e2914265fcd4891b90017bf6f4f9e0d052688dcb372f5183c910c6276398b863",
+      "name": "getKubernetesNamespacedCustomResource"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "aed9d0a20c1136bec1e9aeebce335163d4b5840b3ad4da67c026ae70a2728f12",
+      "name": "getKubernetesPodLogs"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "9d201fc7679dd73952d68ac2b226b9176e437cf0d81eee272c6b71a20bab3271",
+      "name": "getKubernetesPodSecurityRule"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "56d28513a7322547812e7666aa9c7ec39d42e1b60463748c67a886de74be7334",
+      "name": "getKubernetesPodsForNamespace"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "bad54feca4488cb7db49444f58e5584b75a494207976ed17c70dcd2fdb5191b3",
+      "name": "getKubernetesReplicaSets"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "524c9bb296e05c4423757c77552cd636beadddb10971be17a75dc18d9a48583e",
+      "name": "getKubernetesResourceQuotas"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "013c459cb6edb1c0c7c7cfa8905d948a3685dabf6646706b9dc9c8298bd49e9f",
+      "name": "get_guidance"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "74195fc780f6b5e891dc4e7592a42615dd131ed9a6ad69290c7fb1ab7155da05",
+      "name": "kubernetes_proxy"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "5bd7fe761effacf63f60225f0e073bc0bf1816cb11c0f3d4a55aa6d34137be14",
+      "name": "snapshotContainerInspect"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "43c01d5a5323b14f213a353a950a8285648c1d4a3e43ce88f721a1f8211a9da7",
+      "name": "snapshotContainersList"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "9d201fc7679dd73952d68ac2b226b9176e437cf0d81eee272c6b71a20bab3271",
+      "name": "snapshotInspect"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "79ab1ed670bdc8b2d5d5fb490ec6d11868ca0eeb5758d9831260ee2a36509c3a",
+      "name": "stackImagesStatus"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "systemInfo"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "systemNodesCount"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "systemStatus"
+    },
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "98979ad661b661714f60f19eae96a160055a7f47a0f954f5ee744df8995ed12f",
+      "name": "systemVersion"
+    }
+  ]
+}
