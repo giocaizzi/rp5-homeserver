@@ -11,6 +11,9 @@
 	"main": "src/index.ts",
 	"compatibility_date": "2025-06-01",
 	"workers_dev": true,
+	// Required by the OAuth library for Client ID Metadata Documents: it fetches the
+	// client's HTTPS metadata URL, which must never reach a private address.
+	"compatibility_flags": ["global_fetch_strictly_public"],
 	"observability": {
 		"enabled": true
 	}

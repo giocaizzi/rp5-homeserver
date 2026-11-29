@@ -36,6 +36,8 @@ export interface Env {
   /** Cloudflare Access service-token credentials to traverse CF Access to the origin. */
   CF_ACCESS_CLIENT_ID: string;
   CF_ACCESS_CLIENT_SECRET: string;
+  /** Optional bearer for GET /admin/discover (src/admin.ts); the route is a 404 while unset. */
+  ADMIN_TOKEN?: string;
 }
 
 /** Props attached to the issued token; available as ctx.props in the API handler. */

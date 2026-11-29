@@ -13,6 +13,12 @@
  * never exposed unauthenticated. The streamed response (JSON or SSE) is piped back
  * verbatim so the streamable-HTTP MCP transport works end to end.
  *
+ * Stateless-safe for MCP 2026-07-28: the proxy never needs Mcp-Session-Id (a stateless
+ * server issues none) but passes it through, both ways, when a stateful upstream uses
+ * it. Bodies are never read or rewritten, so input_required / inputResponses /
+ * resultType / ttlMs / cacheScope reach both sides untouched, and nothing is cached
+ * here (no Cache API), which keeps `cacheScope: private` results private.
+ *
  * Every call writes one audit line to the Worker logs (private): server, user,
  * MCP method and tool name (Mcp-Method / Mcp-Name headers), status. Never bodies
  * or tokens.
@@ -28,6 +34,8 @@ import { isAllowedEmail } from "./policy";
 const FORWARD_REQUEST_HEADERS = [
   "content-type",
   "accept",
+  // Forwarded only when the client sent one: a stateful upstream (the stdio gateway)
+  // needs it, a stateless 2026-07-28 server never sees it.
   "mcp-session-id",
   "mcp-protocol-version",
   // MCP 2026-07-28: servers reject bodies whose Mcp-Method/Mcp-Name header is missing (#314)
@@ -35,6 +43,31 @@ const FORWARD_REQUEST_HEADERS = [
   "mcp-name",
   "last-event-id",
 ];
+
+/** Headers for an upstream call: the allowlisted inbound MCP headers plus the injected credentials. */
+export function upstreamHeaders(env: Env, inbound: Headers, email?: string): Headers {
+  const headers = new Headers();
+  for (const h of FORWARD_REQUEST_HEADERS) {
+    const v = inbound.get(h);
+    if (v) headers.set(h, v);
+  }
+  headers.set(
+    "authorization",
+    `${env.UPSTREAM_AUTH_SCHEME ?? "Bearer"} ${env.UPSTREAM_BEARER}`,
+  );
+  if (env.UPSTREAM_EXTRA_HEADERS) {
+    for (const [k, v] of Object.entries(JSON.parse(env.UPSTREAM_EXTRA_HEADERS))) {
+      headers.set(k, String(v));
+    }
+  }
+  headers.set("cf-access-client-id", env.CF_ACCESS_CLIENT_ID);
+  headers.set("cf-access-client-secret", env.CF_ACCESS_CLIENT_SECRET);
+  // Stable, benign User-Agent so the origin's WAF sees a predictable client.
+  headers.set("user-agent", "mcp-connector/1.0 (+cloudflare-workers)");
+  // Trace which authenticated user drove the call (best-effort).
+  if (email) headers.set("x-mcp-connector-user", email);
+  return headers;
+}
 
 export const proxyHandler = {
   async fetch(
@@ -68,26 +101,7 @@ export const proxyHandler = {
     // UPSTREAM_URL already carries the full path (e.g. .../mcp); preserve query string.
     const target = env.UPSTREAM_URL + inUrl.search;
 
-    const headers = new Headers();
-    for (const h of FORWARD_REQUEST_HEADERS) {
-      const v = request.headers.get(h);
-      if (v) headers.set(h, v);
-    }
-    headers.set(
-      "authorization",
-      `${env.UPSTREAM_AUTH_SCHEME ?? "Bearer"} ${env.UPSTREAM_BEARER}`,
-    );
-    if (env.UPSTREAM_EXTRA_HEADERS) {
-      for (const [k, v] of Object.entries(JSON.parse(env.UPSTREAM_EXTRA_HEADERS))) {
-        headers.set(k, String(v));
-      }
-    }
-    headers.set("cf-access-client-id", env.CF_ACCESS_CLIENT_ID);
-    headers.set("cf-access-client-secret", env.CF_ACCESS_CLIENT_SECRET);
-    // Stable, benign User-Agent so the origin's WAF sees a predictable client.
-    headers.set("user-agent", "mcp-connector/1.0 (+cloudflare-workers)");
-    // Trace which authenticated user drove the call (best-effort).
-    if (email) headers.set("x-mcp-connector-user", email);
+    const headers = upstreamHeaders(env, request.headers, email);
 
     const init: RequestInit = {
       method: request.method,

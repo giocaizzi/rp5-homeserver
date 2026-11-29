@@ -22,7 +22,7 @@ Live connectors:
 | LaMMA Toscana | `https://mcp-connector-lamma.<account>.workers.dev/mcp` | `https://mcp-stdio.<domain>/lamma/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
 | Camofox Browser | `https://mcp-connector-camofox.<account>.workers.dev/mcp` | `https://mcp-stdio.<domain>/camofox/mcp` (stealth browser, owner only; [browser runbook](../../docs/RUNBOOKS/browser.md)) |
 
-Langfuse was removed while its stack is not deployed; to restore it, re-add its registry entry (upstream `https://langfuse-mcp.<domain>/api/public/mcp`, `auth: Basic`) and its secrets. The already deployed `mcp-connector-langfuse` Worker is not deleted by CI: the owner removes it by hand (`npx wrangler delete --name mcp-connector-langfuse`; the rendered config no longer has a `langfuse` env).
+Langfuse was removed while its stack is not deployed; to restore it, re-add its registry entry (upstream `https://langfuse-mcp.<domain>/api/public/mcp`, `auth: Basic`) and its secrets. Its Worker, `mcp-connector-langfuse`, is already deleted; the rendered config has no `langfuse` env.
 
 ---
 
@@ -74,8 +74,9 @@ sequenceDiagram
 | `src/index.ts`      | Wires `OAuthProvider` (apiRoute `/mcp`, Google default handler).            |
 | `src/google-handler.ts` | `/authorize` → consent page → Google; `/callback` → email allowlist → complete auth. |
 | `src/policy.ts`     | Group allowlist and redirect-URI allowlist (Claude, VS Code, loopback).     |
-| `src/proxy.ts`      | Token-gated `/mcp` reverse proxy; injects upstream auth; streams response; audit log. |
+| `src/proxy.ts`      | Token-gated `/mcp` reverse proxy; injects upstream auth; streams response untouched (stateless-safe); audit log. |
 | `src/env.ts`        | Typed bindings (vars + secrets + KV + OAuthProvider).                       |
+| `src/admin.ts`      | `GET /admin/discover`: read-only upstream snapshot (`server/discover`, `tools/list`). |
 | `registry.json`     | One entry per server: display name, upstream, auth scheme, mode, allowed groups. |
 | `wrangler.jsonc`    | Shared Worker settings (no envs).                                           |
 | `render-config.sh`  | Generates one `env.<id>` per registry server into `wrangler.deploy.jsonc`, filling private values from the environment; `--check` validates the registry. |
@@ -137,6 +138,7 @@ The plain `wrangler.jsonc` defines no envs, so `--env <id>` needs the rendered c
 | `UPSTREAM_BEARER`       | App-level bearer the upstream validates (per service — see below).      |
 | `CF_ACCESS_CLIENT_ID`   | `terraform -chdir=cloud output -raw claude_<svc>_mcp_client_id`.        |
 | `CF_ACCESS_CLIENT_SECRET` | `terraform -chdir=cloud output -raw claude_<svc>_mcp_client_secret`. |
+| `ADMIN_TOKEN` (optional) | Bearer for `GET /admin/discover`; unset means the route is a 404. Per service, any random value. |
 
 `UPSTREAM_BEARER` per service:
 - **firefly** — a Firefly III Personal Access Token carrying the `mcp:use` scope (Profile → OAuth → Personal Access Tokens; new PATs get it automatically, a PAT created before 2026-11-29 has none and gets `401`). One connector serves every tool; remove any old `?toolset=admin` connector ([Firefly MCP](../../docs/firefly.md#mcp-connector)).
@@ -216,7 +218,7 @@ npx wrangler login
 # or per server: render, then deploy the rendered config
 ./render-config.sh <id>
 npx wrangler deploy -c wrangler.deploy.jsonc --env <id>
-npm run typecheck
+npm run typecheck && npm test
 ```
 
 **Logs / audit:** `npx wrangler tail mcp-connector-<id> --format pretty`, or the
@@ -269,8 +271,52 @@ Claude.ai's `/mcp` requests carry a large browser/SDK header set (`User-Agent`,
 Cloudflare-proxied origin trips a **WAF managed rule** → `403 "Your request was
 blocked."`, which Claude.ai surfaces as *"Authorization with the MCP server failed."*
 `proxy.ts` therefore forwards only an **allowlist** of MCP-required headers
-(`content-type`, `accept`, `mcp-session-id`, `mcp-protocol-version`,
-`last-event-id`) plus the injected auth and a stable `User-Agent`.
+(`content-type`, `accept`, `mcp-session-id`, `mcp-protocol-version`, `mcp-method`,
+`mcp-name`, `last-event-id`) plus the injected auth and a stable `User-Agent`.
+
+### MCP 2026-07-28 baseline
+
+The Worker speaks the 2026-07-28 revision, where servers are stateless and tools may
+answer with a multi-round-trip `input_required` result:
+
+- **No session dependency.** `proxy.ts` never requires `Mcp-Session-Id`; it forwards
+  it, and returns the upstream's, only when present (the stdio gateway is stateful).
+  `Mcp-Method`, `Mcp-Name` and `Mcp-Protocol-Version` are forwarded unchanged.
+- **Bodies untouched.** Neither request nor response bodies are read or rewritten, so
+  `inputResponses`, `resultType`, `input_required`, `ttlMs` and `cacheScope` pass through.
+- **No caching.** The Worker never uses the Cache API, so a `cacheScope: private`
+  result is never shared between users. Keep it that way.
+- **Client ID Metadata Documents (CIMD).** `clientIdMetadataDocumentEnabled` is on and
+  `wrangler.jsonc` sets the `global_fetch_strictly_public` compatibility flag the
+  library needs to fetch the client's metadata URL (without the flag the library
+  silently leaves CIMD off and says so in the Worker log). Dynamic Client Registration
+  stays enabled for the deprecation window. A CIMD client's redirect URI goes through
+  the same allowlist as a DCR client, at `/authorize`.
+- **RFC 9207 `iss`.** `@cloudflare/workers-oauth-provider` 1.4.0 adds `iss` to every
+  authorization response it builds (success and error redirects) and advertises
+  `authorization_response_iss_parameter_supported: true` in the metadata; the
+  `/callback` error redirect in `google-handler.ts` uses the library helper, so it
+  carries `iss` too. No code of ours adds it.
+
+### Discovery probe and admin route
+
+- `GET /admin/discover` (bearer `ADMIN_TOKEN`, a per-Worker secret; the route is a
+  `404` while the secret is unset) sends `server/discover` and every page of
+  `tools/list` to the upstream with the Worker's own credentials and returns a
+  snapshot: tool names, annotations and a hash of each input schema. It never calls a
+  tool. If the upstream needs an `initialize` handshake first (stateful stdio
+  gateway), it performs one.
+- `scripts/mcp-discover.sh [id ...]` probes the upstreams directly from your machine
+  with credentials from the environment (never printed) and prints a table of
+  `server/discover` support, supported versions and tool count. It is read-only but
+  calls live upstreams: run it deliberately. See the script header for the variables.
+
+### Tests
+
+```bash
+cd workers/mcp-connector
+npm ci && npm run typecheck && npm test   # vitest, plain Node; also the `worker` job in ci.yml
+```
 
 ### Tool-name limit
 
