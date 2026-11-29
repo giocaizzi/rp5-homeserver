@@ -1,0 +1,159 @@
+{
+  "tools": [
+    {
+      "annotations": null,
+      "inputSchemaHash": "48269f7a63aec9beccc13c19c883e3631e24d0b6d9e110e57b05d62b2d3017af",
+      "name": "camofox_actionables"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "9d80503908ad05fd029559ed415e874ea341cec338abdfc1c15a1114e196a2b3",
+      "name": "camofox_activate"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "9d80503908ad05fd029559ed415e874ea341cec338abdfc1c15a1114e196a2b3",
+      "name": "camofox_ax"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "9d80503908ad05fd029559ed415e874ea341cec338abdfc1c15a1114e196a2b3",
+      "name": "camofox_back"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "f7fdd31beca280f496811f30858c28dd711ae3400c2ffda4d6571570232b872b",
+      "name": "camofox_click"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "9d80503908ad05fd029559ed415e874ea341cec338abdfc1c15a1114e196a2b3",
+      "name": "camofox_close_tab"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "e47d75fa1f5d033d6f3b325b74246ecba1f13aabbab80b50c1cec8b8900b91de",
+      "name": "camofox_create_tab"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "691d9ba2d5d4b3725047de3270596e75efd022292d4b7d15b78f6d650a2f3f18",
+      "name": "camofox_drag"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "e62622dd94db774fd5579808fe6a24f2765fdc617b61f0f846110dac1197d793",
+      "name": "camofox_evaluate"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "56060aba0d4db96f993f51825ba4c7d2e4017270d6bb9a4d8b62b270b0b3d98a",
+      "name": "camofox_export_storage_state"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "67f7af0a4f911645ac8cec055bff7ba65cac3f3288009fbe41ba4475701558f1",
+      "name": "camofox_extract"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "9d80503908ad05fd029559ed415e874ea341cec338abdfc1c15a1114e196a2b3",
+      "name": "camofox_forward"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "730cf2b59291c328af39ee9185252df246acd34f90bd5d0b56bea147e1110574",
+      "name": "camofox_images"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "3461a69effca466156b47ba7beae06e79c113dee0ac759b0a68ab3368332ae8d",
+      "name": "camofox_import_cookies"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "b9e9ae7a03cbad52100d91b3f51a255b29face44f00c3d2bae97549c1e45be48",
+      "name": "camofox_import_local_storage"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "af6acdcbfa513d7a72891f0a9fdd550932e1bed1fcd1315d4dc6da0522e1be0e",
+      "name": "camofox_init_script"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "d45fdc94e6b99de4ed68041c19350a3947fd2618202b8c81248fddcb284901ce",
+      "name": "camofox_links"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "56060aba0d4db96f993f51825ba4c7d2e4017270d6bb9a4d8b62b270b0b3d98a",
+      "name": "camofox_list_tabs"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "e9c640a6c70518583f656a818fb8e010ac3c73c813bb78cd63598e0f0569f069",
+      "name": "camofox_mouse_wheel"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "95c2445ec70df91ee8dc4923470247dc6cdbf8d9a1af29b8f040632d9b90daca",
+      "name": "camofox_navigate"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "d3fb76cc4cecdc2c37003376d75192f3746e763b8cd8b45ae684e21897728ba1",
+      "name": "camofox_press"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "9d80503908ad05fd029559ed415e874ea341cec338abdfc1c15a1114e196a2b3",
+      "name": "camofox_refresh"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "e28e642dc07e56a5a363ecb31b3c47e70862e2eca7064d94492573b4a6a44461",
+      "name": "camofox_screenshot"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "a42251e0947d9570d3b2f0ab52920a239b787b4122adc310b04bc5449ae623ae",
+      "name": "camofox_scroll"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "75fa966a556d4c8c80a5664940e348a2d5fe474855d95e71e1b4ff03a1e3eab5",
+      "name": "camofox_select"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "47c3355fc705de690c82ce569fa2cc747bc571987cfd6b8646574bc9b372ae91",
+      "name": "camofox_snapshot"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "ee3f73d83b4e19a9174af2e87640ec8d6ace8822b3f2a953dffb0dca1306ef8d",
+      "name": "camofox_table_rows"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "3c42d056c376ff399c00f3a6f095aa0b707c264d927b3cf4f5f459d125fa8eaf",
+      "name": "camofox_type"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "3d59e40b8b7dfea62f05b983d75736962084efdf90cb98bafa0101113f989036",
+      "name": "camofox_upload"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "3edd707d3506c8d5cd4e6b3bee0c520599e933a2ae5da5f607a5de6d8287273b",
+      "name": "camofox_viewport"
+    },
+    {
+      "annotations": null,
+      "inputSchemaHash": "6ecc86a613b0942b6a598d2d79c76c414b1e3a4eac9cb07b6dff793ffc7bbb35",
+      "name": "camofox_wait"
+    }
+  ]
+}

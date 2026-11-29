@@ -83,7 +83,12 @@ $([ -n "$DUMP" ] && echo "dump-header = \"$DUMP\"")
 EOF
   )
   local status=${out##*$'\n'} payload=${out%$'\n'*}
-  if grep -q '^data:' <<<"$payload"; then payload=$(grep '^data:' <<<"$payload" | tail -n1 | sed 's/^data: *//'); fi
+  # SSE: the JSON-RPC reply is the `data:` event carrying a result or an error; some servers
+  # (Netdata) close the stream with an `event: complete` / `data: {}` that must not win.
+  if grep -q '^data:' <<<"$payload"; then
+    payload=$(grep '^data:' <<<"$payload" | sed 's/^data: *//' | jq -c 'select(.result != null or .error != null)' 2>/dev/null | tail -n1)
+    [ -n "$payload" ] || payload='{}'
+  fi
   printf '%s %s' "$status" "$payload"
 }
 

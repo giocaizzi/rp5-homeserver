@@ -1,0 +1,121 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Execute a function on a specific node"
+      },
+      "inputSchemaHash": "19122ffd2c0a64ef7341153bd7f3b697d5eb28b448285c545582b8bbe32e7f5c",
+      "name": "execute_function"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Find metrics with highest anomaly rates"
+      },
+      "inputSchemaHash": "bd60d9b6f06d638d9cdf7707af1abdc18aa6490ba1c004f0125e5224e8396ddb",
+      "name": "find_anomalous_metrics"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Find metrics that changed during an incident"
+      },
+      "inputSchemaHash": "fe05ffb47f2dd8642ecbe0c6f27013aa414c977f874a3414b5099617fce684b1",
+      "name": "find_correlated_metrics"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Find metrics with high variability"
+      },
+      "inputSchemaHash": "291f4a558d3ae44344db568477aea0b368e8b4d8f4d9851dcd7e200c23bd17f9",
+      "name": "find_unstable_metrics"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get detailed information about specific metrics"
+      },
+      "inputSchemaHash": "76107e18e35b7d9e6b2b23bed8597ef65f7dc9bf1c0c67b57e6b6a1615e6ac8c",
+      "name": "get_metrics_details"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Get detailed information about monitored nodes"
+      },
+      "inputSchemaHash": "edf98fb54259acc799371b721d838fe3a1e494ef4bd32db0882a8f704000fc16",
+      "name": "get_nodes_details"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List alert transitions"
+      },
+      "inputSchemaHash": "47e4341ecb8ed2110ba25a2e35552d425ae36a3cc1b7c3483a949a960b45de9e",
+      "name": "list_alert_transitions"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List available functions"
+      },
+      "inputSchemaHash": "a07b0ff88ca87320bae1b18fb26816042331a741da0b8a6777fbcdf50d0a29c9",
+      "name": "list_functions"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Discover available metrics"
+      },
+      "inputSchemaHash": "fba68862e8b588752d359c1245fa59130e9b0da7a0379d96fdedf40f09e9452d",
+      "name": "list_metrics"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List all monitored nodes in the Netdata ecosystem"
+      },
+      "inputSchemaHash": "d3235540980a3a93614facf01a0dd998546389570b0a3388bbaa2088805f44be",
+      "name": "list_nodes"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List raised alerts"
+      },
+      "inputSchemaHash": "4177de80c55f80f4bde0bc42fc8baedb13170a9af7a4fd73e34413baa8b78b6b",
+      "name": "list_raised_alerts"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "List all alerts"
+      },
+      "inputSchemaHash": "27784c357f9df5e80e1c23c5bece313c3ee439e48a9831acef322b85cbcd3a16",
+      "name": "list_running_alerts"
+    },
+    {
+      "annotations": {
+        "openWorldHint": false,
+        "readOnlyHint": true,
+        "title": "Query metrics data"
+      },
+      "inputSchemaHash": "6ce6abbc98690b385ae939bfd0ecb1fd9a9214c3e53e1b771f76daf5c819b1fa",
+      "name": "query_metrics"
+    }
+  ]
+}
