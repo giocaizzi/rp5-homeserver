@@ -4,7 +4,7 @@ Stdio-only MCP servers run in [`services/mcp-stdio`](../services/mcp-stdio/READM
 supergateway serves each at `https://mcp-stdio.<domain>/<id>/mcp`, one server process
 per session, behind its own API key. claude.ai and remote CLIs reach it through the
 [mcp-connector](../workers/mcp-connector/README.md) Worker. Design:
-[MCP edge](./wip/mcp-edge.md) (Phase 3). `<id>` is lowercase `[a-z0-9-]+` and is the same
+[MCP edge](./wip/mcp-edge.md) (Phase 3); policy, snapshots and drift: [MCP control tower](./mcp-tower.md). `<id>` is lowercase `[a-z0-9-]+` and is the same
 everywhere below (path, secret, Access token, registry key).
 
 One PR per component, in this order (each lands on its own; nothing is live until the
@@ -57,7 +57,7 @@ check rejects the connector once the host is enforced.
 
 ## 3. Connector (`workers/mcp-connector`, `feat(mcp-connector):`)
 
-Registry entry: `"<id>": { "name": "...", "upstream": "https://mcp-stdio.${DOMAIN}/<id>/mcp", "auth": "Bearer", "mode": "shared", "allow": [...] }`,
+Registry entry: `"<id>": { "name": "...", "upstream": "https://mcp-stdio.${DOMAIN}/<id>/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" }`,
 then the [connector runbook](../workers/mcp-connector/README.md#-adding-a-server).
 
 ## 4. Secrets and deploy (operator)

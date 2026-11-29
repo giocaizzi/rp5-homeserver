@@ -115,6 +115,8 @@ nginx reverse-proxies all `.home` domains to internal services via overlay DNS.
 
 **DNS Format**: `<stack>_<service>` (Swarm cross-stack resolution).
 
+Public MCP endpoints (Worker, Access, per-tool policy): [MCP control tower](./mcp-tower.md).
+
 ## DNS Resolution
 
 Configure clients to resolve `.home` domains to the Pi's IP address.
