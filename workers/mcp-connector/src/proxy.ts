@@ -25,9 +25,12 @@
  * are rewritten to drop the tools the caller may not call; every other response streams
  * back unchanged.
  *
- * Every call writes one audit line to the Worker logs (private): server, user,
- * MCP method and tool name, status, and the refusal reason. Never bodies or tokens.
+ * Every call writes one audit line to the Worker logs (audit.ts, indexed by Workers
+ * Observability): server, hashed caller, MCP method and tool name, decision and reason,
+ * status, latency and the request's `_meta.traceparent`. Never arguments, results, bodies
+ * or tokens. The body, traceparent included, is forwarded upstream unchanged.
  */
+import { callerId, validTraceparent, writeAudit } from "./audit";
 import { decide } from "./decide";
 import type { Env, Props } from "./env";
 import { groupsOf, isAllowedEmail } from "./policy";
@@ -42,6 +45,8 @@ type Json = Record<string, unknown>;
 interface Rpc {
   method?: string;
   name?: string;
+  /** `params._meta.traceparent` (W3C), when well-formed. */
+  traceparent?: string;
   id: string | number | null;
   /** The body is a JSON-RPC batch (removed from MCP in 2025-06-18); it would dodge per-message policy. */
   batch?: boolean;
@@ -59,9 +64,11 @@ function parseRpc(text: string): Rpc | null {
   if (typeof body !== "object" || body === null) return null;
   const o = body as Json;
   const params = (typeof o.params === "object" && o.params !== null ? o.params : {}) as Json;
+  const meta = (typeof params._meta === "object" && params._meta !== null ? params._meta : {}) as Json;
   return {
     method: typeof o.method === "string" ? o.method : undefined,
     name: typeof params.name === "string" ? params.name : undefined,
+    traceparent: validTraceparent(meta.traceparent),
     id: typeof o.id === "string" || typeof o.id === "number" ? o.id : null,
   };
 }
@@ -182,25 +189,25 @@ export const proxyHandler = {
     // The body is what the upstream executes, so it wins; a header that disagrees is a forgery attempt.
     const method = rpc?.method ?? headerMethod;
     const tool = rpc?.method === "tools/call" ? rpc.name : rpc?.method ? null : headerName;
-    const audit = (status: number, contentType?: string | null, denied?: string) => {
-      const line = JSON.stringify({
-        audit: "mcp",
+    const started = Date.now();
+    const caller = await callerId(email);
+    const audit = (status: number, decision: "allow" | "deny", reason: string, contentType?: string | null) =>
+      writeAudit({
         server: env.SERVICE_NAME,
-        user: email ?? null,
+        caller,
         method,
-        tool: tool ?? null,
+        tool,
+        decision,
+        reason,
         status,
-        ...(denied ? { denied } : {}),
-        // Content-type tells an origin WAF block (403 text/plain) from a bad bearer (401) or an app error.
-        ...(status >= 400 && contentType !== undefined ? { ct: contentType } : {}),
+        latencyMs: Date.now() - started,
+        traceparent: rpc?.traceparent,
+        ct: contentType,
       });
-      if (status >= 400) console.warn(line);
-      else console.log(line);
-    };
 
     // Tokens outlive allowlist changes; refuse a removed address on its next call.
     if (!isAllowedEmail(env, email)) {
-      audit(403);
+      audit(403, "deny", "access-revoked");
       return new Response("Access revoked", { status: 403 });
     }
 
@@ -209,19 +216,21 @@ export const proxyHandler = {
     const snapshot = policy ? SNAPSHOTS[policy.id] : undefined;
 
     if (rpc?.batch) {
-      audit(400, null, "batch");
+      audit(400, "deny", "batch");
       return rpcError(null, -32600, "JSON-RPC batches are not supported", 400);
     }
     if (rpc?.method && ((headerMethod && headerMethod !== rpc.method) || (rpc.method === "tools/call" && headerName && headerName !== rpc.name))) {
-      audit(400, null, "header-body-mismatch");
+      audit(400, "deny", "header-body-mismatch");
       return rpcError(rpc.id, -32600, "Mcp-Method/Mcp-Name header does not match the request body", 400);
     }
+    let allowReason = "not-a-tool-call";
     if (method === "tools/call") {
       const verdict = policy
         ? decide(identity, policy, method, tool, snapshot)
         : { allow: false, reason: "no-policy" };
+      allowReason = verdict.reason;
       if (!verdict.allow) {
-        audit(200, null, verdict.reason);
+        audit(200, "deny", verdict.reason);
         return rpcError(rpc?.id ?? null, DENIED, `Tool call denied by policy (${verdict.reason})`, 200);
       }
     }
@@ -247,7 +256,7 @@ export const proxyHandler = {
 
     const upstream = await fetch(target, init);
 
-    audit(upstream.status, upstream.headers.get("content-type"));
+    audit(upstream.status, "allow", allowReason, upstream.headers.get("content-type"));
 
     const outHeaders = new Headers(upstream.headers);
     outHeaders.delete("transfer-encoding");
