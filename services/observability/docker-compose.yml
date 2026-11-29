@@ -268,7 +268,7 @@ services:
   # Grafana - Dashboards and Visualization
   # ========================================
   dashboard:
-    image: grafana/grafana:13.3.1
+    image: grafana/grafana:13.3.2
     hostname: observability-dashboard
     expose:
       - "3000"
@@ -342,7 +342,7 @@ services:
   # Worker gate it, and callers must send Authorization: Bearer <server token>). Viewer-role
   # service account.
   mcp:
-    image: grafana/mcp-grafana:2.3.0   # holds the Grafana SA token; bumps by Dependabot PR
+    image: grafana/mcp-grafana:2.4.0   # holds the Grafana SA token; bumps by Dependabot PR
     hostname: observability-mcp
     environment:
       - GRAFANA_URL=http://observability-dashboard:3000
@@ -429,7 +429,7 @@ services:
   # Shared Redis Exporter - Metrics for Prometheus/Alloy
   # ========================================
   redis-exporter:
-    image: oliver006/redis_exporter:v1.98.0-alpine
+    image: oliver006/redis_exporter:v1.99.0-alpine
     hostname: observability-redis-exporter
     environment:
       - REDIS_ADDR=redis://redis:6379
