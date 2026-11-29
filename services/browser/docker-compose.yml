@@ -93,12 +93,14 @@ services:
       - HTTP_PROXY=http://browser_egress:3128
       - HTTPS_PROXY=http://browser_egress:3128
       - NO_PROXY=localhost,127.0.0.1,::1
-      # Bounded for the Pi (2 GB limit below).
+      # Bounded for the Pi (1 GiB limit below; 2 GiB exhausted the host, see
+      # docs/RUNBOOKS/browser.md#incident-2026-11-29). Two sessions: the MCP
+      # server's fixed owner profile plus one for the runbook smoke test.
       - MAX_SESSIONS=2
       - MAX_TABS_PER_SESSION=4
       - MAX_CONCURRENT_PER_USER=2
       - BROWSER_IDLE_TIMEOUT_MS=300000
-      - BROWSER_RSS_RESTART_THRESHOLD_MB=1200
+      - BROWSER_RSS_RESTART_THRESHOLD_MB=900
       - CAMOFOX_CRASH_REPORT_ENABLED=false
       # noVNC for interactive logins (password: browser_vnc_password). Raw VNC
       # stays on loopback; noVNC listens on the overlays, never published.
@@ -152,9 +154,9 @@ services:
         com.giocaizzi.tier: "extra"
       resources:
         limits:
-          memory: 2048M
+          memory: 1024M
         reservations:
-          memory: 256M
+          memory: 768M   # idle RSS ~850 MiB; reserve it so Swarm sees the real footprint
     logging:
       <<: *logging-base
 
