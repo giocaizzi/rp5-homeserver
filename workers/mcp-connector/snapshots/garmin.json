@@ -1,0 +1,1446 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "a634b6a20dd0c5f154158bb7ff85e88404cf10ba1c08a3bb980f90ef938de532",
+      "name": "add_body_composition"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "72b8ed584000dff197c3253e1c2bb2f488851dc5f0e39bd0ec345721056ab9ba",
+      "name": "add_gear_to_activity"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "3d39067e6afe42981236ebd18bc865d79a75a3a9449dc41150d44594055386ce",
+      "name": "add_hydration_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "c53ff9f046e7f6aa06520b0ce587e505338ea98b78fbcfa5d4ffad18d0192833",
+      "name": "add_weigh_in"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "b6de46d5240ea8bea3214788e1b44e93e551424aa20e3e07ef723d36a233c56f",
+      "name": "add_weigh_in_with_timestamps"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "163fdbba356e57b0722ac5636786dcba42318d4bb5154f9501c0b43adaeb66d1",
+      "name": "count_activities"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "b762cc97be7cb8fb720a45fe617b5ea2206d1bf18945a65fe6820dfe96486117",
+      "name": "create_custom_food"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "fde6fa2920b64200411d994d795710d4d155bbca2afdc4e56640fdd315e6c4e8",
+      "name": "create_manual_activity"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "5f42bfaf698e81dcf06bcf7c17cd780cfe42e75942f24e9266ff2284578b5e93",
+      "name": "create_run_interval_workout"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "72847624485ca3e7ea3af4bbe823a5acee36b868a999e56253047e929d9cfb6d",
+      "name": "create_run_workout"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "540f181724c1889005c0330bb07a1e265a99b2e138c96e1a3e5f0f74306cc2d2",
+      "name": "create_strength_workout"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "1b56960a7ad963c0c78d02cef807e39d5601e6135fbbf38fb005c29453fc18a0",
+      "name": "create_walk_run_workout"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "73baa38dede8a99719c9471e98c8c70a4f9364d896aebaef4675c979a01371cc",
+      "name": "create_z2_walk_workout"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "c32cbc64a1d141f624a13facb6010de20ddd8a1af6ba6c6639c3111121d45f0a",
+      "name": "delete_activity"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "7310b15ad6ad4a65c78ffe6620650a833be918173afc112e69792aa550f033d9",
+      "name": "delete_course"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "6878c06611d56bf66ff69962319c3b84ebdc736fbff4e0a2fcdf42e716473dfe",
+      "name": "delete_custom_food"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "e65e927d70f7eb77a0bd69faf15f6614f31ac72d8c70c211e596b86c241070ca",
+      "name": "delete_food_log"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "17c06fa3d7e274c9235d6aa193e969c37ec0584d425e4162edfc800d07a2754e",
+      "name": "delete_weigh_ins"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "aa2c223dd28834724266c991103bf2ae0f51b428b3967b784eec38b2bacb245f",
+      "name": "delete_workout"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "ac6c72ec5a2774e5fd29d51c7be01877a1276e324a2ef8185dc513a58325f8f5",
+      "name": "delete_workouts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "bad8a49d33ef546b1c54236e8690b5b252efc8f23c4e5acd587b6456c4b8e8d9",
+      "name": "download_activity_file"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "3c730e844097e9995c960c399cc12aea4b2bf539ca945b2208260953f7837909",
+      "name": "download_course_gpx"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "5dc9964e98a98b683f96bc767f1ebb2f1e82b1e07d558505d42bf915f662a4b2",
+      "name": "download_workout"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "eef8e1091bc967a95af84a994964cd9a0ba66964bc52482a4a8545e3d844acba",
+      "name": "get_acclimation"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "df2f0b9ce6e2afe64ac0bbd69e0cee78175bb0998cc70e6d28ac0a3a22170b4e",
+      "name": "get_activities"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "94e72031902027b3dbb5b3e4746ae8740c26516b92fc6f94de25ee2c28395cba",
+      "name": "get_activities_by_date"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "94c54fb34e43f6d653a3eeba8178265f88ea496948c7df87407392640ca5df9e",
+      "name": "get_activities_fordate"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "13d863f7fc2cd4a3962659679bba376d1111b64e4798331e8f83a7d66ade3b12",
+      "name": "get_activity"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "2d5a48e43d7fc4a69657b0c03f15d7cdc9dad4c6a1b1eb9b6878390ae7d7b254",
+      "name": "get_activity_exercise_sets"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "59fc7254b16a42597141e5c2d6b854577bb3a5ad7004121d277ef2b1a1dc918b",
+      "name": "get_activity_fit_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "ff79c0493f91057fe550b7fbb8569891af4128658869b84feda6db9fe3192340",
+      "name": "get_activity_fit_messages"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "e14ac018f49a323bff39713a59c6c65c5f04fb0ef6589600d3406cf3c7b5426e",
+      "name": "get_activity_gear"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "2825c8602640750090de5c00cec7b87ce6075a46cfe4663fe5f9a1d93c39e104",
+      "name": "get_activity_hr_in_timezones"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "f129884355f6aa321cef802b9563f29253c049e329391ddf6bf5d015ec321031",
+      "name": "get_activity_power_in_timezones"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "d4cdbbad00a06c32ec673732d66746074ec6e0ddecb83a9dd3deb4067e841482",
+      "name": "get_activity_split_summaries"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "9282e81be4dab3debc18fabd6fca88511d06929705e3547bf7959f2c84e330fe",
+      "name": "get_activity_splits"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "a434144e5da004a736ca9184893c4efa837508c8a2bf051503ed4d1728e1abda",
+      "name": "get_activity_typed_splits"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "08e4538eb51fb1018218b06b0fb18461169afe4bdc77e21697749edb9402c61a",
+      "name": "get_activity_types"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "e84407dc753fce37477bc19217aba1f7b2c22f12a58688bf6a4d21aa9022b6a4",
+      "name": "get_activity_weather"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "33fe1bb72cce528a484ca89ba8486297f4b4c6de5a93092300f84e72f149f174",
+      "name": "get_adhoc_challenges"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "e47568089dfa2845a240a5c50bcdf2c818c6c03f6c70f00095ffeff7eaf14611",
+      "name": "get_all_day_events"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "28f0ddaed3b5d02213499a3a29b3c296ef00bd1bbe0de7214fab99726dbf4234",
+      "name": "get_all_day_stress"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4e2a63af4751b2910567c8867f118717c427ccf0725980c0211130fea6972113",
+      "name": "get_available_badge_challenges"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "15809786dd05a79138c15a149b43adec8a5492bbe711d41d684a1f8198400046",
+      "name": "get_badge_challenges"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "20d1dabb56eb7837200c1a1e1d11516eda95281dbb9af51563f6b768b324d055",
+      "name": "get_blood_pressure"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "d98ce6a2575a489e42e2b2799441e696c8a84e5d0cd1472e2c9c7602fc5fce5c",
+      "name": "get_body_battery"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "8e262f58f23d5779a2e7a4f599e403eda93f038f386202af0dc4dc6554fdf6cf",
+      "name": "get_body_battery_events"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "85a4d405846cb7307369046a973d318fd27881fab13193f9f2a5b71e045e3fae",
+      "name": "get_body_composition"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "e41f25de7da3bd68ec0610ee9633adb8a243c7bbb361b00d575dacf519032b47",
+      "name": "get_calendar_events"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "707fc0f8a66acd546a1c3066423119e1a1060b518ed6182947c08075210dc6a2",
+      "name": "get_course_details"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "8a15f437154123cc83ad90ecf22f9533bc73ac95bbe142e7b5f4b7a28dc8ec56",
+      "name": "get_courses"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "e08c5ba257e51561f2ec6b6f49ee2d8d991c25183040d1bdf91aa19081df0429",
+      "name": "get_custom_food_serving_units"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "b7c2ba7e57605e31d580d7b472e0a82a6561f8d7ee9f503128fcf54e9443912b",
+      "name": "get_custom_foods"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4ee0f40041accd860d5fc221bd7b20a5f3e6340ee4aa8ca6cee22ca23929563f",
+      "name": "get_cycling_ftp"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "8a06b85bb82d7188e609e3eb06dc46ea3e2d8a6cdd500aa2e74d336681982f94",
+      "name": "get_daily_steps"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "3fae04035342e04535120cad48351b913b986d3085fa2a20be0b8d92551ad7c9",
+      "name": "get_daily_weigh_ins"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4bc4e0d55cb3320279115a4311566fb6ae3ebb0afaf150ef73798668b75bc509",
+      "name": "get_device_alarms"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "3cb0cbfb22a8d19e448d633b7590e59ec803fe8c6c99ddef356bcbeb13980558",
+      "name": "get_device_last_used"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "fda742af762130e132058ad9ebea40c1d1fd9829ea43fa7a4eac77d6c9ce603d",
+      "name": "get_device_settings"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "b5454fc493247aa1b184ed9e799ab5687a3f1d7752a18f0e3e2bf271901d086a",
+      "name": "get_device_solar_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "003ac9c3dc8ff65a2fe0def7fa81008f762ac931c771596c2dd7960370601213",
+      "name": "get_devices"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "f6586fbcf847d69c67e95d36d68b8fc4a91de735ee1c7d6d3b86a685394bf8d8",
+      "name": "get_earned_badges"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "6ad88d0a34d53febbe60414bf3aeebdc1c8b0f3180f76ad8060f963adaaf05a5",
+      "name": "get_endurance_score"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "a50757418a624173c28778a5d8edea0bfc4186e56ab20f39328c5592b6f84415",
+      "name": "get_energy_balance"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "c6b77bc77c82442a0507e280e197d52df42c5b11c8ae5ee2ae11d557684ee979",
+      "name": "get_fitnessage_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "ba56da90d1182a702e1dc43d982c7738e5f4259cd784e1f6df548974e7d784d3",
+      "name": "get_floors"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "faeea7ee407d29a43ae73cbe7e330311efa4d5fddfcb80e40477d540fe68548b",
+      "name": "get_full_name"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "616c915c8a36c284eb6faed22f6ea7594bdacf8ef44d862db1d75675fd1fd3fa",
+      "name": "get_garmin_coach_workouts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "3b4f6055e06802c5256220c0822798977b424e07c61af7ddcd5b2dd73a3318cb",
+      "name": "get_gear"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "f8345a4f4f013b403f23df807ef0833f6bc1f3b3b6e3848d463a9659de7c4651",
+      "name": "get_goals"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "8bae4b49ddcde15ce71bf1dbdb8b40c5bccf4754b7bc6f53730e1c94e8a057cc",
+      "name": "get_heart_rate_zones"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "be795702592f4f85f8a4c1e151694347e16667ffa8b763dc8909769d5683a9db",
+      "name": "get_heart_rates"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "3a419ba8b901beecb2e64ad258fe7d0be776cce12cdece34572a0e2eb446fb01",
+      "name": "get_heart_rates_summary"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "cfe294d6cb72f51e62e7be4a525faea4463fbcc1eb808ec54d1d0aca537c52a3",
+      "name": "get_hill_score"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "c6ee2d8bb386ec2e5c4f182983e9ae667d4839f2301d94eec01acb5fd10915bb",
+      "name": "get_hrv_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "20cdf7c745749fc4db45c81e8dd6e4ab6e2efb42a70285ebbcb476a79ce47fc5",
+      "name": "get_hrv_trend"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "a052bc7999d47967c6ec2f93dedfdd03a3ed16ace39cd4a828f75629c7b298cb",
+      "name": "get_hydration_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "14bfd845ffe5e1ad5cdf7849580ea7c72dd543384c92cb6f377cf36ecda40c16",
+      "name": "get_inprogress_virtual_challenges"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "a71e51acb05cdfe14bb331cc54fc19383dd5ae9835f8c6f5d4c8489528d3e4df",
+      "name": "get_lactate_threshold"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "41fb72670f9e3e01607c3f09904d1d30260791f2c52d1dbf16a1ed2682d3a6a9",
+      "name": "get_lifestyle_logging_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "988376552f78ef79d86fc310575accfb417ccd0433055eeafad3e01537467d6b",
+      "name": "get_menstrual_calendar_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "557b1e46c9b89750bb719722c777494c73b00575a05304f4be5ef4e5946343f6",
+      "name": "get_menstrual_data_for_date"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "c418b5d72fedbce11ae7ca544ac1360ee01034c4d0fac844efb34f2e01bd176c",
+      "name": "get_morning_training_readiness"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "61a893c49d2091bc5eb533041d133b4dd1e0096f0a5653bc3fb3a8f77ae03d0b",
+      "name": "get_non_completed_badge_challenges"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "68a0dd65b55115b644ab62423b204f9a44103bc8b8b39c0132d8e2408f5d206a",
+      "name": "get_nutrition_daily_food_log"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "ad875d3d19d9a51fa038319c9eeb449f9da1c6ffa4c734e8c1c2354bdf90e287",
+      "name": "get_nutrition_daily_meals"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "a7a58bd29e54a39c8f9142a0434028b112523b1fc3f9a63d197197bb9c141149",
+      "name": "get_nutrition_daily_settings"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "f5e6461b9bfe0f402e9f2ab35a986fb89ad4524a6a4ed97b85788c8501ac76c2",
+      "name": "get_nutrition_summary_between_dates"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "9d8f93d34eb676df523f2d2fab36ffb80cae081fce6ed6e0453c9a6d202535c6",
+      "name": "get_personal_record"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "25241ddaa3d3512d41658a32d1730d08065b16a5c0b21ceec92dc18771fbb44e",
+      "name": "get_power_duration_curve"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "c9352759b63bc8521145f87ab9e497a9871697cca64bda6ceda3dcf486a171f9",
+      "name": "get_pregnancy_summary"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "c00655005ae1c75890cd126a68f50d5d04d2b73f7ed982f623a83517866f94d5",
+      "name": "get_primary_training_device"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4ffc00430f9c350c0dd2b6de93ffac8b928162df1c47d0a39a91b94d3f1aec1a",
+      "name": "get_progress_summary_between_dates"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "b0457b64d39455dd46a4d5da728e76b5489dbc1f53d2d25dc838455b27a7b755",
+      "name": "get_race_predictions"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "6247cabc296ef2a052ff40e5b500055dd76fd9b027894626cd7173f6f3fe3782",
+      "name": "get_recovery_time_remaining"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "8e0485659e663deca562a6d7c91daaaf0046af5544067a6d95342deaa1d3cee3",
+      "name": "get_respiration_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "b99a45e5be422f59590c445d44f24a33072130f807387091edb4bd458987d4ef",
+      "name": "get_respiration_summary"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "eaa9911722291aeecb641d3f8fab8e0ca4579f7015cdbecfe7472b2345fc0063",
+      "name": "get_respiration_trend"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "d3a7c33ad5c61c467d49f5cc550f5bfffdded53e0d212e6e449e080d56c71650",
+      "name": "get_rhr_day"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "d8f913b4367d52f2ca29e46e396eac661c4d1d8f24846482cd44c6e8e665f940",
+      "name": "get_running_tolerance"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "380354902598b8b3d461176b682f96376034e78be0e8bef2cc9cf480960f1a56",
+      "name": "get_running_tolerance_trend"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "64facbf46b0301f0aa1d991c7a00f825a8826c5555c2b26934d0394e81e4a2fa",
+      "name": "get_scheduled_workouts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "85c94781a162bb81658ac4afed854eae05d0f5574cbf36aad100708c9d76c3a7",
+      "name": "get_sleep_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "407938884c9fa6c2af2f41bf1f61d5dd4713d683ffedf18c82974e9307e40093",
+      "name": "get_sleep_summary"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "3b03caff5930389e4741b7afd1a2df00a3dbe63e3a4234387003b6c45dd50af4",
+      "name": "get_sleep_summary_range"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "2d447722f0f1e5c32d80c40d629d406af2b150971527c27469afc015e7f4fb45",
+      "name": "get_spo2_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "2fae54fe43b43cf6f4a5fed0e296fe42ce54d0837946539de5372f8ead3efc21",
+      "name": "get_stats"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "f3c1a8bf438cb19b8e43be3a597a6df22cae84e907b9ca3d9a7194f977aa2ca6",
+      "name": "get_stats_and_body"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "0fcd36a98d8d1593a78e068155878b58e95fe2bbd442dbfcf0fc22deac6288d1",
+      "name": "get_stats_range"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "4c3a94217ae111d877cd75d07b65cd1bc1917293336f683a54ed6f30a334db7d",
+      "name": "get_steps_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "c0cb8b4cdea0ee3587e59116bac01c1a0ff097dea07c4d2a257e05d1d07f226f",
+      "name": "get_stress_data"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "1c63f33d0a7acafdf35242583c1153452ba3f302d4a69a121b4453fa5f1b3da6",
+      "name": "get_stress_summary"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "33e7f2eaf2636992485b241266662fd90a4472a5c3f81aeeabdee9936d6738f2",
+      "name": "get_training_effect"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "f5e9813bc94d4904cbd4c20f355091157bc4c64c17dfd82e89b52a247901894a",
+      "name": "get_training_load_balance"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "f86d6603b6fb4c413d50e477c3946ea56b41d71b41087e0e6c101defd3b30c60",
+      "name": "get_training_load_trend"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "8d272886964619071aff99b31573d13e7a2a83a7b03204c66bf11ca1921be66f",
+      "name": "get_training_plan_workouts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "c5448906f494df500a400230571693aac4a47ac9ba95ad17bf970eda8ece4492",
+      "name": "get_training_readiness"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "80bb47ba12bd9ccae0f1f3ec3f7f502f77e359cd44329176a89cb930788eef98",
+      "name": "get_training_status"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "727bd456ec99720a22589f31dfc56aba75e825882d2d4d90683296901dde101b",
+      "name": "get_unit_system"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "c867ef2e0e139588a6cc8e6d7cd79900b03f104b194eccf52f058ba87918b995",
+      "name": "get_user_profile"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "ba0d0b85ef3a6c83e09d4cdaaf5f57c8bd06b57a2666289bb7e6a21db12002e0",
+      "name": "get_user_summary"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "6e593012e8a69f400c71984b88db5da82ce1e749b8207e1822bb1a961cb9e62a",
+      "name": "get_userprofile_settings"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "6cffef5044e8ee8bf10de025d45a5adf4653ee939c00ba78c4340f2eb570973b",
+      "name": "get_vo2max_trend"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "84c90d5f95748c391bccd4f40796c328e77eff7b6881d68a8115260b8401fc69",
+      "name": "get_weekly_intensity_minutes"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "be21b80adffbf64f26d196cb06be9ae67514dd8d76c51179ddb03153384d0185",
+      "name": "get_weekly_steps"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "0a2bfa8ce5c37e7579e3cc5b8e0f8402b06c51de66911435cdf98c13141cd473",
+      "name": "get_weekly_stress"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "889e2a2d4225674c7d0b81b6741776b3f9f3e3a2bd87b7f3833b35435767dd3c",
+      "name": "get_weigh_ins"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "ee7864ee5971778fa89fe0b15ba37dd6695679e809a7b044a76437dbf9ccf099",
+      "name": "get_workout_by_id"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "acffd68a883a2d9ee7932732d73d2d3db7a23f89ede62016c9f3d1f2615b3699",
+      "name": "get_workouts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "f07faff36fb654eb0bc017edafcf5765e61f2a19feb9714351b75d3ae66b1206",
+      "name": "log_custom_food"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "f6e402dc58c98b745b49f0d96994385bff83527fb7d9464c96168306d55c8929",
+      "name": "log_food"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "470083194b4934074c1a7ef56dc4ac8028073645f48a4ddd93520d02efaad8b1",
+      "name": "remove_gear_from_activity"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "44e4bc5e5462f16d27cffc5cc0a92ae76c4a22ba64a664bac2bb1fa204274364",
+      "name": "request_reload"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "6ccfcc3fbd8453563f6d91681f2ecacb65f22ca73e03f356f2d33f79e8509e91",
+      "name": "schedule_week"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "c0730bbffd3d28c186f74d54fbab1c1ed675cfc762143e2dd431c244862c58af",
+      "name": "schedule_workout"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "70b5cf473f52e8f38e9f3d371b531828c8eee085f9240636e4c2047b89afc6eb",
+      "name": "schedule_workouts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": true
+      },
+      "inputSchemaHash": "9043f08577c92b29a53d2cf3cbdac9971293f9821202503ab81cee2397a445d2",
+      "name": "search_foods"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "b80ffc7779b7dfc71d53a0b014e415bd7d4461fb9f001b516020fe0378fa74ea",
+      "name": "set_activity_description"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "02a99c19ebc995d565734e28a63c562bde3142b4c80cfacd37150cc03477e79a",
+      "name": "set_activity_event_type"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "db91167d98ad105826672026d4d96c4a9f33e01ecc6bea351144c17e6147bda1",
+      "name": "set_activity_exercise_sets"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "2eea7f5854529081b201deebf994de62b8e26cd4e2d24c2a56b4299b9592c68d",
+      "name": "set_activity_feel"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "baa47422a0f01bde7e476eb40a96f2b59f0be8a96b42b3a17e343acae95e730b",
+      "name": "set_activity_name"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "661139b995dd5df1e979657e8ddfb1be8a6add1c81fd69e2b53dc4d4ee37f089",
+      "name": "set_activity_type"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "3eb4cc03967091e717a985431dfdf58aea24d28e53f86773898ebb1c963131fe",
+      "name": "set_blood_pressure"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "6a913c0896629b7d4aa14e4f9613a01498ae3498aa3021b9668bc1f625c55bef",
+      "name": "set_fit_download_dir"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "9cf6ce876683a89e42b8f118f755b1bbdf233d33677d0093c811e0f70744896f",
+      "name": "set_heart_rate_zones"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "a61edcc54ca6e5ac729d915bbb9f8adbd10bc96e99d3ccd5e233c50418c20ae9",
+      "name": "set_nutrition_daily_settings"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "503b155e28c393dab923a69bf3fe4f3ddb8e5e726fdcbdfd845dd89503f4de9e",
+      "name": "set_perceived_effort"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "f23f38bdc739e9220739a97cadff5329c3c52622883ed3e3c2952ba6b4bb0844",
+      "name": "unschedule_workout"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "99d54564afa513b2fc0c2db5c7c0f2e1068f2ab055eafb7fee4feab446f74696",
+      "name": "unschedule_workouts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "afc96d2e35c436e157117d9425cced5b506582a64c72bee475910fa7d263c378",
+      "name": "update_custom_food"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "a02e52d90df3f9695ec05c1522901938bc84409eeead61f619554d6b15c00ca2",
+      "name": "upload_course"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "1e9b03bafcf4204f99d6114a55c0ba2ad90d938d095f66211ab1341a5a6d53a3",
+      "name": "upload_workout"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "b3636d6d7348e962c87bfb2b1601f51e78d382832cc763ac8a7e7a18adafea48",
+      "name": "upload_workouts"
+    },
+    {
+      "annotations": {
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true,
+        "readOnlyHint": false
+      },
+      "inputSchemaHash": "ae41c600aa43d36226522d7b7e19ad046d15eeb6d309975cc4f535b0545095f5",
+      "name": "upsert_and_log"
+    }
+  ]
+}

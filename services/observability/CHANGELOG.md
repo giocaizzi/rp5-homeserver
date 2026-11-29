@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.1](https://github.com/giocaizzi/rp5-homeserver/compare/observability-v0.13.0...observability-v0.13.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **observability:** delete retired mariadb-down alert rule ([#643](https://github.com/giocaizzi/rp5-homeserver/issues/643)) ([4e4f010](https://github.com/giocaizzi/rp5-homeserver/commit/4e4f0108efe56d39481546171c72202d6999c1bd))
+
 ## [0.13.0](https://github.com/giocaizzi/rp5-homeserver/compare/observability-v0.12.0...observability-v0.13.0) (2026-11-25)
 
 

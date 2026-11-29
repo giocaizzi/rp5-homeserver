@@ -1,0 +1,110 @@
+# Weekly check that the tools each upstream MCP server exposes still match the committed
+# snapshots in workers/mcp-connector/snapshots/ (what the Worker's tool policy pins).
+#
+# Drift (a tool added, removed, or its input schema or annotations changed) opens, or
+# updates in place, ONE issue labelled `mcp-drift`. Nothing is committed: review the change,
+# then refresh with `scripts/mcp-discover.sh --write <id>` and open a PR (see
+# workers/mcp-connector/snapshots/README.md). A server with no committed snapshot is unpinned
+# and never drifts; an upstream that cannot be listed fails the job (exit 2).
+#
+# Runs on the Pi runner: Cloudflare's WAF 403s GitHub's cloud egress IPs even with a valid
+# Access service token (see docs/ci_cd.md). Needs curl, jq and gh on the runner.
+#
+# Repo secrets (names only; the values are the ones the Workers already use, see
+# workers/mcp-connector/README.md). DOMAIN is the public zone. Per enabled server <ID> (the
+# registry id upper-cased, `-` as `_`): MCP_BEARER_<ID>, CF_ACCESS_CLIENT_ID_<ID>,
+# CF_ACCESS_CLIENT_SECRET_<ID>; MCP_EXTRA_HEADERS_PORTAINER (JSON) for portainer. A server
+# whose MCP_BEARER_<ID> is empty is skipped. Add a block below when registry.json gains a server.
+name: mcp-drift
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: mcp-drift
+  cancel-in-progress: false
+
+jobs:
+  drift:
+    runs-on: [self-hosted, rp5]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Compare upstream tools with the snapshots
+        id: check
+        env:
+          DOMAIN: ${{ secrets.DOMAIN }}
+          MCP_BEARER_GREENHOUSE: ${{ secrets.MCP_BEARER_GREENHOUSE }}
+          CF_ACCESS_CLIENT_ID_GREENHOUSE: ${{ secrets.CF_ACCESS_CLIENT_ID_GREENHOUSE }}
+          CF_ACCESS_CLIENT_SECRET_GREENHOUSE: ${{ secrets.CF_ACCESS_CLIENT_SECRET_GREENHOUSE }}
+          MCP_BEARER_FIREFLY: ${{ secrets.MCP_BEARER_FIREFLY }}
+          CF_ACCESS_CLIENT_ID_FIREFLY: ${{ secrets.CF_ACCESS_CLIENT_ID_FIREFLY }}
+          CF_ACCESS_CLIENT_SECRET_FIREFLY: ${{ secrets.CF_ACCESS_CLIENT_SECRET_FIREFLY }}
+          MCP_BEARER_N8N: ${{ secrets.MCP_BEARER_N8N }}
+          CF_ACCESS_CLIENT_ID_N8N: ${{ secrets.CF_ACCESS_CLIENT_ID_N8N }}
+          CF_ACCESS_CLIENT_SECRET_N8N: ${{ secrets.CF_ACCESS_CLIENT_SECRET_N8N }}
+          MCP_BEARER_GRAFANA: ${{ secrets.MCP_BEARER_GRAFANA }}
+          CF_ACCESS_CLIENT_ID_GRAFANA: ${{ secrets.CF_ACCESS_CLIENT_ID_GRAFANA }}
+          CF_ACCESS_CLIENT_SECRET_GRAFANA: ${{ secrets.CF_ACCESS_CLIENT_SECRET_GRAFANA }}
+          MCP_BEARER_NETDATA: ${{ secrets.MCP_BEARER_NETDATA }}
+          CF_ACCESS_CLIENT_ID_NETDATA: ${{ secrets.CF_ACCESS_CLIENT_ID_NETDATA }}
+          CF_ACCESS_CLIENT_SECRET_NETDATA: ${{ secrets.CF_ACCESS_CLIENT_SECRET_NETDATA }}
+          MCP_BEARER_PORTAINER: ${{ secrets.MCP_BEARER_PORTAINER }}
+          CF_ACCESS_CLIENT_ID_PORTAINER: ${{ secrets.CF_ACCESS_CLIENT_ID_PORTAINER }}
+          CF_ACCESS_CLIENT_SECRET_PORTAINER: ${{ secrets.CF_ACCESS_CLIENT_SECRET_PORTAINER }}
+          MCP_EXTRA_HEADERS_PORTAINER: ${{ secrets.MCP_EXTRA_HEADERS_PORTAINER }}
+          MCP_BEARER_GARMIN: ${{ secrets.MCP_BEARER_GARMIN }}
+          CF_ACCESS_CLIENT_ID_GARMIN: ${{ secrets.CF_ACCESS_CLIENT_ID_GARMIN }}
+          CF_ACCESS_CLIENT_SECRET_GARMIN: ${{ secrets.CF_ACCESS_CLIENT_SECRET_GARMIN }}
+          MCP_BEARER_SURFLINE: ${{ secrets.MCP_BEARER_SURFLINE }}
+          CF_ACCESS_CLIENT_ID_SURFLINE: ${{ secrets.CF_ACCESS_CLIENT_ID_SURFLINE }}
+          CF_ACCESS_CLIENT_SECRET_SURFLINE: ${{ secrets.CF_ACCESS_CLIENT_SECRET_SURFLINE }}
+          MCP_BEARER_LAMMA: ${{ secrets.MCP_BEARER_LAMMA }}
+          CF_ACCESS_CLIENT_ID_LAMMA: ${{ secrets.CF_ACCESS_CLIENT_ID_LAMMA }}
+          CF_ACCESS_CLIENT_SECRET_LAMMA: ${{ secrets.CF_ACCESS_CLIENT_SECRET_LAMMA }}
+          MCP_BEARER_CAMOFOX: ${{ secrets.MCP_BEARER_CAMOFOX }}
+          CF_ACCESS_CLIENT_ID_CAMOFOX: ${{ secrets.CF_ACCESS_CLIENT_ID_CAMOFOX }}
+          CF_ACCESS_CLIENT_SECRET_CAMOFOX: ${{ secrets.CF_ACCESS_CLIENT_SECRET_CAMOFOX }}
+        run: |
+          set +e
+          scripts/mcp-discover.sh --check > drift.txt 2>&1
+          rc=$?
+          cat drift.txt
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          # 1 = drift (handled below); 2 = an upstream could not be listed (fail the job)
+          [ "$rc" -le 1 ] || exit "$rc"
+      - name: Open or update the drift issue
+        if: steps.check.outputs.rc == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: 'MCP tool drift: upstream tools differ from the committed snapshots'
+        run: |
+          set -euo pipefail
+          {
+            cat <<'EOF'
+          The weekly `mcp-drift` run found upstream MCP tools that differ from `workers/mcp-connector/snapshots/`.
+
+          ```
+          EOF
+            grep -E '^  |DRIFT' drift.txt
+            cat <<'EOF'
+          ```
+
+          Review the change, then run `scripts/mcp-discover.sh --write <id>` and open a PR. Nothing was committed.
+          EOF
+            echo
+            echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          } > body.md
+          number=$(gh issue list --state open --label mcp-drift --search "\"$TITLE\" in:title" --json number,title \
+            --jq "[.[] | select(.title == \"$TITLE\")][0].number // empty")
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file body.md
+          else
+            gh issue create --title "$TITLE" --label mcp-drift --body-file body.md
+          fi

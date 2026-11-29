@@ -1,0 +1,184 @@
+{
+  "tools": [
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Spots near a point"
+      },
+      "inputSchemaHash": "fde5ad3a852ee5096156f9a4091f9d6abc654f791868da5ef61ce2ca4a9bec17",
+      "name": "find_spots_near"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Buoy history"
+      },
+      "inputSchemaHash": "479a3069923d568ca16627460bd200f373c6869f0666705520f5cac10e201909",
+      "name": "get_buoy_report"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Nearby buoys"
+      },
+      "inputSchemaHash": "e40c689a78a7ab7009a6ccae58969df4eb5ba0483429f53e8004cc57a31e0afa",
+      "name": "get_buoys"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Chart map"
+      },
+      "inputSchemaHash": "2cd70167a3c3f493138faded604b89feab280f1b50a9ad55ad0e3a3b12270a5c",
+      "name": "get_chart"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Current conditions"
+      },
+      "inputSchemaHash": "125a23ca6908b8020db28a59b3f698c1711c02bcb2657e681acc4d483deb3023",
+      "name": "get_conditions"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Featured spot"
+      },
+      "inputSchemaHash": "0ee2756911b780a13347d9d12017c3acef3980768a61e4483a2380fad04126cb",
+      "name": "get_featured_spot"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Spot forecast"
+      },
+      "inputSchemaHash": "9fcae2b21a178fa01b10951c4014e17ce5c043ca4b0855aa6d9242adbb7ae1c9",
+      "name": "get_forecast"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Model grid forecast at a point"
+      },
+      "inputSchemaHash": "aaba07eaa95e8562a0d5f9f397b17dbca95dbc47fcc624e79f9d7cc269657917",
+      "name": "get_grid_forecast"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Live observations"
+      },
+      "inputSchemaHash": "9a5959ffb7cb0da48076677a20b24f8f04fd33cb74ca823228deb08dcfbcb2f4",
+      "name": "get_live"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Regional outlook"
+      },
+      "inputSchemaHash": "de581d53627f4217dd0326387a31826311c3b04133e13f41745cb9b96eca67c8",
+      "name": "get_region_forecast"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Sunlight"
+      },
+      "inputSchemaHash": "bff250c6345af041527a6dd8ca62c4ec3fcf8326ad549399b31beacbbad7aa79",
+      "name": "get_sunlight"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Surf chart"
+      },
+      "inputSchemaHash": "f6705786b593b9dab74319c67d5514b561904faccd80969b73f619f775d6a78b",
+      "name": "get_surf_plot"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Surf summary of several spots"
+      },
+      "inputSchemaHash": "2bcb1a781aeae158f0cde35cfb9d9a18f23391abf6ad212a114a4d3b425d98ff",
+      "name": "get_surf_summary"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Tides"
+      },
+      "inputSchemaHash": "64e21562999ab7faeec61edb6db33d1bd231001c2fe68abbb17b2a716c3f47f1",
+      "name": "get_tides"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Top spots of a place"
+      },
+      "inputSchemaHash": "4eee1c62e90bea3ef04c90ffef9c30f5a5f37df4a50358922d31fe260e978896",
+      "name": "get_top_spots"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Wind stations"
+      },
+      "inputSchemaHash": "b34b33d910fbf00b3a3129a411e137d7e6bda4dc0fd98c7ba28cd07926920cf9",
+      "name": "get_wind_stations"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Nearby spots"
+      },
+      "inputSchemaHash": "125a23ca6908b8020db28a59b3f698c1711c02bcb2657e681acc4d483deb3023",
+      "name": "nearby_spots"
+    },
+    {
+      "annotations": {
+        "idempotentHint": true,
+        "openWorldHint": true,
+        "readOnlyHint": true,
+        "title": "Search spots"
+      },
+      "inputSchemaHash": "2d33f5014880e05ebf702bf2f2b1b171f27403077f38e1e4c7e8707fbdf3257a",
+      "name": "search_spots"
+    }
+  ]
+}

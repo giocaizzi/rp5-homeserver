@@ -8,13 +8,14 @@ Cloudflare Access. Design: [MCP edge](../../docs/wip/mcp-edge.md) (Phase 3).
 
 | Server | Path | Package | Users |
 |--------|------|---------|-------|
-| `fli` | `/fli/mcp` | [`flights[mcp]`](https://github.com/punitarani/fli) (Google Flights) | shared, no user data |
 | `garmin` | `/garmin/mcp` | [Taxuspt/garmin_mcp](https://github.com/Taxuspt/garmin_mcp) (Garmin Connect, all tools) | owner only |
 | `surfline` | `/surfline/mcp` | [giocaizzi/pysurfline](https://github.com/giocaizzi/pysurfline) `[mcp]` (Surfline forecasts, private repo) | owner only |
 | `lamma` | `/lamma/mcp` | [giocaizzi/pylamma](https://github.com/giocaizzi/pylamma) `[mcp]` (LaMMA Toscana wind and sea forecasts, private repo) | owner only |
+| `camofox` | `/camofox/mcp` | [`@askjo/camofox-browser-mcp`](https://github.com/jo-inc/camofox-browser) (stealth browser, drives [services/browser](../browser/README.md)) | owner only |
 
 Adding a server: [runbook](../../docs/mcp-stdio.md). Garmin needs a one-time interactive
-login after the first deploy: [Garmin](../../docs/mcp-stdio.md#garmin).
+login after the first deploy: [Garmin](../../docs/mcp-stdio.md#garmin). camofox needs the
+`browser` stack first: [Camofox](../../docs/mcp-stdio.md#camofox).
 
 ---
 
@@ -74,10 +75,10 @@ ssh pi@pi.local 'docker exec $(docker ps -q -f name=infra_proxy) \
 
 ```
 Worker ──(CF Access service token)──► nginx (mcp-stdio.<domain>) ──► gateway:8000
-                                                                       ├─ /fli/mcp ─► fli-mcp (one process per session)
                                                                        ├─ /garmin/mcp ─► garmin-mcp (one process per session)
                                                                        ├─ /surfline/mcp ─► surfline-mcp (one process per session)
                                                                        ├─ /lamma/mcp ─► lamma-mcp (one process per session)
+                                                                       ├─ /camofox/mcp ─► camofox-browser-mcp ─► browser_app:9377 (rp5_browser_api)
                                                                        └─ /healthz
 ```
 
@@ -95,7 +96,13 @@ Worker ──(CF Access service token)──► nginx (mcp-stdio.<domain>) ─�
   pysurfline is private: `servers/surfline.in` pins `pysurfline[mcp]`'s dependencies (from
   its `uv.lock`) and the wheel comes from the `pysurfline` build context; pylamma likewise
   (`servers/lamma.in`, `pylamma` build context).
-- **Non-root** (`node`, uid 1000), `no-new-privileges`, only on `rp5_public`. One volume,
+- **camofox** is a Node adapter (in `gateway/package.json`, with supergateway) for the
+  browser in [services/browser](../browser/README.md), reached on the internal
+  `rp5_browser_api` network. [`camofox-mcp.sh`](camofox-mcp.sh) loads the browser's access
+  key from its secret and runs it with the fixed `owner` profile. The adapter and the
+  browser image move together, by hand
+  ([image updates](../../docs/RUNBOOKS/image-updates.md#exceptions)).
+- **Non-root** (`node`, uid 1000), `no-new-privileges`, on `rp5_public` and `rp5_browser_api`. One volume,
   `garmin_data` (Garmin OAuth tokens, no password), backed up by Backrest.
 - `npm audit` flags GHSA-6qxp-vccf-f47h in the MCP SDK's OAuth **client**; supergateway
   uses it only to connect to remote servers, which this stack doesn't do.
@@ -104,8 +111,8 @@ Update a pin: edit `servers/<name>.in` (or `gateway/package.json`), re-lock, reb
 
 ```sh
 cd services/mcp-stdio
-uv pip compile servers/fli.in --python-version 3.12 \
-  --python-platform aarch64-unknown-linux-gnu --generate-hashes --no-header -o servers/fli.txt
+uv pip compile servers/garmin.in --python-version 3.12 \
+  --python-platform aarch64-unknown-linux-gnu --generate-hashes --no-header -o servers/garmin.txt
 (cd gateway && npm install --package-lock-only --ignore-scripts)
 ```
 
@@ -131,10 +138,14 @@ One API key per server, sent by the Worker as `Authorization: Bearer <key>`
 
 | Secret | Create (Secrets Manager project `rp5-homeserver`) |
 |--------|----------------------------------------------------|
-| `mcp-stdio_fli_api_key` | `bws secret create mcp-stdio_fli_api_key "$(openssl rand -hex 32)" <project-id>` |
 | `mcp-stdio_garmin_api_key` | `bws secret create mcp-stdio_garmin_api_key "$(openssl rand -hex 32)" <project-id>` |
 | `mcp-stdio_surfline_api_key` | `bws secret create mcp-stdio_surfline_api_key "$(openssl rand -hex 32)" <project-id>` |
 | `mcp-stdio_lamma_api_key` | `bws secret create mcp-stdio_lamma_api_key "$(openssl rand -hex 32)" <project-id>` |
+| `mcp-stdio_camofox_api_key` | `bws secret create mcp-stdio_camofox_api_key "$(openssl rand -hex 32)" <project-id>` |
+
+The gateway also mounts the browser stack's `browser_access_key` (created with that stack,
+[services/browser](../browser/README.md#-quick-start)) as `camofox_access_key`: the camofox
+adapter sends it as `Authorization: Bearer` to the browser API.
 
 Each value also goes into the Worker's `UPSTREAM_BEARER` for the matching connector:
 read it back with `bws secret get <secret-id> | jq -r .value` piped straight into
@@ -146,9 +157,9 @@ read it back with `bws secret get <secret-id> | jq -r .value` piped straight int
 
 ```sh
 # Without the service token, Access stops the request (403)
-curl -s -o /dev/null -w '%{http_code}\n' -X POST https://mcp-stdio.<domain>/fli/mcp
+curl -s -o /dev/null -w '%{http_code}\n' -X POST https://mcp-stdio.<domain>/garmin/mcp
 # Without the key, the gateway answers 401 (from the nginx container)
 ssh pi@pi.local 'docker exec $(docker ps -q -f name=infra_proxy) \
-  wget -S -qO- --post-data={} http://mcp-stdio_gateway:8000/fli/mcp 2>&1 | head -1'
+  wget -S -qO- --post-data={} http://mcp-stdio_gateway:8000/garmin/mcp 2>&1 | head -1'
 ssh pi@pi.local 'docker service logs --tail 50 mcp-stdio_gateway'
 ```

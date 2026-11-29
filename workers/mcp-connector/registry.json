@@ -1,14 +1,52 @@
 {
   "servers": {
-    "greenhouse": { "name": "Greenhouse", "upstream": "https://greenhouse.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
-    "firefly": { "name": "Firefly III", "upstream": "https://firefly.${DOMAIN}/api/v1/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
-    "n8n": { "name": "n8n", "upstream": "https://n8n.${DOMAIN}/mcp-server/http", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
-    "grafana": { "name": "Grafana", "upstream": "https://grafana.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
-    "netdata": { "name": "Netdata", "upstream": "https://netdata-mcp.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
-    "portainer": { "name": "Portainer", "upstream": "https://portainer.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"], "extra_headers": true },
-    "fli": { "name": "Google Flights", "upstream": "https://mcp-stdio.${DOMAIN}/fli/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
-    "garmin": { "name": "Garmin Connect", "upstream": "https://mcp-stdio.${DOMAIN}/garmin/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
-    "surfline": { "name": "Surfline", "upstream": "https://mcp-stdio.${DOMAIN}/surfline/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] },
-    "lamma": { "name": "LaMMA Toscana", "upstream": "https://mcp-stdio.${DOMAIN}/lamma/mcp", "auth": "Bearer", "mode": "shared", "allow": ["owner"] }
+    "greenhouse": { "name": "Greenhouse", "upstream": "https://greenhouse.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
+    "firefly": { "name": "Firefly III", "upstream": "https://firefly.${DOMAIN}/api/v1/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
+    "n8n": { "name": "n8n", "upstream": "https://n8n.${DOMAIN}/mcp-server/http", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
+    "grafana": { "name": "Grafana", "upstream": "https://grafana.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
+    "netdata": { "name": "Netdata", "upstream": "https://netdata-mcp.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
+    "portainer": { "name": "Portainer", "upstream": "https://portainer.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "extra_headers": true, "groups": { "owner": "read" }, "risk": "read", "tools": { "allow": ["*"], "deny": ["docker_proxy", "kubernetes_proxy", "*delete*", "*create*", "*update*", "*patch*", "*drain*", "*restart*", "*scale*", "*rollback*", "*install*", "*stop*", "*start*", "*associate*", "*migrate*", "*kubeconfig*", "*secret*", "stackfileinspect", "settingsinspect"], "default": "deny" }, "codemode": "off", "discovery": "search" },
+    "portainer-ops": {
+      "name": "Portainer Ops",
+      "upstream": "https://portainer.${DOMAIN}/mcp-rw",
+      "auth": "Bearer",
+      "mode": "shared",
+      "extra_headers": true,
+      "enabled": false,
+      "note": "Not rendered or deployed. The write sidecar (management-mcp-rw) is LAN-only (portainer.home/mcp-rw, 404 through the tunnel), so no Worker can reach it until the owner exposes an upstream for it and flips enabled. Tool names are the lower-cased operationIds of portainer-mcp 2.45.3.",
+      "groups": { "owner": "admin" },
+      "risk": "admin",
+      "tools": {
+        "allow": [
+          "stackstart",
+          "stackstop",
+          "stackgitredeploy",
+          "endpointforceupdateservice",
+          "restartkubernetesapplication",
+          "restartkubernetespod",
+          "scalekubernetesdeployment"
+        ],
+        "deny": [
+          "docker_proxy",
+          "kubernetes_proxy",
+          "*delete*",
+          "*create*",
+          "*exec*",
+          "*volume*",
+          "*user*",
+          "*team*",
+          "*role*",
+          "*setting*",
+          "*drain*",
+          "*helm*"
+        ],
+        "default": "deny"
+      },
+      "codemode": "off"
+    },
+    "garmin": { "name": "Garmin Connect", "upstream": "https://mcp-stdio.${DOMAIN}/garmin/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "admin" }, "risk": "admin", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "optional" },
+    "surfline": { "name": "Surfline", "upstream": "https://mcp-stdio.${DOMAIN}/surfline/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
+    "lamma": { "name": "LaMMA Toscana", "upstream": "https://mcp-stdio.${DOMAIN}/lamma/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
+    "camofox": { "name": "Camofox Browser", "upstream": "https://mcp-stdio.${DOMAIN}/camofox/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "admin" }, "risk": "admin", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" }
   }
 }

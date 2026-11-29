@@ -1249,7 +1249,7 @@ resource "cloudflare_zero_trust_access_application" "langfuse_mcp_policy" {
   ]
 }
 
-# --- fli MCP (mcp-stdio) ------------------------------------------------
+# --- mcp-stdio host -----------------------------------------------------
 # mcp-stdio.<zone> is an MCP-only host (nginx 404s everything but /<server>/mcp) for
 # stdio servers behind supergateway. One path-scoped app and service token per server,
 # so a connector's token reaches only its own server; the rest of the host is owner-only. The per-server gateway API key
@@ -1281,48 +1281,8 @@ resource "cloudflare_zero_trust_access_application" "mcp_stdio_policy" {
   ]
 }
 
-resource "cloudflare_zero_trust_access_service_token" "claude_fli_mcp" {
-  account_id = var.cloudflare_account_id
-  name       = "claude-fli-mcp"
-}
-
-resource "cloudflare_zero_trust_access_policy" "claude_fli_mcp_bypass" {
-  account_id = var.cloudflare_account_id
-  name       = "claude-fli-mcp-service-auth"
-  decision   = "non_identity"
-
-  include = [
-    {
-      service_token = {
-        token_id = cloudflare_zero_trust_access_service_token.claude_fli_mcp.id
-      }
-    }
-  ]
-}
-
-resource "cloudflare_zero_trust_access_application" "fli_mcp_policy" {
-  account_id       = var.cloudflare_account_id
-  type             = "self_hosted"
-  session_duration = "24h"
-  name             = "fli-mcp.${var.zone_name}"
-
-  destinations = [
-    {
-      type = "public"
-      uri  = "mcp-stdio.${var.zone_name}/fli/mcp"
-    }
-  ]
-
-  policies = [
-    {
-      id         = cloudflare_zero_trust_access_policy.claude_fli_mcp_bypass.id
-      precedence = 1
-    }
-  ]
-}
-
 # --- garmin MCP (mcp-stdio) ---------------------------------------------
-# Same shape as fli: path-scoped app + its own service token. Owner-only at the
+# Path-scoped app + its own service token. Owner-only at the
 # connector (registry allow: ["owner"]); personal data.
 
 resource "cloudflare_zero_trust_access_service_token" "claude_garmin_mcp" {
@@ -1366,7 +1326,7 @@ resource "cloudflare_zero_trust_access_application" "garmin_mcp_policy" {
 }
 
 # --- surfline MCP (mcp-stdio) ---------------------------------------------
-# Same shape as fli: path-scoped app + its own service token. Owner-only at the
+# Same shape as garmin: path-scoped app + its own service token. Owner-only at the
 # connector (registry allow: ["owner"]); public forecast data, no user data.
 
 resource "cloudflare_zero_trust_access_service_token" "claude_surfline_mcp" {
@@ -1410,7 +1370,7 @@ resource "cloudflare_zero_trust_access_application" "surfline_mcp_policy" {
 }
 
 # --- lamma MCP (mcp-stdio) ------------------------------------------------
-# Same shape as fli: path-scoped app + its own service token. Owner-only at the
+# Same shape as garmin: path-scoped app + its own service token. Owner-only at the
 # connector (registry allow: ["owner"]); public LaMMA forecast data, no user data.
 
 resource "cloudflare_zero_trust_access_service_token" "claude_lamma_mcp" {
@@ -1448,6 +1408,51 @@ resource "cloudflare_zero_trust_access_application" "lamma_mcp_policy" {
   policies = [
     {
       id         = cloudflare_zero_trust_access_policy.claude_lamma_mcp_bypass.id
+      precedence = 1
+    }
+  ]
+}
+
+# --- camofox MCP (mcp-stdio) ----------------------------------------------
+# Same shape as garmin: path-scoped app + its own service token. Owner-only at the
+# connector (registry allow: ["owner"]): drives a browser profile logged in to
+# the owner's accounts (services/browser).
+
+resource "cloudflare_zero_trust_access_service_token" "claude_camofox_mcp" {
+  account_id = var.cloudflare_account_id
+  name       = "claude-camofox-mcp"
+}
+
+resource "cloudflare_zero_trust_access_policy" "claude_camofox_mcp_bypass" {
+  account_id = var.cloudflare_account_id
+  name       = "claude-camofox-mcp-service-auth"
+  decision   = "non_identity"
+
+  include = [
+    {
+      service_token = {
+        token_id = cloudflare_zero_trust_access_service_token.claude_camofox_mcp.id
+      }
+    }
+  ]
+}
+
+resource "cloudflare_zero_trust_access_application" "camofox_mcp_policy" {
+  account_id       = var.cloudflare_account_id
+  type             = "self_hosted"
+  session_duration = "24h"
+  name             = "camofox-mcp.${var.zone_name}"
+
+  destinations = [
+    {
+      type = "public"
+      uri  = "mcp-stdio.${var.zone_name}/camofox/mcp"
+    }
+  ]
+
+  policies = [
+    {
+      id         = cloudflare_zero_trust_access_policy.claude_camofox_mcp_bypass.id
       precedence = 1
     }
   ]

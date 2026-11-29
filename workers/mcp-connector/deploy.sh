@@ -22,8 +22,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 CLOUD_DIR="../../cloud"
-# shellcheck disable=SC2207  # ids are [a-z0-9-]+ (render-config.sh --check)
-ENVS=($(jq -r '.servers | keys_unsorted[]' registry.json))
+# shellcheck disable=SC2207  # ids are [a-z0-9-]+ (render-config.sh --check); disabled servers are not deployed
+ENVS=($(jq -r '.servers | to_entries[] | select(.value.enabled != false) | .key' registry.json))
 
 wr() { npx wrangler -c wrangler.deploy.jsonc "$@"; }
 tf_out() { terraform -chdir="$CLOUD_DIR" output -raw "$1"; }

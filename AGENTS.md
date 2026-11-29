@@ -106,7 +106,7 @@ There is no application test/lint/build suite — this repo is configuration. "T
 - Never embed secrets in YAML—use Swarm secrets or `.env` files (gitignored).
 - `BWS_ACCESS_TOKEN` is never pasted, exported or printed: inject it from the OS keyring for the one command (a local wrapper, or `BWS_ACCESS_TOKEN="$(<keyring read>)" ./scripts/...`). An empty variable in your shell does not mean there is no token: look for the wrapper first.
 - Local `terraform` in `cloud/` failing with `UserProjectAccountProblem`: set `GOOGLE_CLOUD_QUOTA_PROJECT` to the GCP project in `terraform.tfvars` (why: [docs/cloud.md](docs/cloud.md#troubleshooting)).
-- Source of truth for `services/` secrets: Bitwarden Secrets Manager project `rp5-homeserver` (key = Swarm secret name). Never keep them as local files. `infra/` secrets stay file-based on the Pi (`file:`) but are generated from the same project (key `infra_<file stem>`, e.g. `infra_cert` for `cert.pem`): `sync_infra.sh` (without `--local`) writes them on the Pi when their hash differs; the Mac and the CI checkout hold no secret files. `*.pem`/`*.json` files end with a newline, the others don't — keep that, or Docker sees a changed (immutable) secret.
+- Source of truth for every secret: the personal Bitwarden vault (`bw`). Bitwarden Secrets Manager holds only the subset deployments need and is loaded from `bw` by `scripts/bw_to_bws.sh` (map: `scripts/vault-map.tsv`); a new or rotated secret is created in `bw`, added to the map, then loaded, never edited in Secrets Manager. For `services/` the Secrets Manager project is `rp5-homeserver` (key = Swarm secret name). Never keep them as local files. `infra/` secrets stay file-based on the Pi (`file:`) but are generated from the same project (key `infra_<file stem>`, e.g. `infra_cert` for `cert.pem`): `sync_infra.sh` (without `--local`) writes them on the Pi when their hash differs; the Mac and the CI checkout hold no secret files. `*.pem`/`*.json` files end with a newline, the others don't — keep that, or Docker sees a changed (immutable) secret.
 - Use configs only for non-secret, user-level configuration.
 - ARM64 compatibility and optimization required for all images.
 
@@ -154,6 +154,7 @@ This repo is **public**, and so are its PRs, issues, comments, releases and Acti
 | Setup, networking, backup, cloud, monitoring | [docs/setup.md](docs/setup.md), [docs/networking.md](docs/networking.md), [docs/backup.md](docs/backup.md), [docs/cloud.md](docs/cloud.md), [docs/monitoring.md](docs/monitoring.md) |
 | Documentation and README conventions, file management | [docs/README.md](docs/README.md#documentation-conventions) |
 | Pocket ID (Access passkey login, bootstrap, recovery) | [docs/pocket-id.md](docs/pocket-id.md) |
+| MCP connectors (registry, tool policy, drift, audit, Portainer ops) | [docs/mcp-tower.md](docs/mcp-tower.md) |
 | Stdio MCP servers (add one, Garmin notes) | [docs/mcp-stdio.md](docs/mcp-stdio.md) |
 | Image updates, rollback, vulnerability scan | [docs/RUNBOOKS/image-updates.md](docs/RUNBOOKS/image-updates.md) |
 | Firefly runbook | `.claude/skills/firefly/SKILL.md` (not present in this checkout; referenced as before) |

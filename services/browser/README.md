@@ -53,8 +53,8 @@ All Swarm secrets, mode `0400`, read by the entrypoint into the env vars camofox
 | `CAMOFOX_OS` | `windows` | Fingerprint OS |
 | `CAMOFOX_LOCALE` / `CAMOFOX_TIMEZONE` | stack env, default `en-US` / `Etc/UTC` | Set both (camofox rejects one alone) to match the home egress IP's country, e.g. a BCP 47 tag and an IANA zone |
 | `PROXY_HOST` / `PROXY_PORT` | `browser_egress` / `3128` | All page traffic through Squid |
-| `MAX_SESSIONS` / `MAX_TABS_PER_SESSION` | `2` / `4` | Bounded for the Pi |
-| `BROWSER_RSS_RESTART_THRESHOLD_MB` | `1200` | Recycle the browser before the 2 GB limit |
+| `MAX_SESSIONS` / `MAX_TABS_PER_SESSION` | `2` / `4` | Bounded for the Pi: the owner profile plus the smoke test |
+| `BROWSER_RSS_RESTART_THRESHOLD_MB` | `900` | Recycle the browser before the 1 GiB limit (reservation 768 MiB) |
 | `BROWSER_IDLE_TIMEOUT_MS` | `300000` | Close the browser after 5 min idle |
 | `CAMOFOX_CRASH_REPORT_ENABLED` | `false` | No crash reports to the vendor |
 | `ENABLE_VNC` / `VNC_BIND` | `1` / `0.0.0.0` | noVNC on the overlays only; raw VNC stays on loopback |

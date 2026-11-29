@@ -2,14 +2,16 @@
 
 Design for exposing self-hosted MCP servers to claude.ai and to local CLIs from one
 place, with per-user identity, per-connector and per-tool ACLs, and selective sharing.
-Tracker: #261. Status: Phase 0 done except #392; Phase 1 done without the single deployment (#395); Phase 3 deployed (fli results blocked upstream until flights 0.10.0, #434); Phases 2 and 4 are proposals.
+Implemented state, policy and runbooks: [MCP control tower](../mcp-tower.md); this file keeps the design background and the open phases.
+Tracker: #261. Status: Phase 0 done except #392; Phase 1 done without the single deployment (#395); per-tool ACLs (part of Phase 2) done; `signed-identity` and `per-user-credential` are proposals; Phase 3 deployed (the fli server was dropped: Google Flights is searched through the Camofox browser); Phase 4 is a proposal.
 
 ## Where we are
 
 - `workers/mcp-connector`: one codebase, one Worker deployment **per upstream**
   (greenhouse, firefly, n8n, grafana, netdata, portainer, langfuse), generated from
-  `registry.json` (upstream, auth scheme, mode, allowed groups). Google OAuth, then
-  a group check per connector (membership from the `MCP_GROUPS` deploy secret), then
+  `registry.json` (upstream, auth scheme, mode, groups with a risk level, tool policy). Google OAuth, then
+  a group check per connector (membership from the `MCP_GROUPS` deploy secret), a per-tool
+  policy ([control tower](../mcp-tower.md#registry-schema-and-policy)), then
   a reverse proxy that swaps Claude's token for the upstream bearer and a CF Access
   service token, with one audit log line per call. Every caller becomes the same
   upstream identity.
@@ -19,7 +21,7 @@ Tracker: #261. Status: Phase 0 done except #392; Phase 1 done without the single
   does not identify anyone; Twenty's OAuth is the gate. Local CLIs can't reach it.
 - Stdio-only servers run in `services/mcp-stdio` (supergateway, `https://mcp-stdio.<domain>/<id>/mcp`,
   per-server API key and Access app), reached through the Worker like any other upstream.
-  First server: fli. Adding one: [runbook](../mcp-stdio.md).
+  First server: Garmin. Adding one: [runbook](../mcp-stdio.md).
 
 ## Target
 
@@ -39,10 +41,10 @@ Registry target shape (Phase 1 ships `workers/mcp-connector/registry.json` with 
 ```yaml
 groups:  { owner: [...], friends: [...] }
 servers:
-  fli:        { upstream: https://mcp-stdio.<domain>/fli/mcp, mode: shared, allow: [owner, friends] }
-  portainer:  { upstream: ..., mode: shared, allow: [owner], tools: { allow: [read-only list] } }
-  greenhouse: { upstream: ..., mode: signed-identity, allow: [owner] }
-  firefly:    { upstream: ..., mode: per-user-credential, allow: [owner] }
+  surfline:   { upstream: https://mcp-stdio.<domain>/surfline/mcp, mode: shared, groups: { owner: write, friends: read }, risk: write }
+  portainer:  { upstream: ..., mode: shared, groups: { owner: read }, risk: read, tools: { deny: [docker_proxy] } }
+  greenhouse: { upstream: ..., mode: signed-identity, groups: { owner: write } }
+  firefly:    { upstream: ..., mode: per-user-credential, groups: { owner: write } }
   crm:        { mode: native-oauth }
 ```
 
@@ -50,7 +52,7 @@ Identity propagation modes:
 
 | Mode | When | Edge behaviour |
 |---|---|---|
-| `shared` | Upstream has no users (fli, netdata, grafana read-only) | One service bearer + `X-MCP-User` for audit |
+| `shared` | Upstream has no users (surfline, netdata, grafana read-only) | One service bearer + `X-MCP-User` for audit |
 | `signed-identity` | Apps we own (greenhouse) | Short-lived JWT with email and groups; the app enforces ownership |
 | `per-user-credential` | App has users and API keys, no OAuth (Firefly) | Per-user key from encrypted KV, by email |
 | `native-oauth` | App has its own OAuth (Twenty) | Not proxied; claude.ai talks to the app |
@@ -89,11 +91,13 @@ revisit mcphub only if friends need their own credentials on a shared server.
    deployment on custom domains is deferred (a URL change means re-adding every
    connector in claude.ai).
 2. #396 `signed-identity`, `per-user-credential`, tool ACLs.
-3. #397 stdio stack with fli first. Built: stack, nginx route, Access app and connector
-   entry, deployed (fli search results blocked upstream until `flights` 0.10.0, #434).
+3. #397 stdio stack. Built: stack, nginx route, Access app and connector
+   entry, deployed.
    Garmin: owner only, interactive first login ([runbook](../mcp-stdio.md#garmin)).
    Surfline (giocaizzi/pysurfline): owner only, public forecast data.
    LaMMA Toscana (giocaizzi/pylamma): owner only, public forecast data.
+   Camofox Browser (jo-inc/camofox-browser): owner only, drives the owner's
+   logged-in browser profile (services/browser).
 4. #398 sharing: groups, published Google client, rate limits.
 
 ## Open questions

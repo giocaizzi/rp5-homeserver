@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.19.0](https://github.com/giocaizzi/rp5-homeserver/compare/cloud-v0.18.0...cloud-v0.19.0) (2026-11-29)
+
+
+### Features
+
+* **mcp-stdio:** drop fli MCP server ([#658](https://github.com/giocaizzi/rp5-homeserver/issues/658)) ([50b59fc](https://github.com/giocaizzi/rp5-homeserver/commit/50b59fc07ae1ebea2e7af57bbe8a1eb825b3cfc8))
+
+## [0.18.0](https://github.com/giocaizzi/rp5-homeserver/compare/cloud-v0.17.2...cloud-v0.18.0) (2026-11-29)
+
+
+### Features
+
+* **cloud:** add Access for the camofox MCP server ([#637](https://github.com/giocaizzi/rp5-homeserver/issues/637)) ([1d52129](https://github.com/giocaizzi/rp5-homeserver/commit/1d52129005f990b7eecabf0e6d0b360a65bb4435))
+
 ## [0.17.2](https://github.com/giocaizzi/rp5-homeserver/compare/cloud-v0.17.1...cloud-v0.17.2) (2026-11-27)
 
 

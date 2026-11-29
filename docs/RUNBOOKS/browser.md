@@ -53,13 +53,23 @@ Run after the first deploy and after every camofox upgrade. Items marked *(unver
 1. `docker service ls --filter name=browser_` shows `browser_app` and `browser_egress` at 1/1, healthy.
 2. API auth: `docker run --rm --network rp5_browser_api curlimages/curl -s -o /dev/null -w '%{http_code}\n' http://browser_app:9377/tabs` prints `401` (no Bearer).
 3. Through the MCP server: open `https://example.com`, take a snapshot, close the tab.
-4. Proxy is used *(unverified)*: `docker service logs browser_egress --since 5m | grep example.com` shows the request.
-5. No direct egress *(unverified)*: `docker exec $(docker ps -qf name=browser_app) node -e "fetch('https://example.com').then(r=>console.log(r.status)).catch(e=>console.log('blocked', e.cause?.code))"` prints `blocked`.
+4. Proxy is used *(unverified)*: `docker service logs browser_egress --since 5m | grep example.com` shows the request. Squid logs an HTTPS `CONNECT` only when the tunnel closes, so close the tab and allow for keep-alive (a few minutes) before grepping.
+5. No direct egress *(unverified)*: `docker exec $(docker ps -qf name=browser_app) env -u HTTP_PROXY -u HTTPS_PROXY NODE_USE_ENV_PROXY=0 node -e "fetch('https://example.com').then(r=>console.log(r.status)).catch(e=>console.log('blocked', e.cause?.code))"` prints `blocked`. The proxy variables are cleared so the request goes direct.
 6. No LAN through Squid: through the MCP server, open `http://<pi LAN IP>/` and `http://192.168.1.1/`; both fail with Squid's access-denied page.
 7. `/dev/shm` *(unverified under Swarm)*: `docker exec $(docker ps -qf name=browser_app) df -h /dev/shm` shows 512M.
 8. Persistence *(unverified)*: log in to one site (above), `docker service update --force browser_app`, open the site again: still logged in.
-9. RAM *(unverified)*: with 4 tabs open, `docker stats --no-stream` keeps `browser_app` under 2 GB, and the browser recycles above 1200 MB RSS.
+9. RAM *(unverified)*: with 4 tabs open, `docker stats --no-stream` keeps `browser_app` under 1 GiB, and the browser recycles above 900 MB RSS. Check `free -m` on the host first and stop if available memory is under 1.5 GiB.
 10. noVNC (verified with `docker run` and `no-new-privileges`; *unverified under Swarm*): the login steps above show the browser.
+
+## Incident 2026-11-29
+
+**What happened:** the first rollout merged one batched Release PR that published six releases at once (infra, browser, mcp-stdio, observability, cloud, mcp-connector). The Pi ran the infra redeploy (its second in about 15 minutes), the browser, mcp-stdio and observability stack deploys in parallel. With `browser_app` allowed 2 GiB, plus the per-session camofox MCP process the gateway spawns, the 8 GB Pi ran out of RAM: SSH timed out at the banner and the Cloudflare tunnel returned 1033 (no healthy connector).
+
+**Recovery:** hard reboot of the Pi, then `docker service scale browser_app=0 browser_egress=0` before anything else started the browser again.
+
+**Changes:** `browser_app` limited to 1 GiB (reservation 768 MiB, recycle above 900 MB RSS); heavy stack deploys staggered ([Releases → one heavy deploy at a time](../releases.md#one-heavy-deploy-at-a-time)); persistent journald on the host so OOM-killer evidence survives a reboot ([Setup → Persistent journal](../setup.md#persistent-journal)).
+
+**Bring the browser back:** check `free -m` (available above 2 GiB), then `docker service scale browser_egress=1 browser_app=1` and run smoke-test steps 1, 3 and 9. Look for the OOM killer afterwards: `journalctl -k -b | grep -i -E 'out of memory|oom-kill'`.
 
 ## Upgrade
 

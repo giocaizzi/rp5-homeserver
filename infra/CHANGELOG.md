@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.31.0](https://github.com/giocaizzi/rp5-homeserver/compare/v1.30.0...v1.31.0) (2026-11-29)
+
+
+### Features
+
+* **scripts:** load Secrets Manager from the personal vault ([#669](https://github.com/giocaizzi/rp5-homeserver/issues/669)) ([7eb22d8](https://github.com/giocaizzi/rp5-homeserver/commit/7eb22d81ee3478133566fc36cfd4b6d4b894ec84))
+
+## [1.30.0](https://github.com/giocaizzi/rp5-homeserver/compare/v1.29.1...v1.30.0) (2026-11-29)
+
+
+### Features
+
+* **mcp-stdio:** drop fli MCP server ([#658](https://github.com/giocaizzi/rp5-homeserver/issues/658)) ([50b59fc](https://github.com/giocaizzi/rp5-homeserver/commit/50b59fc07ae1ebea2e7af57bbe8a1eb825b3cfc8))
+
+
+### Bug Fixes
+
+* **infra:** make Portainer MCP read-only, add LAN write sidecar ([#659](https://github.com/giocaizzi/rp5-homeserver/issues/659)) ([12ead13](https://github.com/giocaizzi/rp5-homeserver/commit/12ead13f71e045376c70ee38ab3f1c1aff5d66c2))
+
+## [1.29.1](https://github.com/giocaizzi/rp5-homeserver/compare/v1.29.0...v1.29.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **infra:** bump docker from 29.10.0-cli to 29.10.1-cli in /infra in the infra group ([#640](https://github.com/giocaizzi/rp5-homeserver/issues/640)) ([1b936ff](https://github.com/giocaizzi/rp5-homeserver/commit/1b936ff497ec9774868676af89200b1b3db31f32))
+* **infra:** check the camofox MCP Access token at nginx ([#638](https://github.com/giocaizzi/rp5-homeserver/issues/638)) ([a204eb1](https://github.com/giocaizzi/rp5-homeserver/commit/a204eb1280b3dc3d3173426bcffb904894b22581))
+
 ## [1.29.0](https://github.com/giocaizzi/rp5-homeserver/compare/v1.28.0...v1.29.0) (2026-11-25)
 
 
