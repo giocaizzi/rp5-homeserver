@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.8.3...mcp-connector-v0.9.0) (2026-11-29)
+
+
+### Features
+
+* **mcp-connector:** add the camofox browser connector ([#639](https://github.com/giocaizzi/rp5-homeserver/issues/639)) ([530c7b5](https://github.com/giocaizzi/rp5-homeserver/commit/530c7b58b80918eaec39174a077fc8d160db38b7))
+
 ## [0.8.3](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.8.2...mcp-connector-v0.8.3) (2026-11-29)
 
 
