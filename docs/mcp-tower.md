@@ -61,10 +61,25 @@ Every `tools/call` is decided in the Worker before the origin sees it
 5. With a snapshot, the tool must be in it. A tool the upstream added later is refused
    until the snapshot is regenerated.
 
-Other methods (`initialize`, `tools/list`, ...) pass, except that `tools/list` replies
-(JSON or SSE) are filtered by the same rule, so the model never sees a tool it cannot
-call. JSON-RPC batches are refused. A header (`Mcp-Method`/`Mcp-Name`) that disagrees
-with the body is refused with `400`. A Worker with no `POLICY` fails closed on `tools/call`.
+**Request shape, enforced before any policy glob.** Only `GET`, `POST` and `DELETE` are
+proxied (`405` otherwise; a body on a non-POST request is dropped). A POST body must
+parse as one JSON object with a string `method`, else the call is answered HTTP 200 with
+a JSON-RPC error (`-32700` parse error, `-32600` invalid request, `id: null`); NaN,
+arrays-as-batches and top-level keys that collide case-insensitively with `method`,
+`params`, `name`, `arguments`, `id` or `jsonrpc` (`Method`, `Name`, also inside `params`)
+are refused. The Worker forwards the **re-serialized canonical JSON**, not the raw text,
+so a parser disagreement (duplicate keys, odd numbers) cannot make the upstream read a
+different method or tool than the one decided on. The client query string is not
+forwarded. A header (`Mcp-Method`/`Mcp-Name`) that disagrees with the body is refused
+with `400`.
+
+**Method allowlist (baseline).** Relayed: `initialize`, `ping`, `notifications/*`,
+`tools/list`, `tools/call`, `server/discover`. Every other method (`resources/*`,
+`prompts/*`, `tasks/*`, ...) is refused with `-32601` and never reaches the origin, so
+it cannot bypass tool policy. Widening it is a code change (`methodAllowed` in
+`src/proxy.ts`), not a registry setting. `tools/list` replies (JSON or SSE, LF or CRLF)
+are filtered by the same tool rule, so the model never sees a tool it cannot call. A
+Worker with no `POLICY` fails closed on `tools/call`.
 
 **A refused call is HTTP 200 with a JSON-RPC error, code `-32003`**, message
 `Tool call denied by policy (<reason>)`; the upstream is never called. Read the audit
@@ -174,6 +189,13 @@ Portainer's MCP is two sidecars with different reach:
   own `X-Portainer-API-Key`. The sidecar, secret and nginx route ship with the infra
   change tracked in #392/#656 ([infra README](../infra/README.md) and
   [networking](./networking.md) once merged).
+
+Read-only is therefore enforced twice: the Worker's deny globs (`docker_proxy`,
+`kubernetes_proxy`, plus write-shaped names such as `*delete*`, `*create*`, `*update*`,
+`*patch*`, `*restart*`, `*scale*`, `*stop*`, `*start*`, secret and kubeconfig tools,
+`stackfileinspect`, `settingsinspect`) and `PORTAINER_READ_ONLY=1` upstream. Pinning
+`snapshots/portainer.json` (so a tool the upstream adds later is refused) is the
+follow-up.
 
 **`portainer-ops` (disabled).** The registry holds a `portainer-ops` entry for a second,
 owner-only connector at `admin` risk with `default: "deny"` and an allow list of exactly
