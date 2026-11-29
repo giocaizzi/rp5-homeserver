@@ -11,8 +11,7 @@ Live connectors:
 | Service    | Connector URL (add this in Claude.ai)                          | Upstream MCP endpoint (on the Pi)                  |
 |------------|----------------------------------------------------------------|---------------------------------------------------|
 | Greenhouse | `https://mcp-connector-greenhouse.<account>.workers.dev/mcp`   | `https://greenhouse.<domain>/mcp`            |
-| Firefly III| `https://mcp-connector-firefly.<account>.workers.dev/mcp`      | `https://firefly.<domain>/api/v1/mcp`        |
-| Firefly III (admin) | `https://mcp-connector-firefly.<account>.workers.dev/mcp?toolset=admin` | same; the query string is passed through, the admin tools only (disjoint from the default everyday set) |
+| Firefly III| `https://mcp-connector-firefly.<account>.workers.dev/mcp`      | `https://firefly.<domain>/api/v1/mcp` (every tool; [Firefly MCP](../../docs/firefly.md#mcp-connector)) |
 | n8n        | `https://mcp-connector-n8n.<account>.workers.dev/mcp`          | `https://n8n.<domain>/mcp-server/http`       |
 | Grafana    | `https://mcp-connector-grafana.<account>.workers.dev/mcp`      | `https://grafana.<domain>/mcp` (sidecar, read-only) |
 | Netdata    | `https://mcp-connector-netdata.<account>.workers.dev/mcp`  | `https://netdata-mcp.<domain>/mcp` (native)  |
@@ -128,7 +127,7 @@ never in `wrangler.jsonc`, never in argv with the value inline):
 | `CF_ACCESS_CLIENT_SECRET` | `terraform -chdir=cloud output -raw claude_<svc>_mcp_client_secret`. |
 
 `UPSTREAM_BEARER` per service:
-- **firefly** — a Firefly III Personal Access Token (Profile → OAuth → Personal Access Tokens).
+- **firefly** — a Firefly III Personal Access Token carrying the `mcp:use` scope (Profile → OAuth → Personal Access Tokens; new PATs get it automatically, a PAT created before 2026-11-29 has none and gets `401`). One connector serves every tool; remove any old `?toolset=admin` connector ([Firefly MCP](../../docs/firefly.md#mcp-connector)).
 - **n8n** — the bearer of the n8n MCP Server Trigger node.
 - **greenhouse** — the greenhouse `MCP_TOKEN`.
 - **grafana** — the sidecar's caller token (`observability_grafana_mcp_server_token`, `MCP_GRAFANA_SERVER_TOKEN`), **not** the Grafana service-account token (that one stays inside the sidecar); the sidecar is also started `--disable-write`.
