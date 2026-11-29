@@ -45,6 +45,8 @@ export function metaToolDefinitions(): Json[] {
         required: ["name"],
         additionalProperties: false,
       },
+      // Only read servers may use discovery (registry validator), so every target is read-only.
+      annotations: { readOnlyHint: true },
     },
   ];
 }
