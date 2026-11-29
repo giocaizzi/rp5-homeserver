@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/giocaizzi/rp5-homeserver/compare/greenhouse-v0.4.0...greenhouse-v0.4.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **greenhouse:** bump greenhouse to 8.0.0 ([#626](https://github.com/giocaizzi/rp5-homeserver/issues/626)) ([8bbf62e](https://github.com/giocaizzi/rp5-homeserver/commit/8bbf62e3ed4597a91638eeff71ffd036fe8d860a))
+
 ## [0.4.0](https://github.com/giocaizzi/rp5-homeserver/compare/greenhouse-v0.3.0...greenhouse-v0.4.0) (2026-11-25)
 
 
