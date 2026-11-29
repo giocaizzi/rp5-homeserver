@@ -103,6 +103,7 @@ jobs:
           WEBHOOK_ID_MINIFLUX: ${{ secrets.WEBHOOK_ID_MINIFLUX }}
           WEBHOOK_ID_MCP_STDIO: ${{ secrets.WEBHOOK_ID_MCP_STDIO }}
           WEBHOOK_ID_POCKET_ID: ${{ secrets.WEBHOOK_ID_POCKET_ID }}
+          WEBHOOK_ID_BROWSER: ${{ secrets.WEBHOOK_ID_BROWSER }}
         run: |
           set -euo pipefail
           stack="${{ matrix.stack }}"
