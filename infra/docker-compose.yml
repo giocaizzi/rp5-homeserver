@@ -476,7 +476,7 @@ services:
   # redeploys leave ~1 GiB/day of old images otherwise). Volumes are never pruned;
   # nothing builds on the Pi, so there is no build cache. See docs/monitoring.md#disk-hygiene.
   janitor:
-    image: docker:29.10.0-cli
+    image: docker:29.10.1-cli
     hostname: infra-janitor
     init: true  # sleep as PID 1 ignores SIGTERM -> SIGKILL on stop (#316)
     environment:

@@ -73,6 +73,7 @@ flowchart TB
 | [CI/CD](./ci_cd.md) | Workflows, cloud/ Terraform auth and wiring, adding a public service |
 | [Pocket ID](./pocket-id.md) | Runbook: passkey login for Cloudflare Access (setup, day-to-day, recovery, rollback) |
 | [MCP stdio](./mcp-stdio.md) | Runbook: add a stdio-only MCP server (supergateway stack, Access, connector) |
+| [Browser](./RUNBOOKS/browser.md) | Runbook: camofox stealth browser for the MCP server (deploy, logins over noVNC, egress, smoke test, upgrade) |
 | [Image updates](./RUNBOOKS/image-updates.md) | Runbook: pinned images, Dependabot bump PRs, rollback, Trivy scan |
 | [Firefly fork image](./RUNBOOKS/firefly-fork-image.md) | Runbook: build, promote, roll back the Firefly MCP fork image (`<X.Y.Z>-mcp`) |
 | [Ollama benchmark](./ollama-benchmark.md) | Small-model benchmark on the Pi: method, results, Netdata data; runbook in [RUNBOOKS](./RUNBOOKS/run-ollama-benchmark.md) |

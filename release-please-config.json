@@ -46,6 +46,7 @@
     "services/calibre": { "release-type": "simple", "component": "calibre" },
     "services/miniflux": { "release-type": "simple", "component": "miniflux" },
     "services/mcp-stdio": { "release-type": "simple", "component": "mcp-stdio" },
-    "services/pocket-id": { "release-type": "simple", "component": "pocket-id" }
+    "services/pocket-id": { "release-type": "simple", "component": "pocket-id" },
+    "services/browser": { "release-type": "simple", "component": "browser", "extra-files": ["docker-compose.yml"] }
   }
 }

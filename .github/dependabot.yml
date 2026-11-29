@@ -89,6 +89,10 @@ updates:
       npm-security:
         applies-to: security-updates
         patterns: ["*"]
+    ignore:
+      # Moves with the camofox-browser image (services/browser), by hand:
+      # docs/RUNBOOKS/image-updates.md#exceptions
+      - dependency-name: "@askjo/camofox-browser-mcp"
 
   # docker-compose: `fix(<stack>)` cuts a patch release of that component, so
   # merging the bump stages a deploy via the Release PR. Majors are left out of
@@ -140,6 +144,25 @@ updates:
       ai:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+
+  - package-ecosystem: docker-compose
+    directory: /services/browser
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "fix(browser)"
+    labels:
+      - dependencies
+    groups:
+      browser:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+    ignore:
+      # camofox-browser and its MCP adapter (npm, services/mcp-stdio/gateway)
+      # move together, by hand: docs/RUNBOOKS/image-updates.md#exceptions
+      - dependency-name: jo-inc/camofox-browser
 
   - package-ecosystem: docker-compose
     directory: /services/calibre
