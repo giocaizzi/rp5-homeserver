@@ -35,7 +35,7 @@ claude.ai / CLI ──OAuth──► Worker mcp-connector-<id>   (one per server
 
 Fields per server (validated by `src/registry.ts`; `render-config.sh --check`, `make lint`
 and the unit tests run it): `name`, `upstream`, `auth`, `mode` (only `shared`), `groups`,
-`risk`, `tools`, `codemode`, and optional `extra_headers`, `enabled`, `note`. Unknown
+`risk`, `tools`, `codemode`, and optional `discovery` (`full`, default, or `search`; `search` needs `risk: read`), `extra_headers`, `enabled`, `note`. Unknown
 fields, a missing `risk`, a `default: "deny"` with an empty `allow`, and a registry with
 no enabled server are errors. Field table: [Worker README, Configuration](../workers/mcp-connector/README.md#-configuration).
 
@@ -92,6 +92,32 @@ for a server and is bundled into the Worker through `src/snapshots.ts`. A server
 *pinned* (unknown tools refused; `{"tools": []}` refuses every call). No snapshot is
 committed yet, so every server is unpinned today; pinning one is a PR (see
 [Drift workflow](#drift-workflow-and-snapshot-pinning)).
+
+## Progressive discovery (`discovery: "search"`)
+
+Not an MCP primitive: MCP 2026-07-28 Client Best Practices recommend it to hosts as
+search -> inspect -> execute, and the connector offers it server-side for hosts that
+lack a tool search of their own. With `"discovery": "search"` a server's `tools/list`
+returns three fixed tools instead of its catalog (the same bytes every time, so the
+client's prompt cache holds):
+
+| Tool | Does |
+|---|---|
+| `search_tools({query})` | keyword search (name hits weigh 3x) over the upstream catalog, at most 20 `{name, description}`; empty query lists the first 20 |
+| `get_tool_details({name})` | the full definition (description, input schema) of one tool |
+| `call_tool({name, arguments})` | runs the tool |
+
+Nothing new to authorize: the catalog is the upstream `tools/list` (all pages, never
+cached) filtered by the caller's policy, so a denied tool is neither found nor
+described. `call_tool` is rewritten to a plain `tools/call` of the target before the
+policy runs, so group level, `deny`/`allow`, snapshot, risk ceiling and the audit line
+(`tool` = the target) are those of a direct call; a meta-tool as target is refused
+(`-32602`). Audit reasons: `discovery-list`, `discovery-search`, `discovery-details`.
+
+Limits: the client no longer sees per-tool `annotations` (its approval UI), so the
+registry accepts `search` only with `risk: read`; the catalog is fetched on every
+search. Enabled on `portainer` (hundreds of tools, read-only). Roll back: set
+`"discovery": "full"` (or remove the field) and deploy.
 
 ## MCP 2026-07-28 baseline
 

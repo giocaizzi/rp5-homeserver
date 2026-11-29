@@ -36,6 +36,8 @@ describe("validateRegistry", () => {
     ["server risk none", reg(server({ risk: "none" })), "servers.s.risk: must be one of read|write|admin"],
     ["missing risk", reg(server({ risk: undefined })), "servers.s.risk"],
     ["bad codemode", reg(server({ codemode: "on" })), "servers.s.codemode: must be off or optional"],
+    ["bad discovery", reg(server({ discovery: "all" })), "servers.s.discovery: must be full or search"],
+    ["search on a write server", reg(server({ discovery: "search", risk: "write" })), "servers.s.discovery: search needs risk read"],
     ["missing tools", reg(server({ tools: undefined })), "servers.s.tools"],
     ["bad default", reg(server({ tools: { allow: [], deny: [], default: "maybe" } })), "servers.s.tools.default: must be allow or deny"],
     ["non-string glob", reg(server({ tools: { allow: [1], deny: [], default: "allow" } })), "servers.s.tools.allow"],

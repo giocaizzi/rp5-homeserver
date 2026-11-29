@@ -179,6 +179,7 @@ https://mcp-connector-portainer.<account>.workers.dev/callback
 | `risk` | The server's ceiling: `read`, `write` or `admin`. |
 | `tools` | `{allow: [glob], deny: [glob], default: "allow"\|"deny"}`; `*` and `?` globs on tool names. Default deny needs a non-empty `allow`. |
 | `codemode` | `off` or `optional`: whether a code-mode wrapper may be put in front (not implemented yet; recorded for the registry). |
+| `discovery` | Optional, `full` (default) or `search` (needs `risk: read`): `tools/list` shows `search_tools`, `get_tool_details`, `call_tool` instead of the catalog; same policy and audit. See [MCP tower](../../docs/mcp-tower.md#progressive-discovery-discovery-search). |
 | `extra_headers` | Optional `true`: `deploy.sh` also prompts for `UPSTREAM_EXTRA_HEADERS`. |
 | `enabled` | Optional; `false` keeps the entry in the registry but never renders or deploys it. |
 | `note` | Optional free text (why it is disabled, caveats). |
