@@ -63,5 +63,6 @@ The Cloudflare DNS record, tunnel ingress and Access app for the host are destro
 - `rp5-mcp-stdio` is date-tagged and built by hand ([mcp-stdio.md](../mcp-stdio.md)); Dependabot proposes a bump only after a newer tag is pushed.
 - `ghcr.io/giocaizzi/firefly-iii` (`<X.Y.Z>-mcp`) is the Firefly fork with the MCP server, built by the fork's workflow: build, promotion and rollback in [Firefly fork image](./firefly-fork-image.md).
 - `portainer/portainer-mcp` must stay on the same minor as `portainer/portainer-ee` (see [infra/README.md](../../infra/README.md)): Dependabot groups both in one `portainer` PR, never auto-merged; bump both to the same minor.
+- `jo-inc/camofox-browser` (`services/browser`) and its MCP adapter `@askjo/camofox-browser-mcp` (npm, `services/mcp-stdio/gateway`) ship from one repo with the same version and share a REST contract: Dependabot ignores both, bump them by hand to the same version, browser release first ([browser runbook](./browser.md#upgrade)).
 - ClickHouse stays on the 25.8 LTS line: bump within it, move to the next LTS deliberately.
 - Python (firefly jobs image) stays on its 3.13 minor line via `ignore`: Dependabot proposes patch bumps only; bump the minor by hand ([above](#bump-an-image-by-hand)).
