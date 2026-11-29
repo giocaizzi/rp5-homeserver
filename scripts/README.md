@@ -181,6 +181,14 @@ CPU_THRESHOLD=5 RUNTIME_THRESHOLD=120 PI_SSH_USER=pi ./kill_stuck_processes.sh
 
 ---
 
+### mcp-discover.sh
+
+Read-only probe of the upstream MCP servers in `workers/mcp-connector/registry.json` for MCP 2026-07-28 readiness: prints one row per server with whether `server/discover` answers, the supported protocol versions and the `tools/list` count. It never calls a tool, but it hits live upstreams with real credentials, so run it deliberately.
+
+**Usage:** `DOMAIN=<domain> scripts/mcp-discover.sh [id ...]` (default: every id). Per id `<ID>` (upper case, `-` as `_`) it reads `MCP_BEARER_<ID>` (an id without it is skipped), `CF_ACCESS_CLIENT_ID_<ID>` / `CF_ACCESS_CLIENT_SECRET_<ID>` and optionally `MCP_EXTRA_HEADERS_<ID>` (JSON). Credentials reach `curl` on stdin and are never printed.
+
+---
+
 ## Adding New Scripts
 
 When adding new scripts to this directory:
