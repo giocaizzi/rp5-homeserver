@@ -36,6 +36,19 @@
       "command": "/opt/mcp/lamma/bin/lamma-mcp",
       "apiKeyFile": "/run/secrets/lamma_api_key",
       "env": { "FASTMCP_LOG_LEVEL": "WARNING" }
+    },
+    // Stealth browser (jo-inc/camofox-browser via @askjo/camofox-browser-mcp).
+    // Owner only: drives the logged-in `owner` profile of services/browser over
+    // the internal rp5_browser_api network. The wrapper reads the browser's
+    // access key from /run/secrets/camofox_access_key.
+    "camofox": {
+      "command": "/opt/mcp/camofox/camofox-mcp",
+      "apiKeyFile": "/run/secrets/camofox_api_key",
+      "env": {
+        "CAMOFOX_BASE_URL": "http://browser_app:9377",
+        "CAMOFOX_USER_ID": "owner",
+        "CAMOFOX_MCP_USER_IDS": "owner"
+      }
     }
   }
 }
