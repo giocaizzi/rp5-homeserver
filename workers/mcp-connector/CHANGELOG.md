@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.1](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.11.0...mcp-connector-v0.11.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **mcp-connector:** mark call_tool read-only in search mode ([#668](https://github.com/giocaizzi/rp5-homeserver/issues/668)) ([64d1e9d](https://github.com/giocaizzi/rp5-homeserver/commit/64d1e9dd247e75f58b67ad368699180efe7d56a2))
+
 ## [0.11.0](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.10.0...mcp-connector-v0.11.0) (2026-11-29)
 
 
