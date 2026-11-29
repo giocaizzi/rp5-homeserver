@@ -84,6 +84,17 @@ Netdata runs in Swarm and cannot read `/dev/nvme0`, so SMART health is checked o
 
 `smartd` polls every 30 minutes by default (`-i 1800` in `smartd_opts` of `/etc/default/smartmontools`).
 
+## Persistent journal
+
+Debian keeps the journal in `/run/log/journal` (volatile) unless `/var/log/journal` exists, so a hard reboot after an OOM loses the kernel's OOM-killer messages. Make it persistent once per host:
+
+```bash
+sudo mkdir -p /var/log/journal
+sudo systemctl restart systemd-journald
+```
+
+Check with `journalctl --list-boots` (more than one boot after the next reboot). OOM evidence from the previous boot: `journalctl -k -b -1 | grep -i -E 'out of memory|oom-kill'`.
+
 ## Host patching
 
 Security updates from Debian install automatically (`unattended-upgrades`, no auto-reboot); kernel, Docker and vendor packages are manual: [RUNBOOKS/patch-pi-host.md](./RUNBOOKS/patch-pi-host.md).
