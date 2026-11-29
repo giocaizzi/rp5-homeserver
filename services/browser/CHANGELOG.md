@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/giocaizzi/rp5-homeserver/compare/browser-v1.0.0...browser-v1.0.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **browser:** lower memory limits after Pi OOM incident ([#655](https://github.com/giocaizzi/rp5-homeserver/issues/655)) ([1801ad9](https://github.com/giocaizzi/rp5-homeserver/commit/1801ad9f3d73d96d7b3325a4b83da77f3ae7f911))
+
 ## 1.0.0 (2026-11-29)
 
 
