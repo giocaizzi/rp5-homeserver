@@ -31,6 +31,7 @@
  * or tokens. The body, traceparent included, is forwarded upstream as canonical JSON.
  */
 import { callerId, validTraceparent, writeAudit } from "./audit";
+import { CALL_TOOL, DETAILS_TOOL, META_TOOLS, MAX_PAGES, SEARCH_TOOL, metaToolDefinitions, readToolsPage, searchTools, textResult } from "./discovery";
 import { decide } from "./decide";
 import type { Env, Props } from "./env";
 import { groupsOf, isAllowedEmail } from "./policy";
@@ -50,6 +51,8 @@ interface Rpc {
   id: string | number | null;
   /** The body is a JSON-RPC batch (removed from MCP in 2025-06-18); it would dodge per-message policy. */
   batch?: boolean;
+  /** `params` of the request (an empty object when absent). */
+  params?: Json;
 }
 
 /** Keys the policy reads; a case variant of one (`Method`, `Name`) is how parsers disagree. */
@@ -88,6 +91,7 @@ function parseRpc(text: string): { rpc: Rpc; canonical: string } | { error: numb
       name: typeof params.name === "string" ? params.name : undefined,
       traceparent: validTraceparent(meta.traceparent),
       id: typeof o.id === "string" || typeof o.id === "number" ? o.id : null,
+      params,
     },
     canonical: JSON.stringify(o),
   };
@@ -205,6 +209,39 @@ export function upstreamHeaders(env: Env, inbound: Headers, email?: string): Hea
   return headers;
 }
 
+const asObject = (v: unknown): Json | undefined =>
+  typeof v === "object" && v !== null && !Array.isArray(v) ? (v as Json) : undefined;
+
+/**
+ * The upstream catalog for `search_tools` / `get_tool_details`: every `tools/list` page, minus the
+ * tools `keep` refuses (the caller's policy). Nothing is cached. Null when the upstream does not answer.
+ */
+async function fetchCatalog(env: Env, inbound: Headers, email: string | undefined, keep: (name: string) => boolean): Promise<Json[] | null> {
+  const tools: Json[] = [];
+  let cursor: string | undefined;
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const headers = upstreamHeaders(env, inbound, email);
+    headers.set("content-type", "application/json");
+    headers.set("accept", "application/json, text/event-stream");
+    headers.set("mcp-method", "tools/list");
+    headers.delete("mcp-name");
+    const res = await fetch(env.UPSTREAM_URL, {
+      method: "POST",
+      headers,
+      redirect: "manual",
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/list", params: cursor ? { cursor } : {} }),
+    });
+    if (!res.ok) return null;
+    const ct = res.headers.get("content-type") ?? "";
+    const parsed = readToolsPage(await res.text(), ct.includes("text/event-stream") ? "sse" : "json");
+    if (!parsed) return null;
+    tools.push(...parsed.tools.filter((t) => keep(t.name as string)));
+    if (!parsed.nextCursor) break;
+    cursor = parsed.nextCursor;
+  }
+  return tools;
+}
+
 export const proxyHandler = {
   async fetch(
     request: Request,
@@ -231,12 +268,12 @@ export const proxyHandler = {
     const text = isPost ? await request.text() : "";
     const parsed = isPost ? parseRpc(text) : null;
     const rpc = parsed && "rpc" in parsed ? parsed.rpc : null;
-    const canonical = parsed && "rpc" in parsed ? parsed.canonical : "";
+    let canonical = parsed && "rpc" in parsed ? parsed.canonical : "";
     const headerMethod = request.headers.get("mcp-method");
     const headerName = request.headers.get("mcp-name");
     // The body is what the upstream executes, so it wins; a header that disagrees is a forgery attempt.
     const method = isPost ? (rpc?.method ?? null) : headerMethod;
-    const tool = rpc?.method === "tools/call" ? rpc.name : rpc?.method ? null : isPost ? null : headerName;
+    let tool = rpc?.method === "tools/call" ? rpc.name : rpc?.method ? null : isPost ? null : headerName;
     const started = Date.now();
     const caller = await callerId(email);
     const audit = (status: number, decision: "allow" | "deny", reason: string, contentType?: string | null) =>
@@ -279,6 +316,43 @@ export const proxyHandler = {
       audit(200, "deny", "method-not-allowed");
       return rpcError(rpc?.id ?? null, -32601, "Method not found", 200);
     }
+    const search = isPost && policy?.discovery === "search";
+    let innerTool: string | undefined;
+    if (search && policy && method === "tools/list") {
+      audit(200, "allow", "discovery-list");
+      return Response.json({ jsonrpc: "2.0", id: rpc?.id ?? null, result: { tools: metaToolDefinitions() } });
+    }
+    if (search && policy && method === "tools/call" && (tool === SEARCH_TOOL || tool === DETAILS_TOOL)) {
+      const args = asObject(rpc?.params?.arguments) ?? {};
+      const catalog = await fetchCatalog(env, request.headers, email, (name) => decide(identity, policy, "tools/call", name, snapshot).allow);
+      if (!catalog) {
+        audit(200, "deny", "discovery-upstream-error");
+        return Response.json(textResult(rpc?.id ?? null, "Could not list the upstream tools", true));
+      }
+      const payload = tool === SEARCH_TOOL
+        ? searchTools(catalog, typeof args.query === "string" ? args.query : "")
+        : (catalog.find((t) => t.name === args.name) ?? `No such tool: ${String(args.name)}`);
+      audit(200, "allow", tool === SEARCH_TOOL ? "discovery-search" : "discovery-details");
+      return Response.json(textResult(rpc?.id ?? null, payload, typeof payload === "string"));
+    }
+    if (search && method === "tools/call" && tool === CALL_TOOL) {
+      // Same body with the target tool in place of call_tool: policy, audit and upstream all see the real tool.
+      const { arguments: wrapped, ...params } = rpc?.params ?? {};
+      const inner = asObject(wrapped);
+      const name = inner?.name;
+      const targetArgs = inner?.arguments;
+      if (
+        typeof name !== "string" || name === "" || META_TOOLS.includes(name) ||
+        (targetArgs !== undefined && !asObject(targetArgs))
+      ) {
+        audit(200, "deny", "invalid-call-tool");
+        return rpcError(rpc?.id ?? null, -32602, "call_tool needs name (a tool of this server) and optional arguments (object)", 200);
+      }
+      const body: Json = JSON.parse(canonical); // already validated by parseRpc
+      canonical = JSON.stringify({ ...body, params: { ...params, name, ...(targetArgs !== undefined ? { arguments: targetArgs } : {}) } });
+      innerTool = name;
+      tool = name;
+    }
     let allowReason = "not-a-tool-call";
     if (method === "tools/call") {
       const verdict = policy
@@ -295,6 +369,7 @@ export const proxyHandler = {
     const target = env.UPSTREAM_URL;
 
     const headers = upstreamHeaders(env, request.headers, email);
+    if (innerTool) headers.set("mcp-name", innerTool);
 
     const init: RequestInit = {
       method: request.method,

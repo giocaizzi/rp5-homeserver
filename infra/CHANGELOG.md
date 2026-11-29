@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.30.0](https://github.com/giocaizzi/rp5-homeserver/compare/v1.29.1...v1.30.0) (2026-11-29)
+
+
+### Features
+
+* **mcp-stdio:** drop fli MCP server ([#658](https://github.com/giocaizzi/rp5-homeserver/issues/658)) ([50b59fc](https://github.com/giocaizzi/rp5-homeserver/commit/50b59fc07ae1ebea2e7af57bbe8a1eb825b3cfc8))
+
+
+### Bug Fixes
+
+* **infra:** make Portainer MCP read-only, add LAN write sidecar ([#659](https://github.com/giocaizzi/rp5-homeserver/issues/659)) ([12ead13](https://github.com/giocaizzi/rp5-homeserver/commit/12ead13f71e045376c70ee38ab3f1c1aff5d66c2))
+
 ## [1.29.1](https://github.com/giocaizzi/rp5-homeserver/compare/v1.29.0...v1.29.1) (2026-11-29)
 
 
