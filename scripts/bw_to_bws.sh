@@ -11,7 +11,7 @@
 #   BWS_ACCESS_TOKEN - Secrets Manager machine-account token with WRITE access
 #   bw, bws, jq
 #
-# secrets-map.tsv (names only, no values) lists one line per secret:
+# vault-map.tsv (names only, no values) lists one line per secret:
 #   bws_key <TAB> bw_item <TAB> field <TAB> bws_project
 # Values are held in memory and never printed. A secret in a mapped project but absent
 # from the map is reported as ORPHAN; it is deleted only with --prune.
@@ -19,7 +19,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
-MAP_FILE="$SCRIPT_DIR/secrets-map.tsv"
+MAP_FILE="$SCRIPT_DIR/vault-map.tsv"
 # shellcheck source=lib/bws.sh
 source "$SCRIPT_DIR/lib/bws.sh"
 
@@ -131,7 +131,7 @@ while IFS=$'\t' read -r pid key id; do
         if ! $DRY_RUN; then bws secret delete --color no --output none "$id" || failed=$((failed + 1)); fi
         pruned=$((pruned + 1))
     else
-        echo "ORPHAN   $key  (not in secrets-map.tsv; --prune deletes it)"
+        echo "ORPHAN   $key  (not in vault-map.tsv; --prune deletes it)"
     fi
 done < <(jq -r '.[] | [.projectId, .key, .id] | @tsv' <<<"$SECRETS_JSON")
 
