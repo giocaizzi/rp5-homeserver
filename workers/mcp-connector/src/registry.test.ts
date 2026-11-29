@@ -81,6 +81,22 @@ describe("registry.json", () => {
     expect(p.tools.deny).toEqual(expect.arrayContaining(["docker_proxy", "kubernetes_proxy"]));
   });
 
+  it("denies every portainer write-shaped, secret and proxy tool, and still allows read tools", () => {
+    const policy = policyOf("portainer", servers.portainer);
+    const owner = { groups: ["owner"] };
+    for (const tool of [
+      "docker_proxy", "kubernetes_proxy", "stackdelete", "stackcreatedockerstandalonestring", "updatekubernetesconfigmap",
+      "patchkubernetesdeployment", "drainnode", "restartkubernetespod", "scalekubernetesdeployment", "rollbackkubernetesdeployment",
+      "helminstall", "stackstop", "stackstart", "stackassociate", "stackmigrate", "createkubernetesscopedkubeconfig",
+      "getkubernetessecret", "stackfileinspect", "settingsinspect",
+    ]) {
+      expect(decide(owner, policy, "tools/call", tool).allow, tool).toBe(false);
+    }
+    for (const tool of ["endpointlist", "getkubernetespods", "stacklist", "systemstatus"]) {
+      expect(decide(owner, policy, "tools/call", tool).allow, tool).toBe(true);
+    }
+  });
+
   it("keeps camofox and garmin owner-only at admin; codemode off for camofox, optional for garmin", () => {
     for (const id of ["camofox", "garmin"]) {
       expect(servers[id].groups).toEqual({ owner: "admin" });

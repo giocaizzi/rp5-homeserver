@@ -150,7 +150,7 @@ The plain `wrangler.jsonc` defines no envs, so `--env <id>` needs the rendered c
 - **greenhouse** — the greenhouse `MCP_TOKEN`.
 - **grafana** — the sidecar's caller token (`observability_grafana_mcp_server_token`, `MCP_GRAFANA_SERVER_TOKEN`), **not** the Grafana service-account token (that one stays inside the sidecar); the sidecar is also started `--disable-write`.
 - **netdata** — the agent's MCP key: `docker exec $(docker ps -qf name=infra_monitoring) cat /var/lib/netdata/mcp_dev_preview_api_key`.
-- **portainer** — the `infra_portainer_mcp_auth_token` gate token (the sidecar's `PORTAINER_MCP_AUTH_TOKEN`). Also set `UPSTREAM_EXTRA_HEADERS` (secret, JSON) to `{"X-Portainer-API-Key":"ptr_…"}` — a dedicated Portainer access token (My Account → Access tokens). The public connector is read-only by policy (`groups.owner: read`, default-deny, no `docker_proxy`/`kubernetes_proxy`), but that is enforced in the Worker: use a token whose Portainer role is read-only too.
+- **portainer** — the `infra_portainer_mcp_auth_token` gate token (the sidecar's `PORTAINER_MCP_AUTH_TOKEN`). Also set `UPSTREAM_EXTRA_HEADERS` (secret, JSON) to `{"X-Portainer-API-Key":"ptr_…"}` — a dedicated Portainer access token (My Account → Access tokens). The public connector is read-only by policy (`groups.owner: read`, default-deny, deny globs for `docker_proxy`/`kubernetes_proxy` and every write-, secret- and kubeconfig-shaped tool), enforced twice: in the Worker and by `PORTAINER_READ_ONLY=1` upstream. Use a token whose Portainer role is read-only too. Pinning `snapshots/portainer.json` is the follow-up.
 
 **Google OAuth client** — one "Web application" client, with every callback
 URL registered as Authorized redirect URIs (one per env, `https://mcp-connector-<env>.<account>.workers.dev/callback`):
@@ -305,11 +305,20 @@ Every `tools/call` is decided in the Worker before it reaches the origin
    until the snapshot is regenerated (see [`snapshots/README.md`](snapshots/README.md)).
 
 A refused call returns HTTP 200 with a JSON-RPC error (code `-32003`,
-`Tool call denied by policy (<reason>)`) and the upstream is never called. The method
-and tool name come from the body (the `Mcp-Method`/`Mcp-Name` headers are a fallback
-and a header that disagrees with the body is rejected, `400`); JSON-RPC batches are
-rejected. `tools/list` replies (JSON or SSE) are filtered by the same rule so the model
-never sees a tool it cannot call. A Worker without `POLICY` fails closed on `tools/call`.
+`Tool call denied by policy (<reason>)`) and the upstream is never called. Before any
+policy glob runs, the request shape is enforced: only `GET`, `POST` and `DELETE` are
+proxied (`405` otherwise, bodies dropped on non-POST); a POST body must be one JSON
+object with a string `method` (else `-32700`/`-32600`, HTTP 200, `id: null`), with no
+key that collides case-insensitively with `method`, `params`, `name`, `arguments`, `id`
+or `jsonrpc` (`Method`, `Name`, also inside `params`). The Worker forwards the
+re-serialized canonical JSON, never the raw text, and not the client query string, so
+the upstream cannot parse a different method or tool than the one decided on. A header
+that disagrees with the body is rejected (`400`); JSON-RPC batches are rejected. Method
+allowlist (baseline; widening it is a code change in `src/proxy.ts`): `initialize`,
+`ping`, `notifications/*`, `tools/list`, `tools/call`, `server/discover`; every other
+method (`resources/*`, `prompts/*`, `tasks/*`) is refused with `-32601`. `tools/list`
+replies (JSON or SSE, LF or CRLF) are filtered by the same rule so the model never sees
+a tool it cannot call. A Worker without `POLICY` fails closed on `tools/call`.
 The audit line gains `denied: "<reason>"`.
 
 **Change a policy:** edit the server's entry in `registry.json`, `make lint`, merge and

@@ -16,7 +16,7 @@
  * Stateless-safe for MCP 2026-07-28: the proxy never needs Mcp-Session-Id (a stateless
  * server issues none) but passes it through, both ways, when a stateful upstream uses
  * it. A POST body is read only to find the method and tool name and is forwarded
- * verbatim, so input_required / inputResponses / resultType / ttlMs / cacheScope reach
+ * re-serialized (canonical JSON), so input_required / inputResponses / resultType / ttlMs / cacheScope reach
  * both sides untouched; nothing is cached here (no Cache API), which keeps
  * `cacheScope: private` results private.
  *
@@ -28,7 +28,7 @@
  * Every call writes one audit line to the Worker logs (audit.ts, indexed by Workers
  * Observability): server, hashed caller, MCP method and tool name, decision and reason,
  * status, latency and the request's `_meta.traceparent`. Never arguments, results, bodies
- * or tokens. The body, traceparent included, is forwarded upstream unchanged.
+ * or tokens. The body, traceparent included, is forwarded upstream as canonical JSON.
  */
 import { callerId, validTraceparent, writeAudit } from "./audit";
 import { decide } from "./decide";
@@ -52,25 +52,57 @@ interface Rpc {
   batch?: boolean;
 }
 
-/** Method, tool name and id of a JSON-RPC request body; null when it is not JSON. */
-function parseRpc(text: string): Rpc | null {
+/** Keys the policy reads; a case variant of one (`Method`, `Name`) is how parsers disagree. */
+const POLICY_KEYS = ["method", "params", "name", "arguments", "id", "jsonrpc"];
+
+function collides(o: Json): boolean {
+  return Object.keys(o).some((k) => !POLICY_KEYS.includes(k) && POLICY_KEYS.includes(k.toLowerCase()));
+}
+
+/**
+ * Method, tool name and id of a JSON-RPC request body, plus the canonical re-serialization
+ * that is forwarded. `error` is the JSON-RPC code to answer with when the body is not a
+ * single well-formed request object.
+ */
+function parseRpc(text: string): { rpc: Rpc; canonical: string } | { error: number; message: string } {
   let body: unknown;
   try {
     body = JSON.parse(text);
   } catch {
-    return null;
+    return { error: -32700, message: "Parse error" };
   }
-  if (Array.isArray(body)) return { id: null, batch: true };
-  if (typeof body !== "object" || body === null) return null;
+  if (Array.isArray(body)) return { rpc: { id: null, batch: true }, canonical: text };
+  if (typeof body !== "object" || body === null) return { error: -32600, message: "Invalid request" };
   const o = body as Json;
-  const params = (typeof o.params === "object" && o.params !== null ? o.params : {}) as Json;
+  if (typeof o.method !== "string") return { error: -32600, message: "Invalid request: method must be a string" };
+  if (collides(o)) return { error: -32600, message: "Invalid request: ambiguous keys" };
+  const rawParams = o.params;
+  if (typeof rawParams === "object" && rawParams !== null && !Array.isArray(rawParams) && collides(rawParams as Json)) {
+    return { error: -32600, message: "Invalid request: ambiguous keys" };
+  }
+  const params = (typeof rawParams === "object" && rawParams !== null ? rawParams : {}) as Json;
   const meta = (typeof params._meta === "object" && params._meta !== null ? params._meta : {}) as Json;
   return {
-    method: typeof o.method === "string" ? o.method : undefined,
-    name: typeof params.name === "string" ? params.name : undefined,
-    traceparent: validTraceparent(meta.traceparent),
-    id: typeof o.id === "string" || typeof o.id === "number" ? o.id : null,
+    rpc: {
+      method: o.method,
+      name: typeof params.name === "string" ? params.name : undefined,
+      traceparent: validTraceparent(meta.traceparent),
+      id: typeof o.id === "string" || typeof o.id === "number" ? o.id : null,
+    },
+    canonical: JSON.stringify(o),
   };
+}
+
+/** Methods the connector relays; every other method (resources/*, prompts/*, tasks/*, ...) is refused. */
+function methodAllowed(method: string): boolean {
+  return (
+    method === "initialize" ||
+    method === "ping" ||
+    method === "tools/list" ||
+    method === "tools/call" ||
+    method === "server/discover" ||
+    method.startsWith("notifications/")
+  );
 }
 
 function serverPolicy(env: Env): ServerPolicy | undefined {
@@ -113,9 +145,9 @@ export function filterToolsList(text: string, kind: "json" | "sse", keep: (name:
     }
   }
   return text
-    .split(/\n\n/)
+    .split(/\r?\n\r?\n/)
     .map((event) => {
-      const lines = event.split("\n");
+      const lines = event.split(/\r?\n/);
       const dataLines = lines.filter((l) => l.startsWith("data:"));
       if (dataLines.length === 0) return event;
       try {
@@ -181,14 +213,30 @@ export const proxyHandler = {
   ): Promise<Response> {
     const email = ctx.props?.email;
     const isPost = request.method === "POST";
-    // A POST body is read once, only to find the method and tool name; the same text is forwarded.
+    if (request.method !== "GET" && request.method !== "POST" && request.method !== "DELETE") {
+      writeAudit({
+        server: env.SERVICE_NAME,
+        caller: await callerId(email),
+        method: null,
+        tool: null,
+        decision: "deny",
+        reason: "method-not-allowed",
+        status: 405,
+        latencyMs: 0,
+      });
+      return new Response("Method not allowed", { status: 405, headers: { allow: "GET, POST, DELETE" } });
+    }
+    // A POST body is parsed once; the canonical re-serialization (not the raw text) is forwarded, so
+    // the Worker and the upstream cannot read different methods or tool names from the same bytes.
     const text = isPost ? await request.text() : "";
-    const rpc = isPost ? parseRpc(text) : null;
+    const parsed = isPost ? parseRpc(text) : null;
+    const rpc = parsed && "rpc" in parsed ? parsed.rpc : null;
+    const canonical = parsed && "rpc" in parsed ? parsed.canonical : "";
     const headerMethod = request.headers.get("mcp-method");
     const headerName = request.headers.get("mcp-name");
     // The body is what the upstream executes, so it wins; a header that disagrees is a forgery attempt.
-    const method = rpc?.method ?? headerMethod;
-    const tool = rpc?.method === "tools/call" ? rpc.name : rpc?.method ? null : headerName;
+    const method = isPost ? (rpc?.method ?? null) : headerMethod;
+    const tool = rpc?.method === "tools/call" ? rpc.name : rpc?.method ? null : isPost ? null : headerName;
     const started = Date.now();
     const caller = await callerId(email);
     const audit = (status: number, decision: "allow" | "deny", reason: string, contentType?: string | null) =>
@@ -215,6 +263,10 @@ export const proxyHandler = {
     const identity = { groups: groupsOf(env, email) };
     const snapshot = policy ? SNAPSHOTS[policy.id] : undefined;
 
+    if (parsed && "error" in parsed) {
+      audit(200, "deny", "invalid-request");
+      return rpcError(null, parsed.error, parsed.message, 200);
+    }
     if (rpc?.batch) {
       audit(400, "deny", "batch");
       return rpcError(null, -32600, "JSON-RPC batches are not supported", 400);
@@ -222,6 +274,10 @@ export const proxyHandler = {
     if (rpc?.method && ((headerMethod && headerMethod !== rpc.method) || (rpc.method === "tools/call" && headerName && headerName !== rpc.name))) {
       audit(400, "deny", "header-body-mismatch");
       return rpcError(rpc.id, -32600, "Mcp-Method/Mcp-Name header does not match the request body", 400);
+    }
+    if (method && isPost && !methodAllowed(method)) {
+      audit(200, "deny", "method-not-allowed");
+      return rpcError(rpc?.id ?? null, -32601, "Method not found", 200);
     }
     let allowReason = "not-a-tool-call";
     if (method === "tools/call") {
@@ -235,9 +291,8 @@ export const proxyHandler = {
       }
     }
 
-    const inUrl = new URL(request.url);
-    // UPSTREAM_URL already carries the full path (e.g. .../mcp); preserve query string.
-    const target = env.UPSTREAM_URL + inUrl.search;
+    // UPSTREAM_URL already carries the full path (e.g. .../mcp); the client query string is not forwarded.
+    const target = env.UPSTREAM_URL;
 
     const headers = upstreamHeaders(env, request.headers, email);
 
@@ -246,13 +301,8 @@ export const proxyHandler = {
       headers,
       redirect: "manual",
     };
-    if (isPost) {
-      init.body = text;
-    } else if (request.method !== "GET" && request.method !== "HEAD") {
-      init.body = request.body;
-      // Required by the Workers runtime when streaming a request body.
-      (init as RequestInit & { duplex: string }).duplex = "half";
-    }
+    // Only POST carries a body, and it is the canonical JSON the policy was decided on.
+    if (isPost) init.body = canonical;
 
     const upstream = await fetch(target, init);
 

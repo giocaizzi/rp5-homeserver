@@ -5,7 +5,7 @@
     "n8n": { "name": "n8n", "upstream": "https://n8n.${DOMAIN}/mcp-server/http", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
     "grafana": { "name": "Grafana", "upstream": "https://grafana.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
     "netdata": { "name": "Netdata", "upstream": "https://netdata-mcp.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
-    "portainer": { "name": "Portainer", "upstream": "https://portainer.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "extra_headers": true, "groups": { "owner": "read" }, "risk": "read", "tools": { "allow": ["*"], "deny": ["docker_proxy", "kubernetes_proxy"], "default": "deny" }, "codemode": "off" },
+    "portainer": { "name": "Portainer", "upstream": "https://portainer.${DOMAIN}/mcp", "auth": "Bearer", "mode": "shared", "extra_headers": true, "groups": { "owner": "read" }, "risk": "read", "tools": { "allow": ["*"], "deny": ["docker_proxy", "kubernetes_proxy", "*delete*", "*create*", "*update*", "*patch*", "*drain*", "*restart*", "*scale*", "*rollback*", "*install*", "*stop*", "*start*", "*associate*", "*migrate*", "*kubeconfig*", "*secret*", "stackfileinspect", "settingsinspect"], "default": "deny" }, "codemode": "off" },
     "portainer-ops": {
       "name": "Portainer Ops",
       "upstream": "https://portainer.${DOMAIN}/mcp-rw",

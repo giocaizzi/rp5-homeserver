@@ -55,7 +55,7 @@ describe("proxy headers", () => {
   it("forwards only the MCP allowlist and swaps in upstream credentials", async () => {
     const seen = upstream(() => new Response("{}"));
     await proxyHandler.fetch(
-      post("{}", {
+      post(rpc("tools/call", { name: "get_thing" }), {
         "content-type": "application/json",
         accept: "application/json, text/event-stream",
         "mcp-protocol-version": "2026-07-28",
@@ -69,7 +69,7 @@ describe("proxy headers", () => {
       ctx,
     );
     const h = seen[0].headers;
-    expect(seen[0].url).toBe("https://upstream.example/mcp?x=1");
+    expect(seen[0].url).toBe("https://upstream.example/mcp");
     expect(h.get("mcp-protocol-version")).toBe("2026-07-28");
     expect(h.get("mcp-method")).toBe("tools/call");
     expect(h.get("mcp-name")).toBe("get_thing");
@@ -81,8 +81,8 @@ describe("proxy headers", () => {
 
   it("passes Mcp-Session-Id through when present and never invents one", async () => {
     const seen = upstream(() => new Response("{}"));
-    await proxyHandler.fetch(post("{}", { "mcp-session-id": "sess-1" }), env, ctx);
-    await proxyHandler.fetch(post("{}"), env, ctx);
+    await proxyHandler.fetch(post(rpc("ping"), { "mcp-session-id": "sess-1" }), env, ctx);
+    await proxyHandler.fetch(post(rpc("ping")), env, ctx);
     expect(seen[0].headers.get("mcp-session-id")).toBe("sess-1");
     expect(seen[1].headers.has("mcp-session-id")).toBe(false);
   });
@@ -90,7 +90,7 @@ describe("proxy headers", () => {
   it("honours the Basic scheme and extra upstream headers", async () => {
     const seen = upstream(() => new Response("{}"));
     const custom = { ...env, UPSTREAM_AUTH_SCHEME: "Basic", UPSTREAM_EXTRA_HEADERS: '{"X-Api-Key":"k"}' } as Env;
-    await proxyHandler.fetch(post("{}"), custom, ctx);
+    await proxyHandler.fetch(post(rpc("ping")), custom, ctx);
     expect(seen[0].headers.get("authorization")).toBe("Basic app-bearer");
     expect(seen[0].headers.get("x-api-key")).toBe("k");
   });
@@ -120,7 +120,7 @@ describe("proxy bodies", () => {
 
   it("streams SSE responses back and keeps upstream status", async () => {
     upstream(() => new Response("event: message\ndata: {}\n\n", { status: 202, headers: { "content-type": "text/event-stream" } }));
-    const resp = await proxyHandler.fetch(post("{}"), env, ctx);
+    const resp = await proxyHandler.fetch(post(rpc("ping")), env, ctx);
     expect(resp.status).toBe(202);
     expect(resp.headers.get("content-type")).toBe("text/event-stream");
     expect(await resp.text()).toBe("event: message\ndata: {}\n\n");
@@ -130,7 +130,7 @@ describe("proxy bodies", () => {
 describe("proxy access", () => {
   it("refuses an address removed from the allowlist without calling upstream", async () => {
     const seen = upstream(() => new Response("{}"));
-    const resp = await proxyHandler.fetch(post("{}"), env, { props: { email: "gone@example.com" } } as typeof ctx);
+    const resp = await proxyHandler.fetch(post(rpc("ping")), env, { props: { email: "gone@example.com" } } as typeof ctx);
     expect(resp.status).toBe(403);
     expect(seen).toHaveLength(0);
   });
@@ -189,11 +189,12 @@ describe("proxy policy: tools/call", () => {
     expect(resp.status).toBe(400);
   });
 
-  it("enforces the header name when the body is not JSON", async () => {
+  it("denies a non-JSON body even when the headers name an allowed tool", async () => {
     const seen = upstream(() => new Response("{}"));
-    const resp = await proxyHandler.fetch(post("not json", { "mcp-method": "tools/call", "mcp-name": "forbidden" }), env, ctx);
+    const resp = await proxyHandler.fetch(post("not json", { "mcp-method": "tools/list" }), env, ctx);
     expect(seen).toHaveLength(0);
-    expect((await errorOf(resp)).code).toBe(-32003);
+    expect(resp.status).toBe(200);
+    expect(await resp.json()).toEqual({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
   });
 
   it("refuses JSON-RPC batches", async () => {
@@ -309,5 +310,67 @@ describe("audit log", () => {
     await proxyHandler.fetch(post(body), env, ctx);
     expect(lines(log)[0]).not.toHaveProperty("traceparent");
     log.mockRestore();
+  });
+});
+
+describe("proxy bypass attempts", () => {
+  const deny = async (body: string, code: number, headers: Record<string, string> = {}) => {
+    const seen = upstream(() => new Response("{}"));
+    const resp = await proxyHandler.fetch(post(body, headers), env, ctx);
+    expect(seen).toHaveLength(0);
+    expect(resp.status).toBe(200);
+    expect((await errorOf(resp)).code).toBe(code);
+  };
+
+  it("denies a NaN body that other parsers would read differently", async () => {
+    await deny('{"jsonrpc":"2.0","id":NaN,"method":"tools/call","params":{"name":"forbidden"}}', -32700);
+  });
+
+  it("denies a Method key that collides case-insensitively", async () => {
+    await deny('{"jsonrpc":"2.0","id":1,"method":"tools/list","Method":"tools/call","params":{"name":"forbidden"}}', -32600);
+  });
+
+  it("denies a case-variant duplicate of params.name", async () => {
+    await deny('{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_thing","Name":"forbidden"}}', -32600);
+  });
+
+  it("denies a body whose method is missing or not a string", async () => {
+    await deny('{"jsonrpc":"2.0","id":1}', -32600);
+    await deny('{"jsonrpc":"2.0","id":1,"method":5}', -32600);
+    await deny("42", -32600);
+  });
+
+  it.each(["resources/read", "prompts/get", "tasks/get", "completion/complete", "logging/setLevel"])("denies the method %s", async (m) => {
+    await deny(rpc(m, {}), -32601);
+  });
+
+  it.each(["initialize", "ping", "tools/list", "server/discover", "notifications/initialized"])("relays the method %s", async (m) => {
+    const seen = upstream(() => new Response("{}"));
+    await proxyHandler.fetch(post(rpc(m, {})), env, ctx);
+    expect(seen).toHaveLength(1);
+  });
+
+  it("forwards the canonical re-serialization, not the raw text", async () => {
+    const seen = upstream(() => new Response("{}"));
+    await proxyHandler.fetch(post('{ "jsonrpc" : "2.0", "id":1, "method":"ping",\n "params":{"a":1,"a":2} }'), env, ctx);
+    expect(seen[0].body).toBe('{"jsonrpc":"2.0","id":1,"method":"ping","params":{"a":2}}');
+  });
+
+  it("refuses PUT and drops bodies on non-POST methods", async () => {
+    const seen = upstream(() => new Response("{}"));
+    const put = await proxyHandler.fetch(new Request("https://worker.example/mcp", { method: "PUT", body: callBody("forbidden") }), env, ctx);
+    expect(put.status).toBe(405);
+    const del = await proxyHandler.fetch(new Request("https://worker.example/mcp", { method: "DELETE", body: callBody("forbidden") }), env, ctx);
+    expect(del.status).toBe(200);
+    expect(seen).toHaveLength(1);
+    expect(seen[0].method).toBe("DELETE");
+    expect(seen[0].body).toBe("");
+  });
+
+  it("filters a CRLF-delimited SSE tools list", async () => {
+    const list = { jsonrpc: "2.0", id: 7, result: { tools: [{ name: "get_thing" }, { name: "forbidden" }] } };
+    upstream(() => new Response(`event: message\r\ndata: ${JSON.stringify(list)}\r\n\r\n`, { headers: { "content-type": "text/event-stream" } }));
+    const resp = await proxyHandler.fetch(post(rpc("tools/list")), env, ctx);
+    expect(await resp.text()).not.toContain("forbidden");
   });
 });
