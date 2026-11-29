@@ -35,7 +35,7 @@ Access issues no JWT for a request let through by a **bypass** policy, so those 
 | `greenhouse` | users | `/mcp` (`greenhouse-mcp`) | none |
 | `crm` | users | `/rest` (`crm-api`) | `/mcp`, `/oauth`, `/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server` (IP: Anthropic egress ranges `160.79.104.0/21` and `153.61.208.0/20`, [published list](https://platform.claude.com/docs/en/api/ip-addresses)) |
 | `calibre` | users | none | `/opds`, `/kosync`, `/kobo` (everyone) |
-| `mcp-stdio` | owner | `/fli/mcp`, `/garmin/mcp`, `/surfline/mcp`, `/lamma/mcp`, `/camofox/mcp` (`fli-mcp`, `garmin-mcp`, `surfline-mcp`, `lamma-mcp`, `camofox-mcp`) | none |
+| `mcp-stdio` | owner | `/garmin/mcp`, `/surfline/mcp`, `/lamma/mcp`, `/camofox/mcp` (`garmin-mcp`, `surfline-mcp`, `lamma-mcp`, `camofox-mcp`) | none |
 | `otel` | no host-wide app | `/v1/` (`otel-ingest`) | none |
 | `netdata-mcp` | no host-wide app | `/mcp` (`netdata-mcp`) | none |
 | `langfuse-mcp` | no host-wide app | `/api/public/mcp` (`langfuse-mcp`) | none |

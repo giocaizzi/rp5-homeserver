@@ -44,7 +44,6 @@
       },
       "codemode": "off"
     },
-    "fli": { "name": "Google Flights", "upstream": "https://mcp-stdio.${DOMAIN}/fli/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
     "garmin": { "name": "Garmin Connect", "upstream": "https://mcp-stdio.${DOMAIN}/garmin/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "admin" }, "risk": "admin", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "optional" },
     "surfline": { "name": "Surfline", "upstream": "https://mcp-stdio.${DOMAIN}/surfline/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
     "lamma": { "name": "LaMMA Toscana", "upstream": "https://mcp-stdio.${DOMAIN}/lamma/mcp", "auth": "Bearer", "mode": "shared", "groups": { "owner": "write" }, "risk": "write", "tools": { "allow": ["*"], "deny": [], "default": "allow" }, "codemode": "off" },
