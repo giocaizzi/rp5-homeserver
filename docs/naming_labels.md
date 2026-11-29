@@ -22,6 +22,7 @@ The **stack name** is the top-level identifier (folder name in `services/` or `i
 | `ollama` | LLM inference |
 | `miniflux` | Feed reader |
 | `pocket-id` | Identity provider (Pocket ID, passkeys) |
+| `browser` | Stealth browser for the camofox MCP server (owner only) |
 
 ### Service Name (Compose Key)
 
