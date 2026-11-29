@@ -8,6 +8,8 @@ deleteRules:
     uid: redis-high-memory # stuck in NoData since 2026-05
   - orgId: 1
     uid: exporter-down # stuck in NoData since 2026-05
+  - orgId: 1
+    uid: mariadb-down # mariadb retired (#583); stuck in NoData since 2026-11
 
 groups:
   # ===========================================
