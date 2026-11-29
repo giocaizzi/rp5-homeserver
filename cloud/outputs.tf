@@ -278,6 +278,18 @@ output "claude_lamma_mcp_client_secret" {
   sensitive   = true
 }
 
+output "claude_camofox_mcp_client_id" {
+  description = "Client ID for the camofox MCP service token (CF-Access-Client-Id)"
+  value       = cloudflare_zero_trust_access_service_token.claude_camofox_mcp.client_id
+  sensitive   = true
+}
+
+output "claude_camofox_mcp_client_secret" {
+  description = "Client Secret for the camofox MCP service token (CF-Access-Client-Secret)"
+  value       = cloudflare_zero_trust_access_service_token.claude_camofox_mcp.client_secret
+  sensitive   = true
+}
+
 # DNSSEC DS record to add at the registrar (also in the dashboard).
 output "dnssec_ds" {
   description = "DNSSEC DS record for the registrar"

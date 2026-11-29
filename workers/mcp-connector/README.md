@@ -20,6 +20,7 @@ Live connectors:
 | Garmin Connect | `https://mcp-connector-garmin.<account>.workers.dev/mcp`   | `https://mcp-stdio.<domain>/garmin/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
 | Surfline   | `https://mcp-connector-surfline.<account>.workers.dev/mcp`     | `https://mcp-stdio.<domain>/surfline/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
 | LaMMA Toscana | `https://mcp-connector-lamma.<account>.workers.dev/mcp` | `https://mcp-stdio.<domain>/lamma/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
+| Camofox Browser | `https://mcp-connector-camofox.<account>.workers.dev/mcp` | `https://mcp-stdio.<domain>/camofox/mcp` (stealth browser, owner only; [browser runbook](../../docs/RUNBOOKS/browser.md)) |
 
 Langfuse was removed while its stack is not deployed; to restore it, re-add its registry entry (upstream `https://langfuse-mcp.<domain>/api/public/mcp`, `auth: Basic`) and its secrets. The already deployed `mcp-connector-langfuse` Worker is not deleted by CI: the owner removes it by hand (`npx wrangler delete --name mcp-connector-langfuse`; the rendered config no longer has a `langfuse` env).
 
