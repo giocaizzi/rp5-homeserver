@@ -21,7 +21,7 @@ Live connectors:
 | Surfline   | `https://mcp-connector-surfline.<account>.workers.dev/mcp`     | `https://mcp-stdio.<domain>/surfline/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
 | LaMMA Toscana | `https://mcp-connector-lamma.<account>.workers.dev/mcp` | `https://mcp-stdio.<domain>/lamma/mcp` ([stdio via supergateway](../../services/mcp-stdio/README.md)) |
 
-Langfuse was removed while its stack is not deployed; to restore it, re-add its registry entry (upstream `https://langfuse-mcp.<domain>/api/public/mcp`, `auth: Basic`) and its secrets. The already deployed `mcp-connector-langfuse` Worker is not deleted by CI: the owner removes it by hand (`npx wrangler delete --env langfuse`).
+Langfuse was removed while its stack is not deployed; to restore it, re-add its registry entry (upstream `https://langfuse-mcp.<domain>/api/public/mcp`, `auth: Basic`) and its secrets. The already deployed `mcp-connector-langfuse` Worker is not deleted by CI: the owner removes it by hand (`npx wrangler delete --name mcp-connector-langfuse`; the rendered config no longer has a `langfuse` env).
 
 ---
 
@@ -115,8 +115,19 @@ credentials and the `<svc>_mcp_policy` bypass apps are defined in `cloud/` (Terr
 
 ## 🔑 Secrets
 
-Per-service, set with `wrangler secret put <NAME> --env <service>` (write-only;
-never in `wrangler.jsonc`, never in argv with the value inline):
+Per-service, write-only (never in `wrangler.jsonc`). Pipe the value on stdin, never
+as an argument; run from `workers/mcp-connector`. Each Worker is the script
+`mcp-connector-<id>`; pick the form by whether a rendered config is at hand:
+
+```bash
+# Rendered config present (after ./render-config.sh <id>, as deploy.sh does):
+<print the value> | npx wrangler secret put <NAME> -c wrangler.deploy.jsonc --env <id>
+
+# No rendered config (DOMAIN / KV ids not exported): target the deployed script by name.
+<print the value> | npx wrangler secret put <NAME> --name mcp-connector-<id>
+```
+
+The plain `wrangler.jsonc` defines no envs, so `--env <id>` needs the rendered config.
 
 | Secret                  | Value                                                                  |
 |-------------------------|------------------------------------------------------------------------|
