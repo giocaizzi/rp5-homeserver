@@ -15,7 +15,7 @@
         "readOnlyHint": false,
         "title": "Add irrigator"
       },
-      "inputSchemaHash": "05a3e03dda027c636dc2ad103fb0133fb8e14b2c1150e18c9acef7b8ef11baac",
+      "inputSchemaHash": "9bc1741cc84787c03ffc7f8711f0a2936004febdc950d300237fda6a268c0d39",
       "name": "add_irrigator"
     },
     {
@@ -77,7 +77,7 @@
         "readOnlyHint": true,
         "title": "Get cluster chart data"
       },
-      "inputSchemaHash": "2095cb6ef50c062c11a6bb819c4ba2563cd77ae139d7da5434fa128067a15ced",
+      "inputSchemaHash": "dab2b5eda0eec0901762b8d5a0d48f087ccad9ea35debc7591781e7a95a96dfe",
       "name": "cluster_chart_data"
     },
     {
@@ -85,7 +85,7 @@
         "readOnlyHint": true,
         "title": "Get irrigation efficacy"
       },
-      "inputSchemaHash": "d897e4d3992e61240c0fd04f216b2166d62d3e60bcfb06065211c0903d8d7521",
+      "inputSchemaHash": "f5e6b2ee9d366815ba9adaf94185eebcc95c4bda5a406c3655524bf1278b5c56",
       "name": "cluster_efficacy"
     },
     {
@@ -93,7 +93,7 @@
         "readOnlyHint": true,
         "title": "Get cluster heatmap"
       },
-      "inputSchemaHash": "1ee8dc1db8b8fdf799ca857afaa03020e4bd8affd516444995e8c3d350c0cca2",
+      "inputSchemaHash": "23ed9d270b1139340207906343771861e3dfc6d3c8adac7d51c6e658197af2ce",
       "name": "cluster_heatmap"
     },
     {
@@ -109,7 +109,7 @@
         "readOnlyHint": true,
         "title": "Get cluster overlay"
       },
-      "inputSchemaHash": "ceb84b10a89bb04e4aa0f1fcbfea6b17c0da22c7c9a888b249af1c5e3435afb5",
+      "inputSchemaHash": "695fbf61c0f82538197bea05a0d6502b331373ef1f76cbab132714bfceede963",
       "name": "cluster_overlay"
     },
     {
@@ -302,7 +302,7 @@
         "readOnlyHint": true,
         "title": "Search"
       },
-      "inputSchemaHash": "5d7c75fbc8c0776c1edc67bda29b4bd02650bf0512e13d3f1793dafc9e57283d",
+      "inputSchemaHash": "572035f9561f7c6d5f72bbf86c568074f1101f1b095c22827b79a4d3336e558a",
       "name": "global_search"
     },
     {
@@ -318,7 +318,7 @@
         "readOnlyHint": true,
         "title": "Get irrigation history"
       },
-      "inputSchemaHash": "e98663a507a3e96aaeb61d63dead83cf34997bc264eb16e3097f20118888ac19",
+      "inputSchemaHash": "11c2fce8faf29e8b8e5eed5794a93ba532e00be1448999acfac94798018dacc2",
       "name": "history"
     },
     {
@@ -343,7 +343,7 @@
         "readOnlyHint": true,
         "title": "List activity"
       },
-      "inputSchemaHash": "6b9a1d42ec32a76b0737caf9ad1a89f43be8bcc278c5a553cdec9bebeb49e746",
+      "inputSchemaHash": "3b198c502eb22220a10e6c91e922779c1cc03c92d9da00d57f6d8ccb526c9791",
       "name": "list_activity"
     },
     {
@@ -351,7 +351,7 @@
         "readOnlyHint": true,
         "title": "List alerts"
       },
-      "inputSchemaHash": "f3feddde6d9736e95900ae3e24b65d77791b72698f55df875ce8f3e18bdd2a22",
+      "inputSchemaHash": "814ae89450b25bc10a586ad9767f5875248d174e7900a41ebbe7bd4dac77d07b",
       "name": "list_alerts"
     },
     {
@@ -359,7 +359,7 @@
         "readOnlyHint": true,
         "title": "List all irrigators"
       },
-      "inputSchemaHash": "eeeeba7fb14f466fd3352c343d16c113d4203a01c46cac17f1df3fe3cd99262c",
+      "inputSchemaHash": "762020b618ab6b085772783c66efb380d9ffe04e18666cb2928306d7b1240a0e",
       "name": "list_all_irrigators"
     },
     {
@@ -367,7 +367,7 @@
         "readOnlyHint": true,
         "title": "List all plants"
       },
-      "inputSchemaHash": "340dde9fcccee7a2db2d6ab0982d1794dc435261c17aa6813ab0c55612252a55",
+      "inputSchemaHash": "ba9d01cdb416ba4c29f09bb9ded7951f7768360ffe2f65e0c0eb3edfe9e7b79a",
       "name": "list_all_plants"
     },
     {
@@ -375,7 +375,7 @@
         "readOnlyHint": true,
         "title": "List all sensors"
       },
-      "inputSchemaHash": "447978d78dd2e7ca09603a5a0fa8b0aa8360e6f56375ee24b89998b3308c87f1",
+      "inputSchemaHash": "507250a57fb52997b45b2537f10873fc45430d65c50abc3c3003cfa9a0355301",
       "name": "list_all_sensors"
     },
     {
@@ -391,7 +391,7 @@
         "readOnlyHint": true,
         "title": "List irrigation decisions"
       },
-      "inputSchemaHash": "b155e122228339e906694ee4ec9749de1e43869b0d36895b8b1da6e9e0e59eb9",
+      "inputSchemaHash": "e2bea4b0fcb14a7885b0c7a89d6adacf09ed53a765579cbea6919812d0a6f30d",
       "name": "list_decisions"
     },
     {
@@ -509,7 +509,7 @@
         "readOnlyHint": true,
         "title": "Get plant chart data"
       },
-      "inputSchemaHash": "ed9be6f13a419d4686dfbca2a9fedf2f41226b7264e41d95f645e0eb3053e41b",
+      "inputSchemaHash": "ba566fa76a60f3b0860ae192fd15102cd49789f2085a1aa34e22af33b39c6f30",
       "name": "plant_chart_data"
     },
     {
@@ -598,7 +598,7 @@
         "readOnlyHint": false,
         "title": "Start irrigator"
       },
-      "inputSchemaHash": "63f6722ab6232a1f66533cb4f4b31e2b861cb7690a447f2c0bfcd5129164a160",
+      "inputSchemaHash": "e821d9b49a6ded79dd6f522e8979161fd2df93505bc2150475de0e609de6bfe2",
       "name": "start_irrigator"
     },
     {
@@ -606,7 +606,7 @@
         "readOnlyHint": true,
         "title": "Get cluster stats"
       },
-      "inputSchemaHash": "09a89d1dfa1a332fb4fbfd8a43e7ff88eba24fec39a30365f789357e5311887b",
+      "inputSchemaHash": "0ac29c668333e2d5aa881425edc26469d7153099dcc772c8becf2e735b4ead88",
       "name": "stats"
     },
     {
@@ -614,7 +614,7 @@
         "readOnlyHint": true,
         "title": "Export cluster stats (CSV)"
       },
-      "inputSchemaHash": "09a89d1dfa1a332fb4fbfd8a43e7ff88eba24fec39a30365f789357e5311887b",
+      "inputSchemaHash": "0ac29c668333e2d5aa881425edc26469d7153099dcc772c8becf2e735b4ead88",
       "name": "stats_export"
     },
     {
@@ -688,7 +688,7 @@
         "readOnlyHint": false,
         "title": "Update irrigator"
       },
-      "inputSchemaHash": "aacb9c2432646d40ebc99c0bdce4002c43388534ae5042fbca99e9f1d0351be8",
+      "inputSchemaHash": "1da8d3908826ae70d5a4675a051a9997dc01f8fbd561ffda546b1a1fdaf42109",
       "name": "update_irrigator"
     },
     {
