@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.2](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.8.1...mcp-connector-v0.8.2) (2026-11-29)
+
+
+### Documentation
+
+* **mcp-connector:** drop the firefly admin connector, require an mcp:use PAT ([#629](https://github.com/giocaizzi/rp5-homeserver/issues/629)) ([9edfb8f](https://github.com/giocaizzi/rp5-homeserver/commit/9edfb8fe16e9e077ab5b2c7ecb10e933ec8ef7e1))
+
 ## [0.8.1](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.8.0...mcp-connector-v0.8.1) (2026-11-26)
 
 
