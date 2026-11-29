@@ -53,11 +53,13 @@ RUN uv venv /opt/mcp/lamma --python 3.12 \
     && uv pip install --python /opt/mcp/lamma --no-deps /tmp/pylamma-*-py3-none-any.whl \
     && rm /tmp/pylamma-*-py3-none-any.whl
 
-# supergateway, pinned with its whole dependency tree.
+# supergateway and the Node servers (camofox), pinned with their whole dependency trees.
 WORKDIR /opt/gateway
 COPY gateway/package.json gateway/package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
 COPY servers.jsonc /etc/supergateway/servers.jsonc
+# camofox: the adapter is in gateway/package.json; the wrapper loads its secret.
+COPY --chmod=755 camofox-mcp.sh /opt/mcp/camofox/camofox-mcp
 
 # Garmin OAuth tokens (garmin_data volume): pre-created so the volume is
 # owned by node on first mount.
