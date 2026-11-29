@@ -17,8 +17,16 @@ annotations (`src/decide.ts`).
 - **Registering:** import the JSON in `src/snapshots.ts` and add it to `SNAPSHOTS` under
   the server id (`resolveJsonModule` is on). Snapshots are bundled into the Worker, so a
   change ships with the next release.
+- **Hash:** `inputSchemaHash` is the SHA-256 of the tool's `inputSchema` as key-sorted
+  compact JSON. The Worker does not read it; it exists so the drift check notices a
+  changed schema (or changed annotations) on a tool that kept its name.
 - **Refreshing:** regenerate from the live upstream with
-  `scripts/mcp-discover.sh <id> --write` (drift job), review the diff like any
-  other policy change, and commit it.
+  `scripts/mcp-discover.sh --write <id>`, review the diff like any other policy
+  change, and commit it (with the import in `src/snapshots.ts` for a new file).
+- **Drift check:** `scripts/mcp-discover.sh --check` (weekly, `.github/workflows/mcp-drift.yml`)
+  compares the live tools with these files and exits 1 on any difference, or when a
+  file here is not imported in `src/snapshots.ts`. On drift the workflow opens or
+  updates one issue labelled `mcp-drift`; it never commits. A server with no file is
+  unpinned and is not checked. Servers with `enabled: false` are skipped.
 
 No snapshot is committed yet, so every server is unpinned.

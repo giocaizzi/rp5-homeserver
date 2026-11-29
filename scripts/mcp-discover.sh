@@ -6,7 +6,15 @@
 # it never sends `tools/call`. Do not run it against production unless you mean to:
 # it calls the live upstreams with real credentials.
 #
-# Usage:   scripts/mcp-discover.sh [id ...]        (default: every registry id)
+# Usage:   scripts/mcp-discover.sh [--write | --check] [id ...]   (default: every enabled registry id)
+#            (no flag)  print the table only
+#            --write    also write workers/mcp-connector/snapshots/<id>.json: tool names, annotations and
+#                       a SHA-256 of each input schema (canonical, key-sorted JSON), sorted by name
+#            --check    compare the live tools with the committed snapshot; print the differences
+#                       and exit 1 on drift (2 when an upstream could not be listed). A server with no
+#                       committed snapshot is unpinned: reported, not drift. A snapshot file missing
+#                       from src/snapshots.ts is drift. Never writes.
+# Servers with `"enabled": false` in registry.json are skipped.
 # Needs:   curl, jq, DOMAIN (the public zone), and per id <ID> (upper case, `-` as `_`):
 #            MCP_BEARER_<ID>             upstream bearer (UPSTREAM_BEARER of that Worker)
 #            CF_ACCESS_CLIENT_ID_<ID>    Cloudflare Access service token id
@@ -18,10 +26,21 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 REGISTRY=workers/mcp-connector/registry.json
+SNAP_DIR=workers/mcp-connector/snapshots
+mode=table
+while [ $# -gt 0 ]; do
+  case $1 in
+    --write) mode="write"; shift ;;
+    --check) mode="check"; shift ;;
+    --) shift; break ;;
+    -*) echo "unknown option $1" >&2; exit 1 ;;
+    *) break ;;
+  esac
+done
 : "${DOMAIN:?export DOMAIN (the public zone)}"
 
 # shellcheck disable=SC2207  # ids are [a-z0-9-]+ (render-config.sh --check)
-if [ $# -gt 0 ]; then ids=("$@"); else ids=($(jq -r '.servers | keys_unsorted[]' "$REGISTRY")); fi
+if [ $# -gt 0 ]; then ids=("$@"); else ids=($(jq -r '.servers | to_entries[] | select(.value.enabled != false) | .key' "$REGISTRY")); fi
 
 # post <url> <headers-file> <method> [params-json]: prints "<http-status> <json-body>".
 # The reply may be JSON or one SSE event; the last `data:` line wins.
@@ -44,9 +63,56 @@ EOF
   printf '%s %s' "$status" "$payload"
 }
 
+# snapshot <url> <headers-file>: the pinned tools of the upstream as JSON, every tools/list page.
+# Prints nothing (and returns 1) when a page fails.
+snapshot() {
+  local url=$1 hdrs=$2 cursor="" page tools="[]" n=0 params
+  while [ "$n" -lt 50 ]; do
+    params=$(jq -nc --arg c "$cursor" 'if $c == "" then null else {cursor:$c} end')
+    page=$(post "$url" "$hdrs" tools/list "$params")
+    [ "${page%% *}" = 200 ] || return 1
+    jq -e '.result.tools | type == "array"' <<<"${page#* }" >/dev/null 2>&1 || return 1
+    tools=$(jq -c --argjson acc "$tools" '$acc + .result.tools' <<<"${page#* }")
+    cursor=$(jq -r '.result.nextCursor // ""' <<<"${page#* }")
+    [ -n "$cursor" ] || break
+    n=$((n + 1))
+  done
+  # Hash of the canonical (key-sorted, compact) inputSchema; the digest tool is sha256sum or shasum.
+  local sum=sha256sum
+  command -v sha256sum >/dev/null || sum="shasum -a 256"
+  local out="[]" name ann schema hash
+  while IFS= read -r t; do
+    name=$(jq -r '.name' <<<"$t")
+    ann=$(jq -c '.annotations // null' <<<"$t")
+    schema=$(jq -S -c '.inputSchema // null' <<<"$t")
+    # shellcheck disable=SC2086  # $sum is a fixed command with an optional argument
+    hash=$(printf '%s' "$schema" | $sum | cut -d' ' -f1)
+    out=$(jq -c --arg n "$name" --argjson a "$ann" --arg h "$hash" '. + [{name:$n,annotations:$a,inputSchemaHash:$h}]' <<<"$out")
+  done < <(jq -c '.[]' <<<"$tools")
+  jq -S --indent 2 '{tools: (. | sort_by(.name))}' <<<"$out"
+}
+
+# diff_tools <committed.json> <live.json>: human-readable differences; empty when identical.
+diff_tools() {
+  jq -nr --slurpfile a "$1" --slurpfile b "$2" '
+    ($a[0].tools | map({key:.name, value:.}) | from_entries) as $old
+    | ($b[0].tools | map({key:.name, value:.}) | from_entries) as $new
+    | ([$new | keys[] | select($old[.] == null) | "  + added tool: \(.)"]
+      + [$old | keys[] | select($new[.] == null) | "  - removed tool: \(.)"]
+      + [$new | keys[] | select($old[.] != null and $old[.].inputSchemaHash != $new[.].inputSchemaHash) | "  ~ input schema changed: \(.)"]
+      + [$new | keys[] | select($old[.] != null and $old[.].annotations != $new[.].annotations) | "  ~ annotations changed: \(.)"])
+    | .[]'
+}
+
+drift=0
+failed=0
 printf '%-12s %-10s %-24s %s\n' SERVER DISCOVER VERSIONS TOOLS
 for id in "${ids[@]}"; do
   jq -e --arg id "$id" '.servers | has($id)' "$REGISTRY" >/dev/null || { echo "no server $id in registry.json" >&2; exit 1; }
+  if [ "$(jq -r --arg id "$id" '.servers[$id].enabled' "$REGISTRY")" = false ]; then
+    printf '%-12s %-10s %-24s %s\n' "$id" skipped "-" "(enabled: false)"
+    continue
+  fi
   var=$(tr '[:lower:]-' '[:upper:]_' <<<"$id")
   bearer_var="MCP_BEARER_$var"
   if [ -z "${!bearer_var:-}" ]; then
@@ -86,7 +152,36 @@ for id in "${ids[@]}"; do
   else
     tools="HTTP $t_status"
   fi
-  rm -f "$hdrs"
-
   printf '%-12s %-10s %-24s %s\n' "$id" "$verdict" "${versions:--}" "$tools"
+
+  if [ "$mode" != table ]; then
+    live=$(mktemp)
+    if ! snapshot "$url" "$hdrs" >"$live"; then
+      echo "  ! $id: could not list tools" >&2
+      failed=1
+    elif [ "$mode" = write ]; then
+      mkdir -p "$SNAP_DIR"
+      cp "$live" "$SNAP_DIR/$id.json"
+      echo "  wrote $SNAP_DIR/$id.json"
+    elif [ ! -f "$SNAP_DIR/$id.json" ]; then
+      echo "  $id: no committed snapshot (unpinned), nothing to compare"
+    else
+      changes=$(diff_tools "$SNAP_DIR/$id.json" "$live")
+      if ! grep -q "snapshots/$id.json" workers/mcp-connector/src/snapshots.ts; then
+        changes+=${changes:+$'\n'}"  ! $SNAP_DIR/$id.json is not registered in src/snapshots.ts"
+      fi
+      if [ -n "$changes" ]; then
+        echo "  DRIFT $id:"
+        echo "$changes"
+        drift=1
+      else
+        echo "  $id: matches snapshot"
+      fi
+    fi
+    rm -f "$live"
+  fi
+  rm -f "$hdrs"
 done
+
+[ "$failed" -eq 0 ] || exit 2
+[ "$drift" -eq 0 ] || exit 1

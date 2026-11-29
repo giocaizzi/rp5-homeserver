@@ -76,6 +76,7 @@ sequenceDiagram
 | `src/policy.ts`     | Group allowlist and redirect-URI allowlist (Claude, VS Code, loopback).     |
 | `src/proxy.ts`      | Token-gated `/mcp` reverse proxy; enforces the tool policy, filters `tools/list`; injects upstream auth; streams other responses untouched (stateless-safe); audit log. |
 | `src/env.ts`        | Typed bindings (vars + secrets + KV + OAuthProvider).                       |
+| `src/audit.ts`      | The per-request audit line (shape, hashed caller, traceparent); no arguments or results. |
 | `src/admin.ts`      | `GET /admin/discover`: read-only upstream snapshot (`server/discover`, `tools/list`). |
 | `src/decide.ts`     | Tool policy: group level, allow/deny globs, snapshot, risk ceiling.         |
 | `src/registry.ts`   | Registry schema and validator (also run by `render-config.sh --check`).     |
@@ -235,13 +236,36 @@ npm run typecheck && npm test
 ```
 
 **Logs / audit:** `npx wrangler tail mcp-connector-<id> --format pretty`, or the
-Worker's logs in the Cloudflare dashboard (private). Every `/mcp` call writes one
-JSON line `{"audit":"mcp","server","user","method","tool","status"}` (`method` and
-`tool` from the `Mcp-Method`/`Mcp-Name` headers, null for older clients), as a
-`warn` with the upstream `ct` (content-type) when the status is 4xx/5xx — enough
-to distinguish an origin WAF block (`403 text/plain`), a bad bearer (`401`), an
-app error, and a denied user (`403` without `ct`). Bodies and tokens are never
-logged.
+Worker's logs in the Cloudflare dashboard (private). Every `/mcp` request writes one
+JSON line (`src/audit.ts`):
+
+```json
+{"audit":"mcp","ts":"2026-01-02T03:04:05.000Z","server":"<id>","caller":"<16 hex>","method":"tools/call","tool":"<name>","decision":"allow","reason":"...","status":200,"latency_ms":42,"traceparent":"00-..."}
+```
+
+- `caller` is the first 16 hex chars of SHA-256 of the lower-cased email: stable per
+  person, never the address. `method`/`tool` come from the request body (the headers
+  for a non-POST), null when absent. `decision` is `allow` or `deny`; `reason` is the
+  policy reason (`not-a-tool-call` for every non-`tools/call` request, `access-revoked`,
+  `batch`, `header-body-mismatch`, `tool-denied`, ...). A denied call is a JSON-RPC
+  error with HTTP 200, so read `decision`, not `status`.
+- `traceparent` is the request body's `params._meta.traceparent` when it is a
+  well-formed W3C value (anything else is dropped from the log); the body is forwarded
+  upstream unchanged, so the upstream sees it too.
+- 4xx/5xx lines are `warn` and carry the upstream `ct` (content-type): an origin WAF
+  block is `403 text/plain`, a bad bearer `401`, an app error another status, a revoked
+  user `403` without `ct`.
+- Never logged: arguments, results, bodies, tokens, the email. No OTLP export is
+  configured (the destination is undecided).
+
+**Querying (Workers Observability).** `observability.enabled` is on in `wrangler.jsonc`,
+so these lines are indexed with no extra setup. Dashboard: Workers & Pages →
+`mcp-connector-<id>` → Observability → Events, then filter on `$workers.event`/the
+fields above (e.g. `decision = deny`, `tool = <name>`, `caller = <hash>`,
+`latency_ms > 2000`) or group by `reason`; the Query Builder charts counts and
+percentiles of `latency_ms` per `server`. Cross-server: query the account's
+Observability without selecting a Worker and group by `server`. To correlate with a
+trace, search `traceparent` for the 32-hex trace id.
 
 ### ➕ Adding a server
 
@@ -360,6 +384,11 @@ answer with a multi-round-trip `input_required` result:
   with credentials from the environment (never printed) and prints a table of
   `server/discover` support, supported versions and tool count. It is read-only but
   calls live upstreams: run it deliberately. See the script header for the variables.
+  Servers with `enabled: false` are skipped.
+- `scripts/mcp-discover.sh --write [id ...]` writes `snapshots/<id>.json`; `--check`
+  exits 1 when the live tools differ from the committed snapshot. The weekly
+  `.github/workflows/mcp-drift.yml` runs `--check` and opens or updates one
+  `mcp-drift` issue on drift; it never commits. See [`snapshots/README.md`](snapshots/README.md).
 
 ### Tests
 

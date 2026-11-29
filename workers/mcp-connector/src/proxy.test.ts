@@ -263,3 +263,51 @@ describe("proxy policy: tools/list", () => {
     expect(await resp.text()).toBe(reply);
   });
 });
+
+describe("audit log", () => {
+  const TP = "00-0af7651916cd43dd8448eb211c80319c-b7ad6b7169203331-01";
+  const call = (name: string, args: unknown) =>
+    JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name, arguments: args, _meta: { traceparent: TP } } });
+
+  function lines(spy: ReturnType<typeof vi.spyOn>): Record<string, unknown>[] {
+    return spy.mock.calls.map((c: unknown[]) => JSON.parse(String(c[0])) as Record<string, unknown>);
+  }
+
+  it("logs one allow line with the trace id, and forwards the body untouched", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    const seen = upstream(() => new Response("{}", { headers: { "content-type": "application/json" } }));
+    const body = call("get_thing", { secret: "SECRET-ARG" });
+    await proxyHandler.fetch(post(body), env, ctx);
+    expect(seen[0].body).toBe(body);
+    const [line] = lines(log);
+    expect(lines(log)).toHaveLength(1);
+    expect(line).toMatchObject({ audit: "mcp", server: "test", method: "tools/call", tool: "get_thing", decision: "allow", status: 200, traceparent: TP });
+    expect(line.caller).toMatch(/^[0-9a-f]{16}$/);
+    expect(typeof line.latency_ms).toBe("number");
+    expect(typeof line.ts).toBe("string");
+    log.mockRestore();
+  });
+
+  it("logs a deny with its reason and leaks no arguments, results, email or tokens", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    upstream(() => new Response('{"result":"SECRET-RESULT"}', { headers: { "content-type": "application/json" } }));
+    await proxyHandler.fetch(post(call("forbidden", { secret: "SECRET-ARG" })), env, ctx);
+    await proxyHandler.fetch(post(call("get_thing", { secret: "SECRET-ARG" })), env, ctx);
+    const all = [...lines(log), ...lines(warn)];
+    expect(all[0]).toMatchObject({ decision: "deny", reason: "tool-denied", tool: "forbidden" });
+    const text = JSON.stringify(all);
+    for (const leak of ["SECRET-ARG", "SECRET-RESULT", "owner@example.com", "app-bearer", "cf-secret"]) expect(text).not.toContain(leak);
+    log.mockRestore();
+    warn.mockRestore();
+  });
+
+  it("drops a malformed traceparent from the log", async () => {
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    upstream(() => new Response("{}"));
+    const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "get_thing", _meta: { traceparent: "SECRET-ARG" } } });
+    await proxyHandler.fetch(post(body), env, ctx);
+    expect(lines(log)[0]).not.toHaveProperty("traceparent");
+    log.mockRestore();
+  });
+});
