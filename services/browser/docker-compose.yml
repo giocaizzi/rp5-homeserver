@@ -163,6 +163,9 @@ services:
     hostname: browser-egress
     expose:
       - "3128"
+    environment:
+      # Pebble only forwards service output (the access log) to stdout when verbose.
+      - PEBBLE_VERBOSE=1
     volumes:
       - ./squid.conf:/etc/squid/squid.conf:ro
     networks:

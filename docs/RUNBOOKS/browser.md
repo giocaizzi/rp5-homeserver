@@ -53,7 +53,7 @@ Run after the first deploy and after every camofox upgrade. Items marked *(unver
 1. `docker service ls --filter name=browser_` shows `browser_app` and `browser_egress` at 1/1, healthy.
 2. API auth: `docker run --rm --network rp5_browser_api curlimages/curl -s -o /dev/null -w '%{http_code}\n' http://browser_app:9377/tabs` prints `401` (no Bearer).
 3. Through the MCP server: open `https://example.com`, take a snapshot, close the tab.
-4. Proxy is used *(unverified)*: `docker service logs browser_egress --since 5m | grep example.com` shows the request.
+4. Proxy is used *(unverified)*: `docker service logs browser_egress --since 5m | grep example.com` shows the request. Squid logs an HTTPS `CONNECT` only when the tunnel closes, so close the tab and allow for keep-alive (a few minutes) before grepping.
 5. No direct egress *(unverified)*: `docker exec $(docker ps -qf name=browser_app) env -u HTTP_PROXY -u HTTPS_PROXY NODE_USE_ENV_PROXY=0 node -e "fetch('https://example.com').then(r=>console.log(r.status)).catch(e=>console.log('blocked', e.cause?.code))"` prints `blocked`. The proxy variables are cleared so the request goes direct.
 6. No LAN through Squid: through the MCP server, open `http://<pi LAN IP>/` and `http://192.168.1.1/`; both fail with Squid's access-denied page.
 7. `/dev/shm` *(unverified under Swarm)*: `docker exec $(docker ps -qf name=browser_app) df -h /dev/shm` shows 512M.
