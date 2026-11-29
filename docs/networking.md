@@ -46,6 +46,7 @@ flowchart LR
 | `rp5_public` | External overlay | nginx → proxied services |
 | `rp5_infra` | External overlay | Infrastructure services |
 | `rp5_observability` | External overlay | Alloy → service exporters |
+| `rp5_browser_api` | External overlay, **internal** | mcp-stdio gateway → camofox browser API ([browser](./RUNBOOKS/browser.md)) |
 | `rp5_<stack>` | Stack overlay | Private per-stack communication |
 
 Services join `rp5_public` only if nginx-proxied. Databases stay on private stack networks.
@@ -59,6 +60,7 @@ External networks must exist before stacks that reference them. **Deploy in this
    docker network create --driver overlay --attachable rp5_public
    docker network create --driver overlay --attachable rp5_infra
    docker network create --driver overlay --attachable rp5_observability
+   docker network create --driver overlay --attachable --internal rp5_browser_api
    ```
 
 2. **Deploy infra stack** (creates no external networks, uses `rp5_public` and `rp5_infra`)
@@ -68,6 +70,28 @@ External networks must exist before stacks that reference them. **Deploy in this
 4. **Deploy service stacks** (n8n, firefly, langfuse, etc.)
 
 > **Note:** `depends_on` is ignored in Docker Swarm. Services start simultaneously and rely on healthchecks + restart policies for eventual consistency.
+
+## Browser egress
+
+The [camofox browser](./RUNBOOKS/browser.md) loads arbitrary pages, so it gets no route
+out of its own networks:
+
+| Network | Members | Egress |
+|---------|---------|--------|
+| `rp5_browser_api` (external, internal) | `browser_app`, `mcp-stdio_gateway` | none |
+| `rp5_browser` (stack, internal, `10.250.1.0/24`) | `browser_app`, `browser_egress` | none |
+| `rp5_browser_egress` (stack) | `browser_egress` | via `docker_gwbridge` |
+
+Every page load goes through the Squid sidecar (`browser_egress:3128`,
+[`squid.conf`](../services/browser/squid.conf)): ports 80 and 443 only, `CONNECT` to 443
+only, and no destination in a private, loopback, link-local, CGNAT or multicast range,
+so a page cannot reach the LAN, the Pi or another stack. The subnet of `rp5_browser` is
+pinned because `squid.conf` allows only that source range.
+
+Squid's own network is a normal overlay, so only that ACL keeps Squid off the LAN. Optional
+host backstop (applied by hand on the Pi, not managed by the repo or reapplied by Portainer):
+a `DOCKER-USER` rule dropping new connections from Swarm tasks to private ranges. Commands,
+caveats and persistence: [browser runbook](./RUNBOOKS/browser.md#host-firewall-backstop).
 
 ## Nginx Routing
 

@@ -50,9 +50,10 @@ Copy the `fli` block at the end of `cloud/main.tf`: service token `claude-<id>-m
 policy, path-scoped app on `mcp-stdio.${var.zone_name}/<id>/mcp`, and the two sensitive
 outputs `claude_<id>_mcp_client_id` / `_secret` in `outputs.tf`. The host, DNS and nginx
 route already exist. `cloud/` applies on merge: the plan comment must show only additions.
-Also add `<id>` to the `mcp-stdio` entry of `$cf_access_bypass` in
-`infra/nginx/conf.d/cf-access.conf` (`fix(infra):`), or the [Access JWT check](./access-jwt.md)
-rejects the connector's token-less calls once the host is enforced.
+Then give the new path its own entry in `$cf_access_app` and `$cf_access_app_mode` in
+`infra/nginx/conf.d/cf-access.conf` (`fix(infra):`, mode `log` first) and its `aud` in a new
+`cf_access_v<N+1>` secret, as in the [Access JWT runbook](./access-jwt.md); without it the
+check rejects the connector once the host is enforced.
 
 ## 3. Connector (`workers/mcp-connector`, `feat(mcp-connector):`)
 
@@ -103,3 +104,24 @@ interactive login, so it differs from fli:
   restart needed.
 - **No credentials in env or secrets.** Email and password are typed at the login prompt
   only; the volume holds tokens, not the password.
+
+## Camofox
+
+The `camofox` server ([`@askjo/camofox-browser-mcp`](https://www.npmjs.com/package/@askjo/camofox-browser-mcp),
+Node, in `gateway/package.json`) is a thin client: the browser itself runs in its own stack,
+[`services/browser`](../services/browser/README.md), reached over the internal
+`rp5_browser_api` network. Differences from fli:
+
+- **Two stacks.** Deploy the `browser` release first; the gateway task cannot start until the
+  external network `rp5_browser_api` exists, and the adapter's calls fail until
+  `browser_app:9377` answers.
+- **Two secrets.** `mcp-stdio_camofox_api_key` (the gateway key, as for every server) and
+  the browser stack's `browser_access_key`, mounted into the gateway as well (Swarm secrets
+  are cluster-wide): the adapter sends it as `Authorization: Bearer` on every REST call. A
+  wrapper (`gateway/camofox.sh`) reads it from the secret file, so it never sits in
+  `servers.jsonc`. Rotating it means redeploying both stacks.
+- **One profile.** `CAMOFOX_USER_ID=owner`: every MCP session drives the same logged-in
+  browser profile. Owner only (`allow: ["owner"]`).
+- **Version coupling.** The adapter and the image move together, by hand
+  ([image updates](./RUNBOOKS/image-updates.md#exceptions)).
+- Logins, egress and the smoke test: [browser runbook](./RUNBOOKS/browser.md).
