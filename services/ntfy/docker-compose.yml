@@ -48,7 +48,7 @@ networks:
 services:
 
   app:
-    image: binwiederhier/ntfy:v2.38.2
+    image: binwiederhier/ntfy:v2.38.3
     hostname: ntfy-app
     command: serve
     expose:
