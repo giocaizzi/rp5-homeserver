@@ -144,7 +144,7 @@ services:
   # Loki - Log Aggregation
   # ========================================
   log-store:
-    image: grafana/loki:3.7.10
+    image: grafana/loki:3.7.11
     hostname: observability-log-store
     expose:
       - "3100"
