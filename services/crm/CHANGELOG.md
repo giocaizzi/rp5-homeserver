@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.2](https://github.com/giocaizzi/rp5-homeserver/compare/crm-v0.4.1...crm-v0.4.2) (2026-12-05)
+
+
+### Bug Fixes
+
+* **crm:** bump twentycrm/twenty from v2.61.0 to v2.63.0 in /services/crm in the crm group ([#645](https://github.com/giocaizzi/rp5-homeserver/issues/645)) ([d811dbb](https://github.com/giocaizzi/rp5-homeserver/commit/d811dbbd95e6473d6bc2bc830b3b5f4cc353476f))
+
 ## [0.4.1](https://github.com/giocaizzi/rp5-homeserver/compare/crm-v0.4.0...crm-v0.4.1) (2026-11-26)
 
 

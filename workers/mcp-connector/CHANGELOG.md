@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.12.0](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.11.1...mcp-connector-v0.12.0) (2026-12-05)
+
+
+### Features
+
+* **mcp-connector:** pin tool snapshots and fix the drift handshake ([#672](https://github.com/giocaizzi/rp5-homeserver/issues/672)) ([42359b4](https://github.com/giocaizzi/rp5-homeserver/commit/42359b47bdaca8e3fe7d9f9b6d57d54d288cbe3f))
+
+
+### Bug Fixes
+
+* **mcp-connector:** hash tool schemas independently of the jq version ([#675](https://github.com/giocaizzi/rp5-homeserver/issues/675)) ([b1fc2e5](https://github.com/giocaizzi/rp5-homeserver/commit/b1fc2e5cdb4925acc167d91450746e7d570e3a30))
+* **mcp-connector:** pin camofox and netdata snapshots ([#674](https://github.com/giocaizzi/rp5-homeserver/issues/674)) ([b14dfdc](https://github.com/giocaizzi/rp5-homeserver/commit/b14dfdc5369edd724da7ad59ab00c8ead90c5a64))
+
 ## [0.11.1](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-connector-v0.11.0...mcp-connector-v0.11.1) (2026-11-29)
 
 
