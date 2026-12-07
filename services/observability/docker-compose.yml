@@ -144,7 +144,7 @@ services:
   # Loki - Log Aggregation
   # ========================================
   log-store:
-    image: grafana/loki:3.7.10
+    image: grafana/loki:3.7.11
     hostname: observability-log-store
     expose:
       - "3100"
@@ -342,7 +342,7 @@ services:
   # Worker gate it, and callers must send Authorization: Bearer <server token>). Viewer-role
   # service account.
   mcp:
-    image: grafana/mcp-grafana:2.4.0   # holds the Grafana SA token; bumps by Dependabot PR
+    image: grafana/mcp-grafana:2.5.0   # holds the Grafana SA token; bumps by Dependabot PR
     hostname: observability-mcp
     environment:
       - GRAFANA_URL=http://observability-dashboard:3000
