@@ -107,7 +107,7 @@ services:
 
   # Nginx Prometheus Exporter
   proxy-exporter:
-    image: nginx/nginx-prometheus-exporter:1.5.3
+    image: nginx/nginx-prometheus-exporter:1.5.4
     hostname: infra-proxy-exporter
     command:
       - --nginx.scrape-uri=http://infra-proxy:80/stub_status
@@ -334,7 +334,7 @@ services:
 
   # Cloudflare Tunnel
   tunnel:
-    image: cloudflare/cloudflared:2026.11.2
+    image: cloudflare/cloudflared:2026.12.0
     hostname: infra-tunnel
     command: tunnel --no-autoupdate run
     stop_grace_period: 45s # cloudflared drains connections for its default 30s --grace-period; Swarm's 10s default SIGKILLed it (exit 137, #316)
@@ -557,7 +557,7 @@ services:
 
   # Homepage - Modern application dashboard
   dashboard:
-    image: ghcr.io/gethomepage/homepage:v2.8.0
+    image: ghcr.io/gethomepage/homepage:v2.9.1
     hostname: infra-dashboard
     expose:
       - "3000"
