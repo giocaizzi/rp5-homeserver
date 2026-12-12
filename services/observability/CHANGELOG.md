@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.2](https://github.com/giocaizzi/rp5-homeserver/compare/observability-v0.13.1...observability-v0.13.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **observability:** bump the observability group across 1 directory with 3 updates ([#650](https://github.com/giocaizzi/rp5-homeserver/issues/650)) ([6d31dc0](https://github.com/giocaizzi/rp5-homeserver/commit/6d31dc093213c7e6f18c3aff22b1913afa862d20))
+
 ## [0.13.1](https://github.com/giocaizzi/rp5-homeserver/compare/observability-v0.13.0...observability-v0.13.1) (2026-11-29)
 
 

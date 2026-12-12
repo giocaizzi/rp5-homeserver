@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/giocaizzi/rp5-homeserver/compare/miniflux-v1.1.1...miniflux-v1.1.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* **miniflux:** bump miniflux/miniflux from 2.3.5 to 2.3.6 in /services/miniflux in the miniflux group ([#682](https://github.com/giocaizzi/rp5-homeserver/issues/682)) ([86397b2](https://github.com/giocaizzi/rp5-homeserver/commit/86397b284646250aa98ebc1c676530a9d40a7d3b))
+
 ## [1.1.1](https://github.com/giocaizzi/rp5-homeserver/compare/miniflux-v1.1.0...miniflux-v1.1.1) (2026-11-26)
 
 
