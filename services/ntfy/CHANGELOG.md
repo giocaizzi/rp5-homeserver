@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/giocaizzi/rp5-homeserver/compare/ntfy-v0.5.0...ntfy-v0.5.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ntfy:** bump binwiederhier/ntfy from v2.38.2 to v2.38.3 in /services/ntfy in the ntfy group ([#677](https://github.com/giocaizzi/rp5-homeserver/issues/677)) ([d7192d6](https://github.com/giocaizzi/rp5-homeserver/commit/d7192d66c7af1bc84d132b8e5fdb19b479c1a903))
+
 ## [0.5.0](https://github.com/giocaizzi/rp5-homeserver/compare/ntfy-v0.4.3...ntfy-v0.5.0) (2026-11-25)
 
 
