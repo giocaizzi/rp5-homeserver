@@ -57,7 +57,7 @@ networks:
 # =============================================================================
 services:
   app:
-    image: ghcr.io/giocaizzi/firefly-iii:6.7.14-mcp
+    image: ghcr.io/giocaizzi/firefly-iii:6.7.15-mcp
     hostname: firefly-app
     stop_grace_period: 30s # default 10s SIGKILLs (exit 137) in-flight requests on update (#316)
     # Image STOPSIGNAL is SIGQUIT, a no-op for s6-svscan (PID 1) -> always SIGKILLed (137).
@@ -155,7 +155,7 @@ services:
       <<: *logging-base
 
   importer:
-    image: fireflyiii/data-importer:version-2.3.5
+    image: fireflyiii/data-importer:version-2.3.12
     hostname: firefly-importer
     stop_grace_period: 30s # default 10s SIGKILLs (exit 137) in-flight imports on update (#316)
     stop_signal: SIGTERM # image SIGQUIT is ignored by s6-svscan; see app (#316)
