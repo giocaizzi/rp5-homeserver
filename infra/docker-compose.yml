@@ -213,7 +213,7 @@ services:
 
   # Portainer - Docker management UI (Business Edition)
   management:
-    image: portainer/portainer-ee:2.45.4
+    image: portainer/portainer-ee:2.45.5
     hostname: infra-management
     expose:
       - "9000"
