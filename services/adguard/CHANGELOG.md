@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/giocaizzi/rp5-homeserver/compare/adguard-v0.3.0...adguard-v0.3.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **adguard:** bump adguard/adguardhome from v1.0.0 to v1.0.2 in /services/adguard in the adguard group across 1 directory ([#681](https://github.com/giocaizzi/rp5-homeserver/issues/681)) ([14d30ff](https://github.com/giocaizzi/rp5-homeserver/commit/14d30ff70bae18ca255c9be560de221067e50fb9))
+
 ## [0.3.0](https://github.com/giocaizzi/rp5-homeserver/compare/adguard-v0.2.3...adguard-v0.3.0) (2026-11-25)
 
 
