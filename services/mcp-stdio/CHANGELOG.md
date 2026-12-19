@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.9.1](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-stdio-v1.9.0...mcp-stdio-v1.9.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **mcp-stdio:** bump supergateway from 4.3.0 to 4.4.0 in /services/mcp-stdio/gateway in the mcp-stdio group across 1 directory ([#684](https://github.com/giocaizzi/rp5-homeserver/issues/684)) ([cf5c0dd](https://github.com/giocaizzi/rp5-homeserver/commit/cf5c0ddd7bbbe390caa8c0fc547596ab668f2a07))
+
 ## [1.9.0](https://github.com/giocaizzi/rp5-homeserver/compare/mcp-stdio-v1.8.0...mcp-stdio-v1.9.0) (2026-11-29)
 
 
