@@ -10,12 +10,12 @@
     "tail:greenhouse": "wrangler tail mcp-connector-greenhouse"
   },
   "dependencies": {
-    "@cloudflare/workers-oauth-provider": "^1.4.0"
+    "@cloudflare/workers-oauth-provider": "^1.5.0"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "^5.20261125.1",
-    "typescript": "^7.0.2",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^7.1.2",
     "vitest": "^5.1.2",
-    "wrangler": "^4.168.0"
+    "wrangler": "^4.176.0"
   }
 }
