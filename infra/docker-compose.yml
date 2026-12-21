@@ -57,7 +57,7 @@ networks:
 services:
   # Nginx Reverse Proxy
   proxy:
-    image: nginx:1.31.10-alpine
+    image: nginx:1.31.11-alpine
     hostname: infra-proxy
     # Image STOPSIGNAL SIGQUIT = graceful shutdown, which waits on long-lived
     # MCP/SSE connections; bounded by worker_shutdown_timeout 20s in nginx.conf.
@@ -107,7 +107,7 @@ services:
 
   # Nginx Prometheus Exporter
   proxy-exporter:
-    image: nginx/nginx-prometheus-exporter:1.5.3
+    image: nginx/nginx-prometheus-exporter:1.5.4
     hostname: infra-proxy-exporter
     command:
       - --nginx.scrape-uri=http://infra-proxy:80/stub_status
@@ -334,7 +334,7 @@ services:
 
   # Cloudflare Tunnel
   tunnel:
-    image: cloudflare/cloudflared:2026.11.2
+    image: cloudflare/cloudflared:2026.12.2
     hostname: infra-tunnel
     command: tunnel --no-autoupdate run
     stop_grace_period: 45s # cloudflared drains connections for its default 30s --grace-period; Swarm's 10s default SIGKILLed it (exit 137, #316)
@@ -369,7 +369,7 @@ services:
 
   # Netdata - Real-time performance monitoring
   monitoring:
-    image: netdata/netdata:v2.13.0   # exact tag; :latest is nightly
+    image: netdata/netdata:v2.13.1   # exact tag; :latest is nightly
     hostname: infra-monitoring
     stop_grace_period: 60s # netdata saves its DB on exit; default 10s SIGKILLed it (exit 137) on updates (#373)
     # pid: host  # UNSUPPORTED in Swarm - would be needed for per-container cgroups
@@ -424,7 +424,7 @@ services:
 
   # Backrest - Restic backup with Web UI
   backup:
-    image: garethgeorge/backrest:v1.14.1
+    image: garethgeorge/backrest:v1.15.1
     hostname: infra-backup
     expose:
       - "9898"  # Web UI
@@ -521,7 +521,7 @@ services:
   # redeploys leave ~1 GiB/day of old images otherwise). Volumes are never pruned;
   # nothing builds on the Pi, so there is no build cache. See docs/monitoring.md#disk-hygiene.
   janitor:
-    image: docker:29.10.1-cli
+    image: docker:29.10.2-cli
     hostname: infra-janitor
     init: true  # sleep as PID 1 ignores SIGTERM -> SIGKILL on stop (#316)
     environment:
@@ -557,7 +557,7 @@ services:
 
   # Homepage - Modern application dashboard
   dashboard:
-    image: ghcr.io/gethomepage/homepage:v2.8.0
+    image: ghcr.io/gethomepage/homepage:v2.10.0
     hostname: infra-dashboard
     expose:
       - "3000"
