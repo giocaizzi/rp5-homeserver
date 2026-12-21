@@ -213,7 +213,7 @@ services:
 
   # Portainer - Docker management UI (Business Edition)
   management:
-    image: portainer/portainer-ee:2.45.4
+    image: portainer/portainer-ee:2.45.6
     hostname: infra-management
     expose:
       - "9000"
@@ -249,7 +249,7 @@ services:
   # injected by the Worker; nothing Portainer-side is stored here. Writes go through
   # management-mcp-rw (LAN only).
   management-mcp:
-    image: portainer/portainer-mcp:2.45.3
+    image: portainer/portainer-mcp:2.45.5
     hostname: infra-management-mcp
     environment:
       - PORTAINER_URL=http://infra-management:9000
@@ -293,7 +293,7 @@ services:
   # (nginx `location = /mcp-rw` on portainer.home). The caller sends its own gate token
   # (Authorization) and Portainer key (X-Portainer-API-Key).
   management-mcp-rw:
-    image: portainer/portainer-mcp:2.45.3
+    image: portainer/portainer-mcp:2.45.5
     hostname: infra-management-mcp-rw
     environment:
       - PORTAINER_URL=http://infra-management:9000
