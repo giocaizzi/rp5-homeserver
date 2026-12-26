@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/giocaizzi/rp5-homeserver/compare/ai-v0.2.1...ai-v0.2.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **ai:** bump the ai group across 1 directory with 2 updates ([#687](https://github.com/giocaizzi/rp5-homeserver/issues/687)) ([ab7143a](https://github.com/giocaizzi/rp5-homeserver/commit/ab7143a989fbdc154bf31dda0e11826005d1374c))
+
 ## [0.2.1](https://github.com/giocaizzi/rp5-homeserver/compare/ai-v0.2.0...ai-v0.2.1) (2026-11-26)
 
 
