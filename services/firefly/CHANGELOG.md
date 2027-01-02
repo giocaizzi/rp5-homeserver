@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.3](https://github.com/giocaizzi/rp5-homeserver/compare/firefly-v0.5.2...firefly-v0.5.3) (2027-01-02)
+
+
+### Bug Fixes
+
+* **firefly:** bump the firefly group across 1 directory with 2 updates ([#694](https://github.com/giocaizzi/rp5-homeserver/issues/694)) ([5e56821](https://github.com/giocaizzi/rp5-homeserver/commit/5e568219719c04dc9c20dddc639e4231d4d140ef))
+
 ## [0.5.2](https://github.com/giocaizzi/rp5-homeserver/compare/firefly-v0.5.1...firefly-v0.5.2) (2026-11-29)
 
 
